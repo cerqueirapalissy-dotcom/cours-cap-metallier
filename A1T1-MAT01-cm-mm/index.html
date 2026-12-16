@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Du centimètre au millimètre</title>
+<meta name="claude:search" content="Cours de CAP Métallier en co-intervention maths et atelier sur la conversion des longueurs du centimètre et du mètre vers le millimètre, adapté aux élèves à besoins particuliers. L'élève choisit sa classe et son nom, manipule une règle graduée, remplit lui-même un tableau de conversion, remplit une fiche de débit de portillon, contrôle des pièces, puis envoie un bilan noté sur 20 par compétence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Ubuntu:wght@500;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, learning: calm, clear, guided for EBEP students
+   IDEA a workshop ruler and a cutting list (fiche de débit): the client's note in cm becomes the shop's mm
+   PICTURE a large live ruler where a flat bar grows mm by mm, cm in blue, mm in rose
+   COLOUR white ground, lycée navy #1d2a6e, rose #e6405b = mm, blue = cm, teal = m, green = correct
+   TYPE Ubuntu (like the lycée logo) for titles + Atkinson Hyperlegible for reading, Caveat for the client's handwriting
+   LAYOUT header with logo and name; situation; ruler; conversion table; exercises; cutting list; control; safety; grading */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1430);--ink:light-dark(#141a33,#eef0fa);--soft:light-dark(#4a5170,#b7bdd8);--navy:light-dark(#1d2a6e,#9fb0ff);--navyf:light-dark(#1d2a6e,#1a2350);--rose:light-dark(#e6405b,#ff7088);--green:light-dark(#128a4a,#4fd68a);--panel:light-dark(#eef1fb,#18204a);--line:light-dark(#c9cfe6,#2e3870);--steel:light-dark(#e3e7f2,#273163);--plate:light-dark(#fde6ea,#4a2030);--conc:light-dark(#d9dbe0,#3b4055)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Ubuntu,"Atkinson Hyperlegible",sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px);color:#fff}
+h2{font-size:clamp(26px,3.4vw,34px);color:var(--navy)}
+h3{font-size:20px}
+p{margin:.3em 0 .8em;max-width:68ch}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+header.band{background:#1d2a6e;color:#fff;padding-block:22px 30px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.logo{background:#fff;border-radius:10px;padding:6px 10px;display:flex}
+.logo img{height:64px;width:auto;max-width:100%}
+.who{text-align:right;font-family:Ubuntu,sans-serif;font-size:15px;line-height:1.4}
+.who b{font-size:20px;display:block}
+.lead{font-size:19px;color:#dfe4ff;max-width:60ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 12px;font-size:14px;white-space:nowrap}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav a{flex:none;color:var(--navy);text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:700;font-size:15px}
+nav a:hover{background:var(--panel)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.sim{background:var(--panel);border-radius:16px;padding:clamp(14px,2.4vw,26px);border:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.seg{display:inline-flex;border:2px solid var(--navy);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--navy);font:700 17px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.btn{border:2px solid var(--navy);background:var(--bg);color:var(--navy);font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer}
+.btn.main{background:var(--rose);border-color:var(--rose);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.figwrap{overflow-x:auto;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.fig{position:relative;height:250px;min-width:660px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Atkinson Hyperlegible",sans-serif}
+.hint{font-size:14px;color:var(--soft);margin:6px 2px 0}
+.ctrl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:16px}
+@media(max-width:760px){.ctrl{grid-template-columns:minmax(0,1fr)}}
+input[type=range]{width:100%;accent-color:var(--rose);height:44px}
+.ans{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ans input{font:700 20px "Atkinson Hyperlegible",sans-serif;width:8em;min-height:48px;padding:0 12px;border:2px solid var(--navy);border-radius:10px;background:var(--bg);color:var(--ink)}
+.fb{min-height:1.6em;font-weight:700;margin-top:8px}
+.ok{color:var(--green)}.ko{color:var(--rose)}
+.steps3{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.steps3 li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px;border:1px solid var(--line)}
+.n{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 18px Ubuntu,sans-serif;color:#fff;background:var(--navy)}
+.n.r{background:var(--rose)}.n.g{background:var(--green)}
+.v{font-weight:700;font-size:19px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.card.t{background:var(--panel)}
+.big{font-size:20px}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:6px;padding:2px 8px;background:var(--navy);color:var(--bg);margin:0 6px 6px 0;white-space:nowrap}
+.tag.r{background:var(--rose);color:#fff}
+.method{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.method>li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.method>li .n{width:48px;height:48px;font-size:22px}
+.method p{margin:.2em 0}
+.ex{font-family:Ubuntu,sans-serif;font-size:22px;background:var(--panel);border-radius:10px;padding:10px 14px;display:inline-block;margin:6px 0}
+.ex .r{color:var(--rose)}.ex .b{color:var(--navy)}
+.parts .figwrap .fig{height:300px;min-width:640px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{background:var(--panel);font-family:Ubuntu,sans-serif}
+td.num{text-align:right;white-space:nowrap}
+.blank{display:inline-block;min-width:6em;border-bottom:2px dotted var(--soft);height:1.3em}
+.ctx .fig{height:180px;min-width:560px}
+#ctxs{grid-template-columns:minmax(0,1fr)}
+.ctx .row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:760px){.ctx .row{grid-template-columns:minmax(0,1fr)}}
+.ctx .q{margin-top:0}
+.ctx h3{color:var(--navy)}
+.q{background:var(--panel);border-radius:10px;padding:10px 14px;margin-top:10px}
+.q p{margin:.2em 0}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:16px;background:var(--bg)}
+summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
+.warn{border-left:6px solid var(--rose);padding-left:14px}
+.comp{background:#1d2a6e;color:#fff}
+.comp h2{color:#fff}
+.comp .card{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.25);color:#fff}
+.comp .card h3{color:#fff}
+.comp li{margin-bottom:6px}
+.code{font-family:Ubuntu,sans-serif;font-weight:700;background:#e6405b;color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px;white-space:nowrap}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:0;list-style:none}
+.words li{background:var(--panel);border-radius:10px;padding:10px 12px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+select,.inp{font:700 18px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:0 10px;border:2px solid var(--navy);border-radius:10px;background:var(--bg);color:var(--ink)}
+select{min-width:14em}
+.inp{width:6.5em}
+.idp{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end}
+.idp label{font-weight:700;display:block}
+#autreW[hidden]{display:none}
+.exg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:16px}
+.exo .fig{height:150px;min-width:460px}
+.exo h3{font-size:18px;margin:0 0 8px}
+.item{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rad{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:10px;cursor:pointer;font-weight:700}
+.rad input{width:20px;height:20px;accent-color:var(--navy)}
+.res{font-weight:700;min-height:1.5em;margin-top:6px}
+.first{font-size:13px;color:var(--soft);font-weight:400}
+.meter{height:16px;background:rgba(255,255,255,.2);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:#4fd68a}
+.bil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+@media(max-width:760px){.bil{grid-template-columns:minmax(0,1fr)}}
+.total{font:700 clamp(48px,8vw,72px)/1 Ubuntu,sans-serif}
+.comp table th{background:rgba(255,255,255,.12);color:#fff}
+.comp td,.comp th{border-color:rgba(255,255,255,.25)}
+.comp .btn{background:#fff;border-color:#fff;color:#1d2a6e}
+.comp .btn.main{background:#e6405b;border-color:#e6405b;color:#fff}
+.lvl{display:inline-block;border-radius:6px;padding:1px 8px;font-weight:700;font-size:14px;background:#fff;color:#1d2a6e;white-space:nowrap}
+.ill{width:100%;height:auto;display:block;max-width:440px;margin:0 auto}
+.ill text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.vocg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.voc h3{color:var(--navy);margin-top:8px}
+.voc p{margin:0}
+.m4w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px;margin-top:20px}
+.m4{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+.m4 svg{width:100%;max-width:200px;height:auto}
+.m4 figcaption{font-size:16px}
+.chead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px;align-items:center}
+@media(max-width:760px){.chead{grid-template-columns:minmax(0,1fr)}}
+.fab{position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:12px;z-index:20;display:flex;gap:8px}
+.fab button,.fab a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 14px;border-radius:24px;border:2px solid #fff;background:#1d2a6e;color:#fff;font:700 15px "Atkinson Hyperlegible",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.fab svg{width:22px;height:22px;flex:none}
+.fabmsg{position:fixed;right:12px;bottom:70px;z-index:20;max-width:300px;background:#e6405b;color:#fff;padding:8px 12px;border-radius:10px;font-weight:700;display:none}
+@media(max-width:600px){.fab .tx{display:none}}
+@media print{.fab{display:none}}
+.bot{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:12px;z-index:21}
+.botb{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border-radius:26px;border:2px solid #fff;background:#e6405b;color:#fff;font:700 17px "Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.botb svg{width:24px;height:24px}
+.botp{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:76px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 100px));display:none;flex-direction:column;background:var(--bg);border:2px solid var(--navy);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);overflow:hidden}
+.botp.open{display:flex}
+.both{background:#1d2a6e;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font:700 17px Ubuntu,sans-serif}
+.both button{background:transparent;border:0;color:#fff;font-size:26px;min-width:44px;min-height:44px;cursor:pointer}
+.botl{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:90%;padding:8px 12px;border-radius:14px;font-size:16px;line-height:1.45}
+.msg.b{background:var(--panel);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.u{background:var(--navy);color:var(--bg);align-self:flex-end;border-bottom-right-radius:4px}
+.msg p{margin:.2em 0}
+.chips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:8px 12px;border-top:1px solid var(--line)}
+.chips button{flex:none;border:2px solid var(--navy);background:var(--bg);color:var(--navy);border-radius:18px;min-height:40px;padding:0 12px;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.botf{display:flex;gap:6px;padding:8px 12px 12px}
+.botf input{flex:1;font:16px "Atkinson Hyperlegible",sans-serif;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);color:var(--ink)}
+@media(max-width:600px){.botb .tx{display:none}}
+@media print{.bot{display:none}}
+.kside{position:fixed;right:0;top:50%;z-index:19;display:flex;align-items:center;transform:translate(calc(100% - 52px),-50%);transition:transform .25s}
+.kside.open{transform:translate(0,-50%)}
+.ktab{display:flex;flex-direction:column;align-items:center;gap:6px;width:52px;padding:14px 0;border:2px solid #fff;border-right:0;border-radius:14px 0 0 14px;background:#1d2a6e;color:#fff;font:700 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:-3px 4px 14px rgba(0,0,0,.25)}
+.ktab svg{width:24px;height:24px}
+.ktab span{writing-mode:vertical-rl;transform:rotate(180deg)}
+.kbody{width:min(300px,calc(100vw - 64px));background:var(--bg);border:2px solid var(--navy);border-right:0;border-radius:14px 0 0 14px;padding:14px;box-shadow:-4px 6px 20px rgba(0,0,0,.2)}
+.kbody h3{font-size:18px;color:var(--navy)}
+.kbody .seg button{padding:0 12px}
+.calcg{display:grid;gap:12px}
+.kbody .kres{font-size:20px}
+@media(prefers-reduced-motion:reduce){.kside{transition:none}}
+@media print{.kside{display:none}}
+.lbl{display:flex;align-items:center;gap:6px;font-weight:700;margin-bottom:4px}
+.kres{margin-top:14px;font:700 clamp(20px,3vw,26px)/1.4 Ubuntu,sans-serif;background:var(--panel);border-radius:10px;padding:10px 14px}
+.kres .r{color:var(--rose)}.kres .b{color:var(--navy)}.kres .g{color:var(--green)}
+.kres small{display:block;font:15px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);font-weight:700}.who{text-align:left}}
+@media print{nav,.bar .btn,.ctrl,.hint{display:none}.band{padding:14px 0}details{display:block}details>*{display:block}.figwrap{overflow:visible}.fig{min-width:0}.card,.ctx{break-inside:avoid}}
+:root{--m:light-dark(#2e7d32,#7ccf80);--cmc:light-dark(#2347c9,#8fa8ff)}
+b.cm,span.cm,.cm{color:var(--cmc)}b.mm,span.mm,.mm{color:var(--rose)}b.m,span.m,.m{color:var(--m)}
+.paper{background:light-dark(#fffbe6,#2a2a1e);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:18px 20px;box-shadow:4px 6px 0 var(--line);transform:rotate(-.6deg)}
+.paper h3{color:var(--soft);font-size:17px}
+.hand{list-style:none;padding:0;margin:0;font:600 24px/1.7 Caveat,"Comic Sans MS",cursive}
+.hand b{color:var(--cmc)}
+.mini{font-size:16px}.mini td,.mini th{padding:6px 8px}
+.dem{padding-left:1.3em;margin:0}.dem li{margin-bottom:4px}
+.rul .fig,.fig.rul{height:200px;min-width:720px}
+.big2{font-size:clamp(22px,3.4vw,32px);margin-top:14px}
+table.conv{width:auto;min-width:min(100%,420px);font:700 30px Ubuntu,sans-serif;text-align:center}
+table.conv th,table.conv td{text-align:center;padding:8px 18px;min-width:72px}
+table.conv th{font-size:18px}
+td.add{opacity:.75;text-decoration:underline dotted}
+.conv-s{width:100%;font:700 22px Ubuntu,sans-serif;margin-top:12px}
+.conv-s th,.conv-s td{text-align:center;padding:4px 2px}
+.conv-s th{font-size:14px}
+.conv-s td.lab{font:700 13px "Atkinson Hyperlegible",sans-serif;text-align:left;color:var(--soft)}
+.conv-s td.at{background:light-dark(#fde6ea,#4a2030)}
+.kbody{max-height:calc(100vh - 40px);overflow-y:auto}
+.qcm{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.exo .ctx{color:var(--soft);font-size:15px;margin:0 0 4px}
+.exo .cote{font:700 24px Ubuntu,sans-serif}
+#fiche input{width:6.5em}
+.tcs input{width:100%;min-width:36px;height:44px;text-align:center;font:700 20px Ubuntu,sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.tcs td{padding:3px}
+.calc{max-width:420px}
+.cdisp{background:var(--navyf);color:#fff;border-radius:10px;padding:8px 14px;text-align:right;margin:8px 0 10px}
+#cexp{font-size:15px;opacity:.8;min-height:1.4em;overflow-wrap:anywhere}
+#cout{display:block;font:700 30px Ubuntu,sans-serif;overflow-wrap:anywhere}
+.ckeys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ck{min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 22px Ubuntu,sans-serif;cursor:pointer}
+.ck.op{border-color:var(--navy);color:var(--navy)}.ck.eq{background:var(--rose);border-color:var(--rose);color:#fff}
+.ck.cl{grid-column:span 2;font-size:17px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="in">
+  <div class="top">
+   <div class="logo"><img src="data:image/png;base64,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" alt="Lycée des métiers Bernard Palissy"></div>
+   <div class="who"><b>M CERQUEIRA</b>CAP Métallier · Co-intervention maths et atelier<br>Réf. A1T1-MAT01</div>
+  </div>
+  <h1>Du centimètre au millimètre</h1>
+  <p class="lead">À l'école, je mesurais en centimètres. À l'atelier, tout se fait en <b>millimètres</b>. J'apprends à passer des cm et des m aux mm, sans me tromper au débit.</p>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#situation">La situation</a><a href="#regle">La règle</a><a href="#methode">La méthode</a><a href="#exercices">Exercices</a><a href="#debit">Fiche de débit</a><a href="#controle">Contrôle</a><a href="#vocabulaire">Vocabulaire</a><a href="#securite">R408, AIPR, PRAP</a><a href="#ensuite">Et ensuite ?</a><a href="#competences">Barème et bilan</a>
+</nav>
+
+<section class="band" id="eleve" style="background:var(--panel);padding-block:20px">
+ <div class="in">
+  <div class="idp">
+   <div><label for="cl">Ma classe</label><select id="cl"></select></div>
+   <div><label for="nm">Mon nom</label><select id="nm"></select></div>
+   <div id="autreW" hidden><label for="autre">Mon prénom</label><input id="autre" class="inp" maxlength="30" autocomplete="off" placeholder="Écris ton prénom"></div>
+   <p id="hello" class="big" style="margin:0 0 8px"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="situation">
+ <div class="in">
+  <h2>La situation : un portillon pour un client</h2>
+  <p class="big">Un client veut un <b>portillon en acier</b> pour son jardin. Il a pris les mesures avec son mètre ruban et il a écrit un papier. Ton chef d'atelier te demande de préparer la <b>fiche de débit</b>. Problème : <b>le client écrit en m et en cm, l'atelier travaille en mm.</b></p>
+  <div class="grid2">
+   <div class="paper"><h3>Le papier du client</h3><ul class="hand"><li>Hauteur du portillon : <b>1,20 m</b></li><li>Traverses : <b>97 cm</b></li><li>Barreaux : <b>1 m 12</b></li><li>Pattes de fixation : <b>6,5 cm</b></li><li>Écharpe en biais : <b>1,46 m</b></li></ul></div>
+   <div class="card t"><h3>Ce que je dois écrire sur la fiche</h3><table class="mini"><thead><tr><th>Pièce</th><th>Cote de débit</th></tr></thead><tbody><tr><td>Montant</td><td class="num"><span class="mm">1200 mm</span></td></tr><tr><td>Traverse</td><td class="num"><span class="blank"></span> mm</td></tr><tr><td>Barreau</td><td class="num"><span class="blank"></span> mm</td></tr><tr><td>Patte</td><td class="num"><span class="blank"></span> mm</td></tr></tbody></table><p class="hint">Sur un plan de métallerie, une cote <b>sans unité</b> est toujours en <b>mm</b>.</p></div>
+  </div>
+  <div class="q"><p><b>La question du jour :</b> comment transformer des m et des cm en mm, sans erreur, pour que les pièces aient la bonne longueur ?</p></div>
+  <h3 style="margin-top:26px">Deux professeurs, une même question</h3>
+  <div class="grid2">
+   <div class="card"><h3><span class="tag">Atelier</span>Côté métallerie</h3><ul><li>Lire les cotes du client et du plan.</li><li>Remplir la fiche de débit en mm.</li><li>Compter les barres de 6 m à commander.</li><li>Contrôler les pièces débitées.</li></ul></div>
+   <div class="card"><h3><span class="tag r">Maths</span>Côté mathématiques</h3><ul><li>Le tableau de conversion m, dm, cm, mm.</li><li>Multiplier et diviser par 10, 100, 1000.</li><li>Déplacer la virgule, ajouter des zéros.</li><li>Vérifier l'ordre de grandeur du résultat.</li></ul></div>
+   <div class="card"><h3>Ma démarche</h3><ol class="dem"><li><b>Je comprends</b> : quelle unité au départ ? quelle unité à l'arrivée ?</li><li><b>Je choisis</b> : je multiplie ou je divise ?</li><li><b>Je calcule</b> avec le tableau.</li><li><b>Je vérifie</b> : le résultat est-il logique ?</li><li><b>J'écris</b> le résultat avec son unité.</li></ol></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="regle" style="background:var(--panel)">
+ <div class="in">
+  <h2>Je regarde la règle : 1 cm = 10 mm</h2>
+  <p>Entre deux chiffres de la règle, il y a <b>10 petits traits</b>. Chaque petit trait vaut <b class="mm">1 mm</b>. En bleu : les <b class="cm">cm</b>. En rose : les <b class="mm">mm</b>.</p>
+  <div class="sim">
+   <div class="bar">
+    <div class="seg" role="group" aria-label="Mode"><button type="button" data-mode="libre" aria-pressed="true">Je découvre</button><button type="button" data-mode="defi" aria-pressed="false">Défi</button></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" type="button" data-step="-10">− 1 cm</button><button class="btn" type="button" data-step="-1">− 1 mm</button><button class="btn" type="button" data-step="1">+ 1 mm</button><button class="btn" type="button" data-step="10">+ 1 cm</button></div>
+   </div>
+   <div class="figwrap"><div class="fig rul"><svg id="rul" role="img" aria-label="Règle graduée en cm et mm, avec une pièce posée dessus"></svg></div></div>
+   <label for="sl" style="display:block;margin-top:10px;font-weight:700">Je change la longueur de la pièce :</label>
+   <input type="range" id="sl" min="1" max="300" step="1" value="127">
+   <div class="kres big2" id="read" aria-live="polite"></div>
+   <div id="defi" hidden><p class="big" id="dq" style="margin-top:12px"></p><div class="item"><button class="btn main" type="button" id="dchk">Vérifier</button><button class="btn" type="button" id="dnew">Autre défi</button><span class="res" id="dfb" aria-live="polite"></span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="methode">
+ <div class="in">
+  <h2>La méthode : le tableau de conversion</h2>
+  <p>Chaque colonne vaut <b>10 fois</b> la colonne de droite. Le chiffre des unités va dans la colonne de l'unité. Puis je <b>déplace la virgule</b> dans la colonne de l'unité voulue.</p>
+  <div class="scroll"><table class="conv" aria-label="Tableau de conversion, exemple 3,45 m">
+   <thead><tr><th class="m">m</th><th>dm</th><th class="cm">cm</th><th class="mm">mm</th></tr></thead>
+   <tbody><tr><td class="m">3,</td><td>4</td><td class="cm">5</td><td class="mm add">0</td></tr></tbody>
+  </table></div>
+  <p class="hint">Exemple : 3,45 m. J'écris le 3 dans la colonne des m. Pour lire en mm, la virgule va dans la colonne mm : j'ajoute un 0 → <b class="mm">3450 mm</b>.</p>
+  <div class="grid2" style="margin-top:18px">
+   <ol class="method">
+    <li><span class="n">1</span><div><h3>Je repère les unités</h3><p>Au départ : <b class="cm">cm</b> ou <b class="m">m</b> ? À l'arrivée : <b class="mm">mm</b>.</p></div></li>
+    <li><span class="n r">2</span><div><h3>Je compte les colonnes</h3><p>De cm à mm : <b>1 colonne</b> vers la droite → <b>× 10</b>.</p><p>De m à mm : <b>3 colonnes</b> vers la droite → <b>× 1000</b>.</p></div></li>
+    <li><span class="n g">3</span><div><h3>Je vérifie</h3><p>En mm, le nombre est <b>plus grand</b>. Une pièce de 1 m fait <b>1000 mm</b>, pas 100.</p></div></li>
+   </ol>
+   <div class="card t">
+    <h3>Les 4 règles à retenir</h3>
+    <table class="mini"><tbody>
+     <tr><td><b class="cm">cm</b> → <b class="mm">mm</b></td><td><b>× 10</b></td><td>3,5 cm = <b class="mm">35 mm</b></td></tr>
+     <tr><td><b class="m">m</b> → <b class="mm">mm</b></td><td><b>× 1000</b></td><td>1,5 m = <b class="mm">1500 mm</b></td></tr>
+     <tr><td><b class="mm">mm</b> → <b class="cm">cm</b></td><td><b>÷ 10</b></td><td>45 mm = <b class="cm">4,5 cm</b></td></tr>
+     <tr><td><b class="mm">mm</b> → <b class="m">m</b></td><td><b>÷ 1000</b></td><td>6000 mm = <b class="m">6 m</b></td></tr>
+    </tbody></table>
+    <p style="margin-top:12px">Astuce : <b>1 m 25</b> veut dire 1 m et 25 cm, donc <b>1,25 m</b> = <b class="mm">1250 mm</b>.</p>
+    <p>Plus petit : le <b>dixième de mm</b> (0,1 mm). On le lit au <a href="../A1T1-TEC01-pied-a-coulisse/" target="_blank" rel="noopener">pied à coulisse</a>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="exercices" style="background:var(--panel)">
+ <div class="in">
+  <h2>Exercices d'application</h2>
+  <p class="big">J'écris ma réponse, puis je clique sur <b>Vérifier</b>. <b>Mon 1er essai compte pour la note.</b> Ensuite, je peux réessayer pour comprendre. Je peux remplir <a href="#conv">mon tableau</a> à droite : c'est moi qui écris les chiffres.</p>
+  <h3>A. Je convertis les cotes en mm <span class="tag r">C3.6</span></h3>
+  <div class="exg" id="exA"></div>
+  <h3 style="margin-top:32px">B. Je choisis la bonne unité <span class="tag r">C2.3</span></h3>
+  <p>Je réfléchis à la taille réelle de l'objet. Laquelle est logique ?</p>
+  <div class="exg" id="exB"></div>
+ </div>
+</section>
+
+<section class="band" id="debit">
+ <div class="in">
+  <h2>À l'atelier : je remplis la fiche de débit</h2>
+  <p class="big">Portillon en acier. Cadre en <b>tube carré 40 × 40 × 2</b>, barreaux en <b>carré plein de 14</b>, pattes en <b>fer plat 40 × 5</b>. Je recopie les cotes du client <b>en mm</b>.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>Rep.</th><th>Pièce</th><th>Profil</th><th>Nombre</th><th>Cote du client</th><th>Cote de débit (mm)</th></tr></thead>
+   <tbody id="fiche"></tbody>
+  </table></div>
+  <h3 style="margin-top:30px">Je calcule la matière à commander <span class="tag r">C2.3</span></h3>
+  <p>Le fournisseur vend l'acier en <b>barres de commerce de 6 m</b>, soit <b class="mm">6000 mm</b>.</p>
+  <div class="exg" id="exD"></div>
+  <div class="card calc" id="calc" style="margin-top:16px">
+   <h3>Ma calculatrice de commande</h3>
+   <p class="hint" style="margin-top:0">Pour les multiplications et les additions de la commande. Elle ne convertit pas les unités : j'écris toutes mes longueurs <b class="mm">en mm</b>.</p>
+   <div class="cdisp"><div id="cexp" aria-live="polite">&nbsp;</div><output id="cout">0</output></div>
+   <div class="ckeys"><button type="button" class="ck" data-ck="7">7</button><button type="button" class="ck" data-ck="8">8</button><button type="button" class="ck" data-ck="9">9</button><button type="button" class="ck op" data-ck="÷">÷</button><button type="button" class="ck" data-ck="4">4</button><button type="button" class="ck" data-ck="5">5</button><button type="button" class="ck" data-ck="6">6</button><button type="button" class="ck op" data-ck="×">×</button><button type="button" class="ck" data-ck="1">1</button><button type="button" class="ck" data-ck="2">2</button><button type="button" class="ck" data-ck="3">3</button><button type="button" class="ck op" data-ck="−">−</button><button type="button" class="ck" data-ck="0">0</button><button type="button" class="ck" data-ck=",">,</button><button type="button" class="ck eq" data-ck="=">=</button><button type="button" class="ck op" data-ck="+">+</button><button type="button" class="ck cl" data-ck="C">Effacer</button><button type="button" class="ck cl" data-ck="⌫" aria-label="Effacer le dernier chiffre">⌫</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="controle" style="background:var(--panel)">
+ <div class="in">
+  <h2>Je contrôle les pièces débitées</h2>
+  <p class="big">Autre chantier : un <b>garde-corps</b>. Ton collègue a débité les pièces. Il a mesuré au mètre ruban et il a écrit en <b>cm</b> ou en <b>m</b>. Le plan est en <b>mm</b>, avec une <b>tolérance</b>. Je convertis, puis je dis si la pièce est <b>conforme</b>. <span class="tag r">C4.1</span></p>
+  <div class="exg" id="exE"></div>
+  <p class="warn" style="margin-top:18px">Une pièce non conforme ? Je ne la monte pas. Je préviens mon chef d'atelier.</p>
+  <details id="corr" hidden><summary>Corrigé (enseignant)</summary><div class="scroll"><table><thead><tr><th>Question</th><th>Réponse attendue</th></tr></thead><tbody id="key"></tbody></table></div></details>
+ </div>
+</section>
+
+<section class="band" id="vocabulaire">
+ <div class="in">
+  <h2>Le vocabulaire de l'atelier</h2>
+  <ul class="words" id="voc"></ul>
+ </div>
+</section>
+
+<section class="band" id="securite" style="background:var(--panel)">
+ <div class="in">
+  <h2>Les unités dans la sécurité : R408, AIPR, PRAP</h2>
+  <p>Sur le chantier aussi, il faut lire les bonnes unités. Une erreur d'unité peut mettre en danger.</p>
+  <div class="grid2">
+   <div class="card"><h3><span class="tag">R408</span>Échafaudage de pied</h3><ul><li>Plancher à <b>plus de 20 cm</b> de la façade (200 mm) : il faut une protection.</li><li>Garde-corps : à <b>1 m</b> de haut au moins (1000 mm), avec lisse et plinthe.</li><li>La formation R408 concerne les échafaudages de <b>moins de 24 m</b> de haut.</li></ul></div>
+   <div class="card"><h3><span class="tag">AIPR</span>Réseaux enterrés</h3><ul><li>Plan au <b>1/200</b> : <b>1 cm</b> sur le plan = <b>2 m</b> sur le terrain.</li><li>Réseau en classe A : position connue à <b>40 cm</b> près (rigide), <b>50 cm</b> (souple).</li><li>Ligne électrique basse tension : distance de sécurité <b>3 m</b>.</li></ul></div>
+   <div class="card"><h3><span class="tag">PRAP</span>Porter les barres</h3><ul><li>Une barre de commerce mesure <b>6 m</b> = 6000 mm.</li><li>En tube 40 × 40 × 2, elle pèse environ <b>14 kg</b>, et elle est très longue.</li><li>Je la porte <b>à deux</b>, je regarde le passage, je plie les jambes, dos droit.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="ensuite" style="padding-block:24px">
+ <div class="in">
+  <h2>Et ensuite ?</h2>
+  <p>Ce cours te prépare au cours <b>A1T1-TEC01 · Lire un pied à coulisse</b>. Le pied à coulisse donne toujours la mesure <b>en millimètres</b> : savoir passer des cm aux mm t'aidera à lire et à écrire tes mesures.</p>
+ </div>
+</section>
+
+<section class="band comp" id="competences">
+ <div class="in">
+  <h2>Compétences, barème et bilan</h2>
+  <p style="color:#dfe4ff">CAP Métallier, arrêté du 30 mars 2021. Mathématiques CAP : nombres et calculs, conversions d'unités de longueur.</p>
+  <div class="grid2">
+   <div class="card"><h3><span class="code">C2.3</span>Déterminer des quantités de matériaux et d'éléments</h3><ul><li><b>Sous-compétence : Déterminer les quantités de matériaux nécessaires à son intervention</b></li><li>Critère : les unités sont adaptées aux quantités estimées.</li><li>Critère : les quantités nécessaires à l'exécution sont estimées.</li></ul></div>
+   <div class="card"><h3><span class="code">C3.6</span>Réaliser des opérations de débit et d'usinage</h3><ul><li><b>Sous-compétences : Mesurer et tracer · Débiter</b></li><li>Critère : les mesures et tracés sont conformes aux plans et/ou à la fiche de débit.</li><li>Critère : les dimensions de débit sont respectées.</li></ul></div>
+   <div class="card"><h3><span class="code">C4.1</span>Contrôler le travail réalisé</h3><ul><li><b>Sous-compétence : Vérifier la conformité du travail</b></li><li>Critère : les contrôles dimensionnels et géométriques sont effectués.</li></ul></div>
+  </div>
+  <h3 style="margin-top:32px;font-size:24px">Barème sur 20 points, par critère du référentiel</h3>
+  <p style="color:#dfe4ff">Unité UP2. Points répartis selon la pondération des compétences par unité (M CERQUEIRA). Note d'un critère = ses points × réponses justes au 1er essai ÷ nombre de questions, arrondie au demi-point.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Compétence</th><th>Sous-compétence</th><th>Critère d'évaluation (référentiel)</th><th>Évalué par</th><th>Points</th><th>Mon score</th></tr></thead><tbody id="bar"></tbody></table></div>
+  <h3 style="margin-top:32px;font-size:24px">Mon bilan</h3>
+  <div class="bil">
+   <div class="card"><p id="bwho" style="margin:0"></p><div class="total" id="btot"></div><p id="bdone" style="margin:.4em 0 0"></p></div>
+   <div class="card" id="bcomp"></div>
+  </div>
+  <div class="item" style="margin-top:16px"><a class="btn main" id="send" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Envoyer mon bilan au professeur</a><button class="btn" id="copy" type="button">Copier mon bilan</button><button class="btn" id="reset" type="button">Tout recommencer</button><span id="cmsg" class="res" aria-live="polite"></span></div>
+  <p style="color:#dfe4ff">Le bouton ouvre un formulaire déjà rempli. <b>Je clique sur Envoyer dans le formulaire.</b></p>
+ </div>
+</section>
+
+<section class="band" style="padding-block:24px">
+ <div class="in">
+  <h2 style="font-size:24px">Adaptations EBEP prévues</h2>
+  <p>Phrases courtes, une consigne par ligne. Code couleur fixe : bleu = cm, rose = mm, vert = m. Police lisible (Atkinson Hyperlegible). Règle à manipuler avant tout calcul, pour voir que 1 cm = 10 mm. Méthode en 3 étapes et tableau de conversion toujours visibles (tableau vide fixe à droite, que l'élève remplit lui-même : il ne calcule pas, pour ne pas fausser l'évaluation). Exemple résolu avant chaque exercice. Correction immédiate avec un indice qui dit quoi reprendre (sens de la conversion, nombre de colonnes), et droit de réessayer. Progression : cm, puis m, puis fiche de débit, puis contrôle.</p>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:18px"><div class="in">M CERQUEIRA · Lycée des métiers Bernard Palissy · CAP Métallier · Co-intervention mathématiques et enseignement professionnel · Le portillon et ses cotes sont un exemple pédagogique.</div></footer>
+
+<div class="kside" id="conv"><button type="button" class="ktab" id="ktab" aria-expanded="false" aria-controls="kbody"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 10h18M9 5v14M15 5v14"/></svg><span>Mon tableau</span></button><div class="kbody" id="kbody">
+ <h3>Mon tableau de conversion</h3>
+ <p class="hint" style="margin-top:0">C'est moi qui écris les chiffres. Le tableau ne calcule pas. Je mets la virgule avec le chiffre, par exemple « 3, ».</p>
+ <table class="conv-s tcs"><thead><tr><th class="m">m</th><th>dm</th><th class="cm">cm</th><th class="mm">mm</th><th>1/10</th></tr></thead><tbody><tr><td><input class="tc" id="tc-00" maxlength="2" autocomplete="off" aria-label="Ligne 1, colonne m"></td><td><input class="tc" id="tc-01" maxlength="2" autocomplete="off" aria-label="Ligne 1, colonne dm"></td><td><input class="tc" id="tc-02" maxlength="2" autocomplete="off" aria-label="Ligne 1, colonne cm"></td><td><input class="tc" id="tc-03" maxlength="2" autocomplete="off" aria-label="Ligne 1, colonne mm"></td><td><input class="tc" id="tc-04" maxlength="2" autocomplete="off" aria-label="Ligne 1, colonne 1/10 mm"></td></tr><tr><td><input class="tc" id="tc-10" maxlength="2" autocomplete="off" aria-label="Ligne 2, colonne m"></td><td><input class="tc" id="tc-11" maxlength="2" autocomplete="off" aria-label="Ligne 2, colonne dm"></td><td><input class="tc" id="tc-12" maxlength="2" autocomplete="off" aria-label="Ligne 2, colonne cm"></td><td><input class="tc" id="tc-13" maxlength="2" autocomplete="off" aria-label="Ligne 2, colonne mm"></td><td><input class="tc" id="tc-14" maxlength="2" autocomplete="off" aria-label="Ligne 2, colonne 1/10 mm"></td></tr></tbody></table>
+ <div class="item"><button class="btn" type="button" id="tcclr">Effacer</button></div>
+ <table class="mini" style="margin-top:12px"><tbody><tr><td><b class="cm">cm</b> → <b class="mm">mm</b></td><td><b>× 10</b> (1 colonne)</td></tr><tr><td><b class="m">m</b> → <b class="mm">mm</b></td><td><b>× 1000</b> (3 colonnes)</td></tr><tr><td><b class="mm">mm</b> → <b class="cm">cm</b></td><td><b>÷ 10</b></td></tr><tr><td><b class="mm">mm</b> → <b class="m">m</b></td><td><b>÷ 1000</b></td></tr></tbody></table>
+</div></div>
+<div class="bot"><div class="botp" id="botp" role="dialog" aria-label="Aide"><div class="both"><span>Coup de main</span><button id="botx" aria-label="Fermer">×</button></div><div class="botl" id="botl" aria-live="polite"></div><div class="chips" id="chips"></div><form class="botf" id="botf"><input id="botq" placeholder="Écris ta question…" autocomplete="off" aria-label="Ta question"><button class="btn main" type="submit">OK</button></form></div><button class="botb" id="botb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-width="3" stroke-linecap="round"/></svg><span class="tx">Besoin d'aide ?</span></button></div>
+<div class="fab"><button id="fs" type="button" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx" id="fstx">Plein écran</span></button><a id="nt" href="#" target="_blank" rel="noopener" title="Ouvrir dans un nouvel onglet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="tx">Nouvel onglet</span></a></div>
+<div class="fabmsg" id="fabmsg" role="status"></div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fr=x=>{const r=Math.round(x*1000)/1000;return String(r).replace('.',',')};
+const num=t=>parseFloat(String(t).toLowerCase().replace(/mm|cm|m/g,'').replace(',','.').replace(/\s/g,''));
+const F={mm:1,cm:10,m:1000};
+const UL={mm:'mm',cm:'cm',m:'m'};
+
+/* ===== assistant guidé (sans IA) ===== */
+const BOT={
+ debut:{q:'Par où je commence ?',a:['On fait toujours <b>3 étapes</b> :','<b>1.</b> Je regarde l\'unité de départ : <b class="cm">cm</b> ou <b class="m">m</b> ?','<b>2.</b> Je compte les colonnes dans le tableau jusqu\'aux <b class="mm">mm</b>.','<b>3.</b> Je vérifie : en mm, le nombre est <b>plus grand</b>.'],k:['commence','debut','comment','aide','perdu','rien compris','sais pas']},
+ sens:{q:'Je multiplie ou je divise ?',a:['Vers une <b>plus petite</b> unité (cm → mm, m → mm) : je <b>multiplie</b>. Le nombre devient plus grand.','Vers une <b>plus grande</b> unité (mm → cm, mm → m) : je <b>divise</b>. Le nombre devient plus petit.','Exemple : 4 cm = 4 × 10 = <b class="mm">40 mm</b>.'],k:['multipl','divis','fois','sens','plus grand','plus petit']},
+ cm:{q:'Des cm vers les mm ?',a:['<b>1 cm = 10 mm</b>. Regarde la règle : 10 petits traits dans 1 cm.','Je multiplie par <b>10</b> : la virgule avance d\'<b>une</b> colonne.','15 cm = <b class="mm">150 mm</b> · 3,5 cm = <b class="mm">35 mm</b> · 0,7 cm = <b class="mm">7 mm</b>.'],k:['cm','centim','10']},
+ m:{q:'Des m vers les mm ?',a:['<b>1 m = 1000 mm</b>.','Je multiplie par <b>1000</b> : la virgule avance de <b>3</b> colonnes (dm, cm, mm).','1,5 m = <b class="mm">1500 mm</b> · 3,45 m = <b class="mm">3450 mm</b>.','<b>1 m 25</b> veut dire 1,25 m = <b class="mm">1250 mm</b>.'],k:['metre','mètre',' m ','1000','m 25']},
+ virg:{q:'Où va la virgule ?',a:['J\'écris le nombre dans le tableau : le chiffre des unités dans la colonne de l\'unité de départ.','Je déplace la virgule dans la colonne <b class="mm">mm</b>.','S\'il manque des chiffres, j\'ajoute des <b>0</b>. Exemple : 1,5 m → 1 | 5 | 0 | 0 → <b class="mm">1500 mm</b>.','Tu peux remplir <a href="#conv">ton tableau</a> à droite.'],k:['virgule','zero','zéro','tableau','colonne']},
+ unite:{q:'Quelle unité choisir ?',a:['Je pense à la <b>vraie taille</b> de l\'objet.','Une épaisseur de tôle : quelques <b class="mm">mm</b>.','Une largeur de fer plat : quelques <b class="cm">cm</b> (ou dizaines de mm).','Une hauteur de garde-corps, une barre : des <b class="m">m</b>.','Ma main fait environ 10 cm de large. Une porte fait environ 2 m de haut.'],k:['unite','unité','choisir','logique','taille']},
+ conf:{q:'Conforme, ça veut dire quoi ?',a:['D\'abord, je convertis la mesure en <b class="mm">mm</b>, comme le plan.','Puis je calcule le <b>mini</b> et le <b>maxi</b>. Exemple : 850 ± 2 → de <b>848</b> à <b>852</b> mm.','Si la mesure est entre les deux : <b>conforme</b>. Sinon : <b>non conforme</b>, je préviens mon chef.'],k:['conform','toleran','tolér','mini','maxi','±']},
+ barre:{q:'Combien de barres de 6 m ?',a:['Je calcule la longueur totale : nombre de pièces × longueur.','Je compare à <b>6000 mm</b> (une barre).','Exemple : 5 pièces de 1300 mm = 6500 mm. C\'est plus que 6000 : il faut <b>2 barres</b>.','Plus tard, on apprendra à compter la perte de la scie.'],k:['barre','commande','total','6 m','6000','combien']},
+ mots:{q:'Je ne comprends pas un mot',a:['<b>Cote</b> : dimension écrite sur le plan.','<b>Débit</b> : couper les barres à la bonne longueur.','<b>Fiche de débit</b> : la liste des pièces à couper, avec leurs cotes en mm.','<b>Montant</b> : pièce verticale. <b>Traverse</b> : pièce horizontale.','<b>Tolérance</b> : l\'écart permis, par exemple ± 2 mm.','Regarde la partie <b>Vocabulaire</b>.'],k:['mot','cote','debit','débit','montant','traverse','fiche','veut dire']},
+ bilan:{q:'Comment envoyer mon bilan ?',a:['1. Choisis ta <b>classe</b> et ton <b>prénom</b> en haut de la page.','2. Fais tous les exercices.','3. En bas, clique sur <b>Envoyer mon bilan au professeur</b>.','4. Dans le formulaire, clique sur <b>Envoyer</b>.'],k:['bilan','envoyer','note','formulaire','prof']}
+};
+const botl=$('botl'),botp=$('botp');
+const say=(h,who)=>{const d=document.createElement('div');d.className='msg '+(who||'b');if(who==='u')d.textContent=h;else d.innerHTML=h;botl.appendChild(d);botl.scrollTop=botl.scrollHeight};
+const answer=k=>{BOT[k].a.forEach(t=>say('<p>'+t+'</p>'));say('<p>Ça va mieux ? Sinon, choisis une autre question ou lève la main pour appeler M CERQUEIRA.</p>')};
+$('chips').innerHTML=Object.entries(BOT).map(([k,v])=>`<button type="button" data-k="${k}">${v.q}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;say(BOT[b.dataset.k].q,'u');answer(b.dataset.k)});
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+$('botf').addEventListener('submit',e=>{
+ e.preventDefault();const i=$('botq'),q=i.value.trim();if(!q)return;say(q,'u');i.value='';
+ const n=' '+norm(q)+' ';let best=null,sc=0;
+ for(const[k,v]of Object.entries(BOT)){const c=v.k.filter(w=>n.includes(norm(w))).length;if(c>sc){sc=c;best=k}}
+ if(best)answer(best);else say('<p>Je n\'ai pas compris. Choisis une question avec les boutons, ou lève la main pour appeler M CERQUEIRA.</p>');
+});
+const openBot=k=>{botp.classList.add('open');if(!botl.children.length)say('<p>Bonjour ! Je suis là pour t\'aider à passer des cm et des m aux mm. Choisis une question en bas ou écris-la.</p>');if(k){say(BOT[k].q,'u');answer(k)}};
+$('botb').addEventListener('click',()=>botp.classList.contains('open')?botp.classList.remove('open'):openBot());
+$('botx').addEventListener('click',()=>botp.classList.remove('open'));
+
+/* ===== plein écran / nouvel onglet ===== */
+const OPEN_URL='';
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+{const a=$('nt');try{a.href=OPEN_URL||URL.createObjectURL(new Blob([SRC],{type:'text/html'}))}catch(e){a.style.display='none'}}
+const fmsg=t=>{const m=$('fabmsg');m.textContent=t;m.style.display='block';setTimeout(()=>m.style.display='none',4000)};
+$('fs').addEventListener('click',async()=>{
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}
+ catch(e){fmsg('Le plein écran est bloqué ici. Utilise le bouton « Nouvel onglet ».')}
+});
+document.addEventListener('fullscreenchange',()=>{$('fstx').textContent=document.fullscreenElement?'Quitter':'Plein écran'});
+
+/* ===== la règle ===== */
+const rs=$('rul'),sl=$('sl');let mode='libre',target=null;
+function drawRule(){
+ const W=rs.clientWidth||900,H=rs.clientHeight||200,v=+sl.value;
+ const span=150,s0=Math.min(Math.max(Math.floor(v/10)*10-70,0),300-span),m=24,k=(W-2*m)/span,x=mm=>m+(mm-s0)*k;
+ const yT=96,yB=176;
+ let o=`<rect x="0" y="${yT}" width="${W}" height="${yB-yT}" fill="var(--steel)"/>`;
+ const pe=Math.min(v,s0+span);
+ if(v>s0)o+=`<rect x="${s0>0?0:x(0)}" y="34" width="${x(pe)-(s0>0?0:x(0))}" height="46" rx="3" fill="var(--plate)" stroke="var(--rose)" stroke-width="2"/><text x="${(Math.max(x(s0),s0>0?0:x(0))+x(pe))/2}" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="var(--rose)">fer plat</text>`;
+ for(let i=s0;i<=s0+span;i++){const c=i%10===0,h=i%5===0;o+=`<line x1="${x(i)}" x2="${x(i)}" y1="${yT}" y2="${yT+(c?34:h?22:13)}" stroke="${c?'var(--cmc)':'var(--rose)'}" stroke-width="${c?2.4:1.3}"/>`;if(c)o+=`<text x="${x(i)}" y="${yT+56}" text-anchor="middle" font-size="20" font-weight="700" fill="var(--cmc)">${i/10}</text>`}
+ o+=`<text x="${W-m}" y="${yB-6}" text-anchor="end" font-size="14" fill="var(--soft)">cm</text>`;
+ if(v<=s0+span)o+=`<line x1="${x(v)}" x2="${x(v)}" y1="22" y2="${yB}" stroke="var(--green)" stroke-width="3"/>`;
+ rs.innerHTML=o;
+ const c=Math.floor(v/10),r=v%10;
+ $('read').innerHTML=mode==='defi'?'<small>Défi : place le bout de la pièce, puis clique sur Vérifier.</small>':`<span class="cm">${c} cm</span> et <span class="mm">${r} mm</span> = <span class="cm">${fr(v/10)} cm</span> = <span class="mm">${v} mm</span><small>${c} cm = ${c} × 10 = ${c*10} mm, puis + ${r} mm.</small>`;
+}
+const rro=new ResizeObserver(drawRule);rro.observe(rs);
+sl.addEventListener('input',()=>{$('dfb').textContent='';drawRule()});
+document.querySelectorAll('[data-step]').forEach(b=>b.addEventListener('click',()=>{sl.value=Math.min(300,Math.max(1,+sl.value+ +b.dataset.step));$('dfb').textContent='';drawRule()}));
+function newDefi(){const v=10+Math.floor(Math.random()*280);const asCm=Math.random()<.5&&v%10!==0;target=v;$('dq').innerHTML=asCm?`Place le bout de la pièce sur <b class="cm">${fr(v/10)} cm</b>.`:`Place le bout de la pièce sur <b class="mm">${v} mm</b>.`;$('dfb').textContent=''}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('defi').hidden=mode!=='defi';if(mode==='defi')newDefi();drawRule()}));
+$('dnew').addEventListener('click',newDefi);
+$('dchk').addEventListener('click',()=>{const v=+sl.value,f=$('dfb');if(v===target){f.textContent=`Bravo : ${v} mm = ${fr(v/10)} cm.`;f.className='res ok'}else{f.textContent=`Pas encore : tu es sur ${v} mm. ${v<target?'Avance':'Recule'} de ${Math.abs(target-v)} mm.`;f.className='res ko'}});
+
+/* ===== données des exercices ===== */
+const A=[
+ {c:'Largeur d\'un fer plat',v:4,u:'cm'},{c:'Écart entre deux barreaux',v:11,u:'cm'},{c:'Côté d\'une platine',v:12.5,u:'cm'},
+ {c:'Épaisseur d\'une tôle',v:0.3,u:'cm'},{c:'Hauteur d\'un portillon',v:1.2,u:'m'},{c:'Largeur d\'un portail',v:2.35,u:'m'}];
+const B=[
+ {c:'Épaisseur de la tôle d\'une platine',o:['8 mm','8 cm','8 m'],g:0},
+ {c:'Hauteur d\'un garde-corps d\'échafaudage (R408)',o:['1 mm','1 cm','1 m'],g:2},
+ {c:'Écart maxi entre le plancher d\'échafaudage et la façade, sans protection (R408)',o:['20 mm','20 cm','20 m'],g:1},
+ {c:'Longueur d\'une barre de commerce chez le fournisseur',o:['6 mm','6 cm','6 m'],g:2}];
+const FI=[
+ {r:1,p:'Montant',pr:'Tube carré 40 × 40 × 2',n:2,t:'1,20 m',mm:1200,done:true},
+ {r:2,p:'Traverse',pr:'Tube carré 40 × 40 × 2',n:2,t:'97 cm',mm:970},
+ {r:3,p:'Barreau',pr:'Carré plein 14',n:8,t:'1 m 12',mm:1120},
+ {r:4,p:'Patte de fixation',pr:'Fer plat 40 × 5',n:4,t:'6,5 cm',mm:65},
+ {r:5,p:'Écharpe (renfort en biais)',pr:'Fer plat 30 × 5',n:1,t:'1,46 m',mm:1460}];
+const D=[
+ {c:'Pour un autre portillon : 2 montants de 1350 mm et 2 traverses de 880 mm en tube 40 × 40 × 2. Longueur totale en mm ?',a:4460,u:'mm',h:'2 × 1350 + 2 × 880'},
+ {c:'Pour ce portillon, il faut 10 barreaux de 1250 mm. Combien de barres de 6 m de carré plein 14 dois-je commander ?',a:3,u:'barre(s)',h:'10 × 1250 = 12 500 mm. 2 barres = 12 000 mm : pas assez.'}];
+const E=[
+ {p:'Main courante',cote:1850,tol:2,me:'185,1 cm',mm:1851},
+ {p:'Lisse',cote:1785,tol:2,me:'178,2 cm',mm:1782},
+ {p:'Poteau',cote:1050,tol:2,me:'1,048 m',mm:1048},
+ {p:'Platine',cote:120,tol:1,me:'12,2 cm',mm:122}];
+const inT=(m,c,t)=>m>=c-t&&m<=c+t;
+
+/* rendu */
+const res=id=>`<div class="res" id="r-${id}" aria-live="polite"></div>`;
+$('exA').innerHTML=A.map((e,i)=>`<div class="card exo"><p class="ctx">${esc(e.c)}</p><p class="cote">${fr(e.v)} <span class="${e.u}">${e.u}</span> = ?</p><div class="item"><label class="sr" for="in-A${i}">Réponse en mm</label><input class="inp" id="in-A${i}" inputmode="decimal" autocomplete="off"><span class="mm"><b>mm</b></span><button class="btn main" type="button" data-chk="A${i}">Vérifier</button></div>${res('A'+i)}</div>`).join('');
+$('exB').innerHTML=B.map((e,i)=>`<div class="card exo"><p class="ctx">Question ${i+1}</p><p><b>${esc(e.c)}</b></p><div class="qcm">${e.o.map((o,j)=>`<label class="rad"><input type="radio" name="in-B${i}" value="${j}">${o}</label>`).join('')}</div><div class="item"><button class="btn main" type="button" data-chk="B${i}">Vérifier</button></div>${res('B'+i)}</div>`).join('');
+$('fiche').innerHTML=FI.map((f,i)=>`<tr><td data-l="Rep.">${f.r}</td><td data-l="Pièce"><b>${f.p}</b></td><td data-l="Profil">${f.pr}</td><td data-l="Nombre" class="num">${f.n}</td><td data-l="Cote du client" class="num"><b class="cm">${f.t}</b></td><td data-l="Cote de débit">${f.done?`<b class="mm">1200</b> <span class="hint">(exemple)</span>`:`<div class="item" style="margin:0"><label class="sr" for="in-C${i}">Cote de débit en mm</label><input class="inp" id="in-C${i}" inputmode="decimal" autocomplete="off"><button class="btn main" type="button" data-chk="C${i}">Vérifier</button></div>${res('C'+i)}`}</td></tr>`).join('');
+$('exD').innerHTML=D.map((e,i)=>`<div class="card exo"><p class="ctx">Commande ${i+1}</p><p><b>${esc(e.c)}</b></p><div class="item"><label class="sr" for="in-D${i}">Réponse</label><input class="inp" id="in-D${i}" inputmode="decimal" autocomplete="off"><span><b>${e.u}</b></span><button class="btn main" type="button" data-chk="D${i}">Vérifier</button></div>${res('D'+i)}</div>`).join('');
+$('exE').innerHTML=E.map((e,i)=>`<div class="card exo"><p class="ctx">${esc(e.p)}</p><p>Plan : <b class="mm">${e.cote} ± ${e.tol} mm</b> · Mesure du collègue : <b class="cm">${e.me}</b></p><div class="item"><label for="in-Ex${i}">Je convertis (brouillon) :</label><input class="inp" id="in-Ex${i}" inputmode="decimal" autocomplete="off"><span class="mm"><b>mm</b></span></div><div class="qcm"><label class="rad"><input type="radio" name="in-E${i}" value="1">Conforme</label><label class="rad"><input type="radio" name="in-E${i}" value="0">Non conforme</label></div><div class="item"><button class="btn main" type="button" data-chk="E${i}">Vérifier</button></div>${res('E'+i)}</div>`).join('');
+
+/* correction */
+function convFb(r,v,u){
+ const exp=Math.round(v*F[u]*1000)/1000;
+ if(isNaN(r))return[null,'Écris un nombre en mm, par exemple 40.'];
+ if(Math.abs(r-exp)<1e-6)return[true,`Juste : ${fr(v)} ${u} = ${fr(exp)} mm.`,null];
+ if(r<v||Math.abs(r-v)<1e-6)return[false,'Pas encore. En mm, le nombre doit être plus grand : je multiplie.','sens'];
+ if(u==='m'&&Math.abs(r-v*100)<1e-6)return[false,'Pas encore. Tu as fait × 100 (c\'est pour les cm). De m à mm : 3 colonnes, × 1000.','m'];
+ if(u==='m'&&Math.abs(r-v*10)<1e-6)return[false,'Pas encore. De m à mm, il y a 3 colonnes : × 1000.','m'];
+ if(u==='cm'&&Math.abs(r-v*100)<1e-6)return[false,'Pas encore. De cm à mm, il y a 1 seule colonne : × 10.','cm'];
+ return[false,'Pas encore. Écris le nombre dans le tableau et compte les colonnes jusqu\'aux mm.','virg'];
+}
+const radio=n=>{const r=document.querySelector(`input[name="in-${n}"]:checked`);return r?r.value:null};
+const EVAL={};
+A.forEach((e,i)=>EVAL['A'+i]=()=>convFb(num($('in-A'+i).value),e.v,e.u));
+B.forEach((e,i)=>EVAL['B'+i]=()=>{const c=radio('B'+i);if(c===null)return[null,'Coche une réponse.'];return +c===e.g?[true,`Juste : ${e.o[e.g]}.`]:[false,`Pas encore. Pense à la vraie taille : la bonne réponse est logique dans la vie réelle.`,'unite']});
+FI.forEach((f,i)=>{if(f.done)return;EVAL['C'+i]=()=>{const r=num($('in-C'+i).value);if(isNaN(r))return[null,'Écris la cote en mm.'];if(Math.abs(r-f.mm)<1e-6)return[true,`Juste : ${f.t} = ${f.mm} mm.`];const u=/cm/.test(f.t)?'cm':'m';const fb=convFb(r,f.mm/F[u],u);return[false,fb[1],fb[2]]}});
+D.forEach((e,i)=>EVAL['D'+i]=()=>{const r=num($('in-D'+i).value);if(isNaN(r))return[null,'Écris un nombre.'];return Math.abs(r-e.a)<1e-6?[true,`Juste : ${e.a} ${e.u}. (${e.h})`]:[false,'Pas encore. Aide : '+e.h,'barre']});
+E.forEach((e,i)=>EVAL['E'+i]=()=>{const c=radio('E'+i);if(c===null)return[null,'Coche conforme ou non conforme.'];const ok=inT(e.mm,e.cote,e.tol);const t=`${e.me} = ${e.mm} mm. Mini ${e.cote-e.tol}, maxi ${e.cote+e.tol} : ${ok?'conforme':'non conforme'}.`;return (c==='1')===ok?[true,'Juste. '+t]:[false,'Pas encore. Convertis d\'abord en mm, puis compare au mini et au maxi.','conf']});
+
+/* barème : critères du référentiel */
+const CR=[
+ {c:'C2.3',s:'Déterminer les quantités de matériaux',k:'Les unités sont adaptées aux quantités estimées',by:'Exercices B : 4 questions',ids:B.map((_,i)=>'B'+i),pts:2,sh:'unités adaptées'},
+ {c:'C2.3',s:'Déterminer les quantités de matériaux',k:'Les quantités nécessaires à l\'exécution sont estimées',by:'Matière à commander : 2 calculs',ids:D.map((_,i)=>'D'+i),pts:1,sh:'quantités estimées'},
+ {c:'C3.6',s:'Mesurer et tracer',k:'Les mesures et tracés sont conformes aux plans et/ou à la fiche de débit',by:'Exercices A : 6 conversions',ids:A.map((_,i)=>'A'+i),pts:8,sh:'mesures conformes au plan'},
+ {c:'C3.6',s:'Débiter',k:'Les dimensions de débit (linéaires et géométriques) sont respectées',by:'Fiche de débit : 4 cotes',ids:FI.map((f,i)=>f.done?null:'C'+i).filter(Boolean),pts:6,sh:'dimensions de débit'},
+ {c:'C4.1',s:'Vérifier la conformité du travail',k:'Les contrôles dimensionnels et géométriques sont effectués',by:'Contrôle : 4 pièces',ids:E.map((_,i)=>'E'+i),pts:3,sh:'contrôles dimensionnels'}];
+
+/* élève : liste partagée dans la Google Sheet « Liste élèves - cours M CERQUEIRA » (onglet Eleves, colonnes Classe, Prénom).
+   Pour ajouter un élève : une ligne dans la feuille, aucun cours à modifier. Liste ci-dessous = secours si la feuille ne répond pas. */
+const SHEET='1MKyHfah3wZ1yMVsrgfX0EgqVlQE1BNvPVym-fryfmjM';
+/* NOMS : nom de famille lu dans la 3e colonne (Nom) de la Google Sheet, pour SharePoint */
+let NOMS={};
+/* SP : données du bilan envoyées dans le champ Détail du Forms, lues par le flux Power Automate (une ligne dans la liste SharePoint) */
+const isoDay=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const spCode=(seq,comps,note)=>{const o=Object.assign({Nom:NOMS[st.cl+'|'+st.nm]||'',Prenom:st.nm,Classe:String(st.cl).toUpperCase(),Sequence:'Technologie',Seance:seq,postravail:'Salle Info',Num:'1',prof:'Cerqueira',Date:isoDay()},Object.fromEntries(comps.map(x=>[x.c+'F',Math.round(100*x.g/x.m)])),{Note:note});o.Ctrl=ctrlCode(o);return btoa(JSON.stringify(o).replace(/[\u007f-\uffff]/g,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0')))}; /* Détail = JSON encodé en base64 (illisible pour l'élève) + code de contrôle Ctrl. Le flux décode avec base64ToString et recalcule Ctrl. */
+const CW=['C1.1','C1.2','C2.1','C2.2','C2.3','C3.1','C3.2','C3.3','C3.4','C3.5','C3.6','C3.7','C3.8','C3.9','C3.10','C4.1','C4.2','C4.3','C4.4','C4.5'];
+function ctrlCode(o){let s=0x12D1+7*(o.Note||0)+Number(String(o.Date).replace(/-/g,''));CW.forEach((c,i)=>s+=(i+11)*(o[c+'F']||0));return s%9973}
+let CLASSES={
+ 'META28':[],
+ 'META27':[]};
+const KEY='cmmm-cours-v1';
+let st={cl:'',nm:'',first:{},ok:{},ans:{}};
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.first)st=Object.assign(st,x)}catch(e){}
+try{if(!st.cl){const p=JSON.parse(localStorage.getItem('pac-cours-v2')||'null');if(p&&p.cl){st.cl=p.cl;st.nm=p.nm||''}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const today=new Date().toLocaleDateString('fr-FR');
+const selC=$('cl'),selN=$('nm');
+const autW=document.getElementById('autreW'),autI=document.getElementById('autre');
+function fillC(){selC.innerHTML='<option value="">Choisir…</option>'+Object.keys(CLASSES).map(c=>`<option>${esc(c)}</option>`).join('');selC.value=CLASSES[st.cl]?st.cl:'';fillN()}
+function fillN(){const L=CLASSES[selC.value]||[];selN.innerHTML='<option value="">Choisir…</option>'+L.map(n=>`<option>${esc(n)}</option>`).join('')+(selC.value?'<option value="__autre">Je ne suis pas dans la liste</option>':'');selN.disabled=!selC.value;
+ const hors=!!(selC.value&&st.nm&&!L.includes(st.nm));selN.value=hors?'__autre':(L.includes(st.nm)?st.nm:'');autW.hidden=!hors;if(hors)autI.value=st.nm}
+fillC();
+selC.addEventListener('change',()=>{st.cl=selC.value;st.nm='';autI.value='';fillN();save();bilan()});
+selN.addEventListener('change',()=>{const a=selN.value==='__autre';autW.hidden=!a;st.nm=a?autI.value.trim():selN.value;if(a)autI.focus();save();bilan()});
+autI.addEventListener('input',()=>{st.nm=autI.value.trim().slice(0,30);save();bilan()});
+/* lecture de la Google Sheet (partagée « tous les utilisateurs disposant du lien : lecteur ») */
+(()=>{const cb='__eleves'+Date.now(),sc=document.createElement('script');
+ window[cb]=r=>{try{const m={};(r.table.rows||[]).forEach(x=>{const v=k=>x.c&&x.c[k]&&x.c[k].v!=null?String(x.c[k].v).trim():'';const c=v(0),n=v(1);if(c&&n&&!/^classe$/i.test(c)){(m[c]=m[c]||[]).includes(n)||m[c].push(n);if(v(2))NOMS[c+'|'+n]=v(2)}});
+  if(Object.keys(m).length){Object.values(m).forEach(a=>a.sort((x,y)=>x.localeCompare(y,'fr')));CLASSES=Object.fromEntries(Object.keys(m).sort().map(k=>[k,m[k]]));fillC();bilan()}}catch(e){}try{delete window[cb]}catch(e){}sc.remove()};
+ sc.onerror=()=>sc.remove();
+ sc.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=Eleves`;
+ document.head.appendChild(sc)})();
+
+function showR(id,r){const e=$('r-'+id);e.textContent=r[1];e.className='res '+(r[0]===true?'ok':r[0]===false?'ko':'');
+ if(r[0]===false&&r[2]){const a=document.createElement('button');a.type='button';a.className='btn';a.style.cssText='min-height:36px;margin-left:8px;font-size:14px';a.textContent='Besoin d\'aide ?';a.onclick=()=>openBot(r[2]);e.appendChild(a)}
+ if(st.first[id]!==undefined)e.insertAdjacentHTML('beforeend',` <span class="first">(1er essai : ${st.first[id]?'juste':'faux'})</span>`)}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-chk]');if(!b)return;
+ const id=b.dataset.chk,r=EVAL[id]();
+ if(r[0]!==null){if(st.first[id]===undefined)st.first[id]=r[0];st.ok[id]=r[0]}
+ showR(id,r);save();bilan();
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('in-')){st.ans[t.id]=t.value;save()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&t.name.startsWith('in-')){st.ans[t.name]=t.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('in-')){const b=e.target.closest('.card,td')?.querySelector('[data-chk]');if(b){e.preventDefault();b.click()}}});
+function restore(){
+ for(const[k,v]of Object.entries(st.ans)){const el=document.getElementById(k);if(el&&el.tagName==='INPUT'&&el.type!=='radio')el.value=v;else{const r=document.querySelector(`input[name="${k}"][value="${v}"]`);if(r)r.checked=true}}
+ for(const id of Object.keys(st.first))if(EVAL[id])showR(id,EVAL[id]());
+}
+const lvl=x=>x<0.4?'Non acquis':x<0.7?'En cours d\'acquisition':x<1?'Acquis':'Maîtrisé';
+/* Mon bilan : le bilan est aussi copié dans la Google Sheet privée « Bilans élèves » (script Google), pour la page « Mon bilan » de l'élève.
+   BILANS_URL = adresse du script (Déployer > Application Web, finit par /exec). Vide = rien n'est copié. */
+const BILANS_URL='https://script.google.com/macros/s/AKfycbwdS1JbQnyHW51ZfVPk-3MsaBsyp5ZM_AXoMy7kJHCh2vc6Q9dpaiurtT8TA3LNiS_gaA/exec';
+var lastSP='';
+function envoiBilan(){if(!BILANS_URL||!lastSP)return;try{if(navigator.sendBeacon&&navigator.sendBeacon(BILANS_URL,lastSP))return}catch(e){}try{fetch(BILANS_URL,{method:'POST',mode:'no-cors',body:lastSP})}catch(e){}}
+const FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xClvHDbh6E6YZHAeKJS1DGezY7-auXRHsDmmk7bHFPpUM1hUVlNFMlg5M1NNV09TQjIwVjRURDFLNC4u';
+const FQ=['rad2d7ccc114e4772a274cda96aa4d0f8','r8492ce845c1a45538f948e9f5f58a7c9','r425d6f88f5a540f08b0ba85f27936e2f','ree099e84f44a427da2467b7ba28db815','r854184f43c7342d5a8368743508ebf6b','r9070966ff7ec4ad8a175e022a6c0849e','r11dd5563fbd84f5091bee91c05f3d287'];
+let btxt='';
+function bilan(){
+ const sc=id=>st.first[id]===true?1:0;
+ const half=x=>Math.round(x*2)/2,f1=x=>String(x).replace('.',',');
+ const rows=CR.map(r=>({...r,got:half(r.pts*r.ids.reduce((a,id)=>a+sc(id),0)/r.ids.length),max:r.pts,nq:r.ids.length}));
+ const MAX=20;
+ $('bar').innerHTML=rows.map(r=>`<tr><td data-l="Compétence"><span class="code">${r.c}</span></td><td data-l="Sous-compétence">${r.s}</td><td data-l="Critère">${r.k}</td><td data-l="Évalué par">${r.by}</td><td data-l="Points" class="num">${r.max} pts<br><small>${r.nq} questions</small></td><td data-l="Mon score" class="num"><b>${f1(r.got)} / ${r.max}</b></td></tr>`).join('')
+  +`<tr><td data-l="" colspan="4"><b>Total</b></td><td data-l="Points" class="num"><b>${MAX} pts</b></td><td data-l="Mon score" class="num"><b>${f1(rows.reduce((a,r)=>a+r.got,0))} / ${MAX}</b></td></tr>`;
+ const comps=['C2.3','C3.6','C4.1'].map(c=>{const rs=rows.filter(r=>r.c===c);const g=rs.reduce((a,r)=>a+r.got,0),m=rs.reduce((a,r)=>a+r.max,0);return{c,s:[...new Set(rs.map(r=>r.s))].join(' · '),g,m}});
+ const tot=comps.reduce((a,x)=>a+x.g,0),done=Object.keys(st.first).length,all=CR.reduce((a,r)=>a+r.ids.length,0);
+ $('bwho').textContent=(st.nm?`${st.nm} · ${st.cl}`:'Choisis ta classe et ton nom en haut de la page.')+' · '+today;
+ $('btot').textContent=f1(tot)+' / '+MAX;
+ $('bdone').textContent=`${done} réponses sur ${all}.`;
+ $('bcomp').innerHTML=comps.map(x=>`<p style="margin:0 0 6px"><span class="code">${x.c}</span><b>${x.s}</b> : ${f1(x.g)} / ${x.m}</p><div class="meter" style="margin-bottom:16px"><i style="width:${100*x.g/x.m}%"></i></div>`).join('');
+ $('hello').textContent=st.nm?`Bonjour ${st.nm} !`:'';
+ const cs=x=>`${f1(x.g)}/${x.m} (${lvl(x.g/x.m)})`;
+ const det=`Du cm au mm · C2.3 ${cs(comps[0])} · ${rows.map(r=>r.c+' '+r.sh+' '+f1(r.got)+'/'+r.max).join(' · ')} · ${done}/${all} réponses`;
+ const v=[st.cl,st.nm,today,cs(comps[1]),cs(comps[2]),`${f1(tot)}/${MAX}`,spCode('Du cm au mm',comps,Math.round(tot))];
+ lastSP=v[6];
+ $('send').href=FORM+FQ.map((q,i)=>i>2&&i<6?'':'&'+q+'='+encodeURIComponent(v[i])).join('')/* C3.6, C4.1 et Total ne sont plus envoyés : tout est dans Détail */;
+ btxt=`Du cm au mm ; ${st.cl||'?'} ; ${st.nm||'?'} ; ${today} ; C2.3 ${cs(comps[0])} ; C3.6 ${cs(comps[1])} ; C4.1 ${cs(comps[2])} ; Total ${f1(tot)}/${MAX}`;
+}
+$('send').addEventListener('click',e=>{if(!st.nm){e.preventDefault();$('cmsg').textContent='Choisis d\'abord ta classe et ton prénom en haut de la page.'}else envoiBilan()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btxt);$('cmsg').textContent='Bilan copié.'}catch(e){$('cmsg').textContent=btxt}});
+let armed=false;
+$('reset').addEventListener('click',e=>{
+ if(!armed){armed=true;e.target.textContent='Sûr ? Cliquer encore pour tout effacer';setTimeout(()=>{armed=false;e.target.textContent='Tout recommencer'},4000);return}
+ st={cl:st.cl,nm:st.nm,first:{},ok:{},ans:{}};save();location.reload();
+});
+if(location.hash==='#corrige')$('corr').hidden=false;
+$('key').innerHTML=[
+ ...A.map((e,i)=>[`A${i+1} · ${e.c}`,`${fr(e.v)} ${e.u} = ${fr(e.v*F[e.u])} mm`]),
+ ...B.map((e,i)=>[`B${i+1} · ${e.c}`,e.o[e.g]]),
+ ...FI.filter(f=>!f.done).map(f=>[`Débit · ${f.p}`,`${f.t} = ${f.mm} mm`]),
+ ...D.map((e,i)=>[`Commande ${i+1}`,`${e.a} ${e.u} (${e.h})`]),
+ ...E.map(e=>[`Contrôle · ${e.p}`,`${e.me} = ${e.mm} mm → ${inT(e.mm,e.cote,e.tol)?'conforme':'non conforme'} (${e.cote-e.tol} à ${e.cote+e.tol})`])
+].map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('');
+restore();bilan();
+
+/* ===== vocabulaire ===== */
+const VOC=[['Cote','La dimension écrite sur le plan. Sans unité, elle est en mm.'],['Débit','Couper une barre à la bonne longueur, à la scie ou à la tronçonneuse.'],['Fiche de débit','La liste des pièces à couper : repère, profil, nombre, cote en mm.'],['Barre de commerce','La barre vendue par le fournisseur, en général de 6 m.'],['Tube carré 40 × 40 × 2','Côté 40 mm, épaisseur 2 mm. Les profils s\'écrivent en mm.'],['Fer plat 40 × 5','Largeur 40 mm, épaisseur 5 mm.'],['Montant / traverse','Montant : pièce verticale. Traverse : pièce horizontale.'],['Tolérance','L\'écart permis. 850 ± 2 : de 848 à 852 mm.'],['Mètre ruban','Pour les grandes longueurs. Il est gradué en cm et en mm.'],['Réglet','Règle en acier, graduée en mm, pour tracer et mesurer.'],['Conforme','La mesure est entre le mini et le maxi.'],['Conversion','Changer d\'unité sans changer la longueur : 1 m = 100 cm = 1000 mm.']];
+$('voc').innerHTML=VOC.map(([a,b])=>`<li><b>${a}</b> : ${b}</li>`).join('');
+
+/* ===== calculatrice de commande (4 opérations, sans conversion) ===== */
+{let ex='',done=false;const out=$('cout'),cx=$('cexp');
+ const show=t=>{out.textContent=t;};
+ const calc=e=>{const tk=e.replace(/,/g,'.').match(/\d+(\.\d+)?|[+−×÷]/g)||[];const n=[],o=[],P={'+':1,'−':1,'×':2,'÷':2};
+  const ap=()=>{const b=n.pop(),a=n.pop(),op=o.pop();n.push(op==='+'?a+b:op==='−'?a-b:op==='×'?a*b:a/b)};
+  for(const t of tk){if(P[t]){while(o.length&&P[o[o.length-1]]>=P[t])ap();o.push(t)}else n.push(+t)}
+  while(o.length&&n.length>1)ap();return n[0]};
+ const fmtc=v=>!isFinite(v)?'Erreur':String(Math.round(v*1000)/1000).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+ const press=k=>{
+  if(k==='C'){ex='';done=false;cx.innerHTML='&nbsp;';show('0');return}
+  if(k==='⌫'){if(done)return;ex=ex.slice(0,-1);show(ex||'0');return}
+  if(k==='='){if(!ex||/[+−×÷]$/.test(ex))return;const v=calc(ex);cx.textContent=ex+' =';show(fmtc(v));ex=isFinite(v)?String(Math.round(v*1000)/1000).replace('.',','):'';done=true;return}
+  const isOp=/[+−×÷]/.test(k);
+  if(done&&!isOp)ex='';done=false;
+  if(isOp){if(!ex)return;if(/[+−×÷]$/.test(ex))ex=ex.slice(0,-1)}
+  if(k===','){const last=ex.split(/[+−×÷]/).pop();if(last.includes(','))return;if(last==='')ex+='0'}
+  if(ex.length>40)return;ex+=k;show(ex)};
+ $('calc').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(b)press(b.dataset.ck)});
+ const KM={'*':'×','x':'×','/':'÷','-':'−','+':'+','.':',',',':',','Enter':'=','=':'=','Backspace':'⌫','Escape':'C'};
+ $('calc').addEventListener('keydown',e=>{const k=/^\d$/.test(e.key)?e.key:KM[e.key];if(k){e.preventDefault();press(k)}});
+ $('calc').tabIndex=-1;}
+/* ===== tableau fixe (sans calcul) ===== */
+{const tcs=[...document.querySelectorAll('.tc')];
+ $('tcclr').addEventListener('click',()=>tcs.forEach(t=>t.value=''));
+ tcs.forEach((t,i)=>t.addEventListener('input',()=>{t.value=t.value.replace(/[^0-9,]/g,'');if(/^[0-9]$/.test(t.value)&&tcs[i+1]&&i%5!==4)tcs[i+1].focus()}));
+ const ks=$('conv'),kt=$('ktab');
+ const kset=o=>{ks.classList.toggle('open',o);kt.setAttribute('aria-expanded',o);try{localStorage.setItem('cmmm-conv',o?'1':'0')}catch(e){}};
+ kt.addEventListener('click',()=>kset(!ks.classList.contains('open')));
+ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#conv"]');if(a){e.preventDefault();kset(true)}});
+ let ko=null;try{ko=localStorage.getItem('cmmm-conv')}catch(e){}
+ kset(ko===null?innerWidth>=1400:ko==='1');}
+}
+</script>
+</body>
+</html>
