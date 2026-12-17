@@ -835,7 +835,13 @@ document.getElementById('svopen').addEventListener('change',async e=>{const fi=e
  if(f.prenom&&(f.classe!==st.cl||f.prenom!==st.nm))switchTo(f.classe,f.prenom);
  Object.assign(st,fusion(f.data,{first:st.first,ok:st.ok,ans:st.ans,br:st.br,tab:st.tab,maj:st.maj}));save();apply();
  svOut('✓ Travail de '+(f.prenom||'')+' repris depuis le fichier.','ok');if(cloudCode)cloudLater()});
-function envoiBilan(){if(!BILANS_URL||!lastSP)return;try{if(navigator.sendBeacon&&navigator.sendBeacon(BILANS_URL,lastSP))return}catch(e){}try{fetch(BILANS_URL,{method:'POST',mode:'no-cors',body:lastSP})}catch(e){}}
+/* Envoi du bilan vers « Mon bilan ». Le bilan envoyé, le travail enregistré n'est plus utile : le script Google efface la ligne de l'élève
+   dans l'onglet Sauvegardes (ref = code du cours) et le cours efface la sauvegarde de cet ordinateur et arrête l'enregistrement en ligne. */
+function envoiBilan(){if(!BILANS_URL||!lastSP)return;
+ clearTimeout(cloudT);cloudT=0;cloudCode='';LS.del(skey(st.cl,st.nm));
+ {const e=document.getElementById('svst');if(e){e.style.color='';e.textContent='✓ Bilan envoyé : ton travail enregistré est effacé (il n\'est plus utile).'}}
+ const u=BILANS_URL+'?ref='+encodeURIComponent(COURS);
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(u,lastSP))return}catch(e){}try{fetch(u,{method:'POST',mode:'no-cors',body:lastSP})}catch(e){}}
 const FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xClvHDbh6E6YZHAeKJS1DGezY7-auXRHsDmmk7bHFPpUM1hUVlNFMlg5M1NNV09TQjIwVjRURDFLNC4u';
 const FQ=['rad2d7ccc114e4772a274cda96aa4d0f8','r8492ce845c1a45538f948e9f5f58a7c9','r425d6f88f5a540f08b0ba85f27936e2f','ree099e84f44a427da2467b7ba28db815','r854184f43c7342d5a8368743508ebf6b','r9070966ff7ec4ad8a175e022a6c0849e','r11dd5563fbd84f5091bee91c05f3d287'];
 /* v = [Classe, Prénom, Date, -, -, -, (texte lisible), Détail] : seuls Classe, Prénom, Date et Détail sont envoyés, comme dans les autres cours */
