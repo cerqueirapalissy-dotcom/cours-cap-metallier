@@ -28,7 +28,7 @@ header{background:#1d2a6e;color:#fff;padding:10px max(4vw,14px)}
 .logo img{height:40px;width:auto}
 .who{text-align:right;font:500 14px/1.35 Ubuntu,sans-serif}
 .who b{display:block;font-size:17px;white-space:nowrap}
-main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 120px}
+main{flex:1;width:100%;max-width:860px;margin:0 auto;padding:16px max(4vw,14px) 120px}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;margin-bottom:6px}
 .bar .t{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--soft);font-weight:700}
 .meter{height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin-top:6px}
@@ -86,7 +86,13 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 .helpp details{border-top:1px solid var(--line);padding:6px 0}
 .helpp summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
 /* fiche à imprimer (vue professeur) */
-.fiches{display:grid;gap:18px}
+.fiches{display:grid;gap:18px;margin-top:18px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 12px}.pg .w2{grid-column:span 2}
+@media (max-width:420px){.pg .w2{grid-column:auto}}
+select.inp{width:100%}
+.lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}.lh h3{margin:0;flex:1 1 100%}
+.st{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sa{display:flex;gap:16px}
 .fiche{border:2px dashed var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;background:#fff;color:#141a33;break-inside:avoid}
 .fiche .fl{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;gap:10px}
 .fiche .fl img{height:44px}
@@ -367,36 +373,118 @@ async function open(c){
  }catch(e){login('Pas de connexion avec le lycée. Vérifiez internet puis réessayez.')}
 }
 
-/* ---- vue professeur : fiches à imprimer avec QR code (adresse …/pfmp-tuteur/?fiche) ---- */
+/* ---- vue professeur (adresse …/pfmp-tuteur/?prof) : saisir les stages, créer les codes, imprimer les fiches QR ---- */
 function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
-function fiches(){
+const frD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
+const DEMO_P={stages:[
+ {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:15,rep:20},
+ {classe:'META27',prenom:'Sami',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Serrurerie du Centre',tuteur:'Mme Dubois',code:'000001',etat:'En cours',pos:12,rep:7},
+ {classe:'META28',prenom:'Inès',pfmp:1,du:'2027-03-08',au:'2027-03-26',entreprise:'',tuteur:'',code:'000002',etat:'',pos:4,rep:0}],
+ eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:20};
+let P=null,pc='',edit='',sel=new Set(),suppr='';
+function prof(msg){
  nav.hidden=true;
- app.innerHTML=`<section class="noprint"><p class="kick">Vue professeur</p><h2>Fiches tuteur à imprimer</h2>
- <p>Collez les codes tuteurs de l'onglet PFMP (colonne H), un par ligne ou séparés par des espaces, puis imprimez (Ctrl + P). Chaque fiche porte un QR code qui ouvre directement le livret de l'élève.</p>
- <textarea id="codes" style="min-height:110px" placeholder="Ex. : 000000"></textarea>
- <p><button class="btn main" id="mk" type="button">Créer les fiches</button></p><p class="msg" id="fm"></p></section><div class="fiches" id="fz"></div>`;
- $('mk').addEventListener('click',async()=>{
-  const L=[...new Set(($('codes').value.match(/\d{6}/g)||[]))],fz=$('fz'),fm=$('fm');fz.innerHTML='';
-  if(!L.length){fm.className='msg ko';fm.textContent='Aucun code à 6 chiffres trouvé.';return}
-  fm.className='msg';fm.textContent='Préparation…';let n=0;
-  for(const c of L){let r;
-   try{r=c==='000000'?DEMO:await ask({act:'pfmp',code:c})}catch(e){r=null}
-   if(!r||!r.ok){fz.insertAdjacentHTML('beforeend',`<p class="msg ko noprint">Code ${esc(c)} : introuvable.</p>`);continue}
-   const url=SITE+'?c='+c;n++;
-   fz.insertAdjacentHTML('beforeend',`<article class="fiche"><div class="fl"><img alt="Lycée Bernard Palissy" src="${LOGO}"><span><b>CAP Métallier</b> · M CERQUEIRA</span></div>
-    <div><h3>Livret de stage de ${esc(r.prenom)} (${esc(r.classe)})</h3><p style="margin:0">PFMP n° ${r.pfmp}${r.du?` · du ${esc(r.du)} au ${esc(r.au)}`:''}${r.entreprise?` · ${esc(r.entreprise)}`:''}</p>
+ try{pc=sessionStorage.getItem('pfmp-prof')||''}catch(e){}
+ if(pc&&!msg)return profCharger();
+ app.innerHTML=`<section class="card"><p class="kick">Vue professeur</p><h2>Stages PFMP</h2>
+ <p>Tapez votre code professeur (8 chiffres). Vous le trouvez dans la Google Sheet « Bilans élèves », menu Bilans élèves › « PFMP : afficher mon code professeur ».</p>
+ <form id="pf" novalidate><label class="l" for="pcd">Code professeur</label>
+ <input class="inp code" id="pcd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:11em">
+ <p class="msg ${msg?'ko':''}">${esc(msg||'')}</p><button class="btn main" type="submit">Ouvrir</button></form>
+ <p class="hint" style="margin-top:22px">Pour essayer sans rien enregistrer : <button class="more" type="button" id="pex">voir un exemple</button></p></section>`;
+ $('pf').addEventListener('submit',e=>{e.preventDefault();pc=$('pcd').value.replace(/\D/g,'');profCharger()});
+ $('pex').addEventListener('click',()=>{pc='00000000';profCharger()});
+}
+async function profAsk(params){
+ if(pc==='00000000')return profDemo(params);
+ return ask(Object.assign({act:'pfmpprof',pc},params));
+}
+function profDemo(p){   // exemple : tout se passe dans la page
+ const D=P&&P.demo?P:Object.assign(JSON.parse(JSON.stringify(DEMO_P)),{demo:true});
+ const f=()=>({classe:p.classe,prenom:p.prenom,pfmp:+p.pfmp,du:p.du,au:p.au,entreprise:p.entreprise,tuteur:p.tuteur});
+ if(p.op==='ajout'){const code=String(100000+Math.floor(Math.random()*900000));D.stages.push(Object.assign(f(),{code,etat:'',pos:6,rep:0}));D.code=code;D.cases=6}
+ else D.code='';
+ if(p.op==='modif'){const s=D.stages.find(x=>x.code===p.code);if(s)Object.assign(s,f())}
+ if(p.op==='suppr')D.stages=D.stages.filter(x=>x.code!==p.code);
+ return Promise.resolve(Object.assign(D,{ok:true}));
+}
+async function profCharger(params,okMsg){
+ const m=$('pmsg');if(m){m.className='msg';m.textContent='Un instant…'}else app.innerHTML='<p class="msg">Ouverture…</p>';
+ let r;try{r=await profAsk(params||{})}catch(e){r={ok:false,err:'reseau'}}
+ if(!r||!r.ok){
+  if(r&&(r.err==='code'||r.err==='bloque')){try{sessionStorage.removeItem('pfmp-prof')}catch(e){}pc='';return prof(r.err==='bloque'?'Trop d\'essais. Réessayez dans 15 minutes.':'Code professeur faux.')}
+  if(!P)return prof('Pas de connexion avec la Google Sheet. Le script a-t-il été redéployé ?');
+  const mm=$('pmsg');mm.className='msg ko';mm.textContent=r&&r.err==='champs'?'Classe, élève et n° de PFMP sont obligatoires.':'Échec : vérifiez la connexion et réessayez.';return;
+ }
+ if(pc!=='00000000')try{sessionStorage.setItem('pfmp-prof',pc)}catch(e){}
+ P=r;profVue(okMsg?okMsg(r):'');
+}
+function profVue(okMsg){
+ const cls=Object.keys(P.eleves||{}).sort();
+ const old=k=>{const e=$(k);return e?e.value:''};
+ const keep={classe:old('fc'),pfmp:old('fp'),du:old('fd'),au:old('fa'),fil:old('fil')};
+ const s=edit?P.stages.find(x=>x.code===edit):null;
+ const v=s?{classe:s.classe,prenom:s.prenom,pfmp:String(s.pfmp),du:s.du,au:s.au,entreprise:s.entreprise,tuteur:s.tuteur}:{classe:keep.classe,prenom:'',pfmp:keep.pfmp,du:keep.du,au:keep.au,entreprise:'',tuteur:''};
+ const L=P.stages.filter(x=>!keep.fil||x.classe===keep.fil||('P'+x.pfmp)===keep.fil);
+ const etat=x=>x.etat==='Envoyé'?`<span class="tag p3">Envoyé</span>`:x.etat?`<span class="tag p2">${esc(x.etat)} · ${x.rep}/${P.total}</span>`:`<span class="tag">Pas commencé</span>`;
+ app.innerHTML=`<section class="noprint"><p class="kick">Vue professeur${P.demo?' · exemple, rien n\'est enregistré':''}</p><h2>Stages PFMP</h2>
+ <div class="box"><h3 style="margin-top:0">${s?'Modifier le stage de '+esc(s.prenom):'Ajouter un stage'}</h3>
+ <div class="pg">
+  <div><label class="l" for="fc">Classe</label><select class="inp" id="fc"><option value="">Choisir…</option>${cls.map(c=>`<option ${c===v.classe?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+  <div><label class="l" for="fe">Élève</label><select class="inp" id="fe"></select></div>
+  <div><label class="l" for="fp">PFMP n°</label><select class="inp" id="fp">${['1','2','3','4'].map(n=>`<option ${n===v.pfmp?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div><label class="l" for="fd">Du</label><input class="inp" type="date" id="fd" value="${esc(v.du)}"></div>
+  <div><label class="l" for="fa">Au</label><input class="inp" type="date" id="fa" value="${esc(v.au)}"></div>
+  <div class="w2"><label class="l" for="fn">Entreprise</label><input class="inp" id="fn" maxlength="120" value="${esc(v.entreprise)}" placeholder="Nom de l'entreprise"></div>
+  <div class="w2"><label class="l" for="ft">Tuteur</label><input class="inp" id="ft" maxlength="120" value="${esc(v.tuteur)}" placeholder="Ex. : M. Martin, chef d'atelier"></div>
+ </div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn main" id="fok" type="button">${s?'Enregistrer':'Ajouter et créer le code'}</button>${s?'<button class="btn" id="fx" type="button">Annuler</button>':''}</p>
+ <p class="msg ${okMsg?'ok':''}" id="pmsg">${esc(okMsg||'')}</p></div>
+ <div class="lh"><h3>${L.length} stage${L.length>1?'s':''}</h3>
+  <select class="inp" id="fil" aria-label="Filtrer" style="max-width:14em"><option value="">Tous</option>${cls.map(c=>`<option ${c===keep.fil?'selected':''}>${esc(c)}</option>`).join('')}${[1,2,3,4].map(n=>`<option value="P${n}" ${'P'+n===keep.fil?'selected':''}>PFMP ${n}</option>`).join('')}</select>
+  <button class="btn" id="fall" type="button">Tout cocher</button><button class="btn main" id="fprint" type="button">Fiches QR des cochés (${sel.size})</button></div>
+ <div class="sl">${L.map(x=>`<div class="st"><label class="chk" style="margin:0"><input type="checkbox" data-sel="${esc(x.code)}" ${sel.has(x.code)?'checked':''}><span><b>${esc(x.prenom)}</b> · ${esc(x.classe)} · PFMP ${esc(x.pfmp)}</span></label>
+  <span class="hint">${x.du?esc(frD(x.du))+' → '+esc(frD(x.au)):'Dates à compléter'} · ${esc(x.entreprise||'Entreprise à compléter')}${x.tuteur?' · '+esc(x.tuteur):''}</span>
+  <span>Code tuteur <b style="letter-spacing:.15em">${esc(x.code)}</b> · ${etat(x)} · positionnement ${x.pos}/18</span>
+  <span class="sa"><button class="more" data-ed="${esc(x.code)}" type="button">Modifier</button><button class="more" data-del="${esc(x.code)}" type="button" style="color:var(--rose)">${suppr===x.code?'Confirmer la suppression ?':'Supprimer'}</button></span></div>`).join('')||'<p class="hint">Aucun stage pour l\'instant.</p>'}</div>
+ <p class="hint" style="margin-top:18px"><button class="more" id="pout" type="button">Se déconnecter</button></p></section>
+ <div class="fiches" id="fz"></div>`;
+ const fc=$('fc'),fe=$('fe');
+ const fillE=()=>{const n=(P.eleves[fc.value]||[]).slice();if(v.prenom&&fc.value===v.classe&&!n.includes(v.prenom))n.push(v.prenom);fe.innerHTML='<option value="">Choisir…</option>'+n.map(x=>`<option ${x===v.prenom?'selected':''}>${esc(x)}</option>`).join('')};
+ fillE();fc.addEventListener('change',fillE);
+ $('fok').addEventListener('click',()=>{
+  const d={classe:fc.value,prenom:fe.value,pfmp:$('fp').value,du:$('fd').value,au:$('fa').value,entreprise:$('fn').value,tuteur:$('ft').value};
+  const m=$('pmsg');if(!d.classe||!d.prenom){m.className='msg ko';m.textContent='Choisissez la classe et l\'élève.';return}
+  if(d.du&&d.au&&d.au<d.du){m.className='msg ko';m.textContent='La date de fin est avant la date de début.';return}
+  const wasEdit=edit;
+  profCharger(Object.assign({op:wasEdit?'modif':'ajout',code:wasEdit},d),r=>{edit='';return wasEdit?'Stage modifié.':`Stage de ${d.prenom} ajouté. Code tuteur : ${r.code}.${r.cases?' Positionnement rempli avec ses évaluations ('+r.cases+' cases).':''}`});
+ });
+ if($('fx'))$('fx').addEventListener('click',()=>{edit='';profVue('')});
+ $('fil').addEventListener('change',()=>profVue(''));
+ app.querySelectorAll('[data-ed]').forEach(b=>b.addEventListener('click',()=>{edit=b.dataset.ed;suppr='';profVue('');scrollTo({top:0})}));
+ app.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.del;if(suppr!==c){suppr=c;profVue('');return}suppr='';sel.delete(c);profCharger({op:'suppr',code:c},()=>'Stage supprimé.')}));
+ app.querySelectorAll('[data-sel]').forEach(b=>b.addEventListener('change',()=>{b.checked?sel.add(b.dataset.sel):sel.delete(b.dataset.sel);$('fprint').textContent=`Fiches QR des cochés (${sel.size})`}));
+ $('fall').addEventListener('click',()=>{L.forEach(x=>sel.add(x.code));profVue('')});
+ $('fprint').addEventListener('click',()=>{
+  const F=P.stages.filter(x=>sel.has(x.code)),fz=$('fz');
+  if(!F.length){const m=$('pmsg');m.className='msg ko';m.textContent='Cochez d\'abord des stages.';return}
+  fz.innerHTML=`<p class="noprint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn main" id="imp" type="button">Imprimer</button><span class="hint">ou Ctrl + P</span></p>`+F.map(r=>{const url=SITE+'?c='+r.code;
+   return `<article class="fiche"><div class="fl"><img alt="Lycée Bernard Palissy" src="${LOGO}"><span><b>CAP Métallier</b> · M CERQUEIRA</span></div>
+    <div><h3>Livret de stage de ${esc(r.prenom)} (${esc(r.classe)})</h3><p style="margin:0">PFMP n° ${esc(r.pfmp)}${r.du?` · du ${esc(frD(r.du))} au ${esc(frD(r.au))}`:''}${r.entreprise?` · ${esc(r.entreprise)}`:''}</p>
     <ol><li>Scannez le QR code avec l'appareil photo du téléphone.</li><li>Lisez les objectifs du stage.</li><li>En fin de stage, répondez aux questions (5 à 7 min) et envoyez.</li></ol>
     <p style="margin:0;font-size:14px">L'attestation de stage (cachet + signature) reste sur papier.</p></div>
-    <div class="qr">${qr(url)}<p>${esc(c)}</p></div><div class="u">Sans QR code : ${esc(SITE)} puis le code ${esc(c)}</div></article>`)}
-  fm.className='msg ok';fm.textContent=n+' fiche'+(n>1?'s':'')+' prête'+(n>1?'s':'')+'. Imprimez avec Ctrl + P.';
+    <div class="qr">${qr(url)}<p>${esc(r.code)}</p></div><div class="u">Sans QR code : ${esc(SITE)} puis le code ${esc(r.code)}</div></article>`}).join('');
+  $('imp').addEventListener('click',()=>{try{print()}catch(e){}});
+  fz.scrollIntoView({behavior:'smooth'});
  });
+ $('pout').addEventListener('click',()=>{try{sessionStorage.removeItem('pfmp-prof')}catch(e){}pc='';P=null;prof('')});
 }
 
 $('helpb').addEventListener('click',()=>{const p=$('helpp');p.hidden=!p.hidden;$('helpb').setAttribute('aria-expanded',!p.hidden)});
 $('helpx').addEventListener('click',()=>{$('helpp').hidden=true;$('helpb').setAttribute('aria-expanded','false')});
 
 const Q=new URLSearchParams(location.search);
-if(Q.has('fiche')||location.hash==='#fiche')fiches();
+if(Q.has('prof')||Q.has('fiche')||location.hash==='#prof')prof('');
 else if(Q.get('c'))open(Q.get('c'));
 else if(location.hash==='#demo')start(JSON.parse(JSON.stringify(DEMO)),'000000');
 else login('');
