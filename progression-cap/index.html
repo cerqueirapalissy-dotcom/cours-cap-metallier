@@ -159,11 +159,14 @@ const TRI={1:'sept. à déc.',2:'janv. à mars',3:'avril à juin'};
 let LIENS=[
  {de:'A1T1-MAT01',vers:'A1T1-TEC01',txt:"La conversion en millimètres sert directement à lire et écrire la mesure du pied à coulisse."},
  {de:'A1T1-MAT01',vers:'A2T2-TEC02',txt:"Les cotes du dossier sont en mm et la matière se commande en m : on convertit pour la mise en barre."},
- {de:'A1T1-TEC01',vers:'A2T2-TEC02',txt:"Après l'étude, les pièces de l'étagère sont fabriquées puis contrôlées au pied à coulisse."}
+ {de:'A1T1-TEC01',vers:'A2T2-TEC02',txt:"Après l'étude, les pièces de l'étagère sont fabriquées puis contrôlées au pied à coulisse."},
+ {de:'A1T1-TEC01',vers:'A1T1-PRE01',txt:"Le diamètre du foret se lit en millimètres, et se contrôle au pied à coulisse."},
+ {de:'A1T1-PRE01',vers:'A2T2-TEC02',txt:"Les pièces de l'étagère sont percées sur la perceuse à colonne, avec les mêmes règles de sécurité."}
 ];
 let COURS=[
  {ref:'A1T1-MAT01',an:1,tri:1,ordre:1,type:'maths',t:'Du centimètre au millimètre',c:['C2.3','C3.6','C4.1'],url:'../A1T1-MAT01-cm-mm/'},
  {ref:'A1T1-TEC01',an:1,tri:1,ordre:2,type:'techno',t:'Lire un pied à coulisse',c:['C3.6','C4.1'],url:'../A1T1-TEC01-pied-a-coulisse/'},
+ {ref:'A1T1-PRE01',an:1,tri:1,ordre:3,type:'prev',t:'La perceuse à colonne en sécurité',c:['C3.1','C3.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE01-perceuse-a-colonne/'},
  {ref:'A2T2-TEC02',an:2,tri:2,ordre:1,type:'techno',t:"Étudier une pièce : l'étagère",c:['C2.1','C2.2','C2.3'],url:'../A2T2-TEC02-etude-etagere/'}
 ];
 
