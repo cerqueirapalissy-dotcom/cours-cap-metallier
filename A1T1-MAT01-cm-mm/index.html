@@ -216,7 +216,18 @@ td.add{opacity:.75;text-decoration:underline dotted}
 .ck{min-height:52px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:700 22px Ubuntu,sans-serif;cursor:pointer}
 .ck.op{border-color:var(--navy);color:var(--navy)}.ck.eq{background:var(--rose);border-color:var(--rose);color:#fff}
 .ck.cl{grid-column:span 2;font-size:17px}
+.savebox{margin-top:14px;padding:12px 16px;border:2px solid var(--navy);border-radius:14px;background:var(--bg)}
+.savebox .svt{margin:0;font-weight:700;font-size:18px}
+.savebox .svrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:8px}
+.savebox .svrow label{font-weight:700}
+.savebox #svcode{width:4.6em;letter-spacing:.25em;text-align:center}
+#svst{font-weight:700;color:light-dark(#137a3d,#6fe3a0);margin:6px 0 0}
+#svmsg{margin:4px 0 0}
+#svmsg.ko{color:var(--rose)}
+.savebox details{margin-top:8px}
+.savebox summary{cursor:pointer;font-weight:700;color:var(--navy);min-height:32px}
 </style>
+<style>a.menu-home{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#e6405b;color:#fff;font:700 16px Ubuntu,"Atkinson Hyperlegible",sans-serif;text-decoration:none;white-space:nowrap}a.menu-home:hover{background:#c92f48}a.menu-home:focus-visible{outline:3px solid #1d2a6e;outline-offset:2px}a.menu-home svg{width:20px;height:20px}.menu-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px);background:#1d2a6e;border-bottom:1px solid rgba(255,255,255,.2)}.menu-wrap{position:sticky;top:0;z-index:6;display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px)}.menu-wrap>nav{flex:1;position:static;border:0}@media print{a.menu-home,.menu-bar{display:none}}</style>
 </head>
 <body>
 <header class="band">
@@ -231,6 +242,7 @@ td.add{opacity:.75;text-decoration:underline dotted}
 </header>
 
 <nav class="scroll" aria-label="Sections">
+ <a class="menu-home" href="../" title="Revenir au menu des cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></svg>Menu</a>
  <a href="#situation">La situation</a><a href="#regle">La règle</a><a href="#methode">La méthode</a><a href="#exercices">Exercices</a><a href="#debit">Fiche de débit</a><a href="#controle">Contrôle</a><a href="#vocabulaire">Vocabulaire</a><a href="#securite">R408, AIPR, PRAP</a><a href="#ensuite">Et ensuite ?</a><a href="#competences">Barème et bilan</a>
 </nav>
 
@@ -241,6 +253,22 @@ td.add{opacity:.75;text-decoration:underline dotted}
    <div><label for="nm">Mon nom</label><select id="nm"></select></div>
    <div id="autreW" hidden><label for="autre">Mon prénom</label><input id="autre" class="inp" maxlength="30" autocomplete="off" placeholder="Écris ton prénom"></div>
    <p id="hello" class="big" style="margin:0 0 8px"></p>
+  </div>
+  <div class="savebox" id="svbox">
+   <p class="svt">💾 Je garde mon travail pour le finir plus tard (au prochain cours ou chez moi)</p>
+   <div class="svrow">
+    <label for="svcode">Mon code secret</label>
+    <input id="svcode" class="inp" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····">
+    <button class="btn main" id="svup" type="button">Enregistrer mon travail</button>
+    <button class="btn" id="svdown" type="button">Reprendre mon travail</button>
+   </div>
+   <p class="hint" style="margin:6px 0 0">Mon code secret = les <b>4 chiffres</b> de la page « Mon bilan ». Pour reprendre : je choisis ma classe et mon nom, je tape mon code, je clique sur <b>Reprendre mon travail</b>.</p>
+   <p id="svst" aria-live="polite"></p>
+   <p id="svmsg" class="res" aria-live="polite"></p>
+   <details><summary>Pas d'internet ou pas de code ? J'utilise un fichier</summary>
+    <div class="svrow"><button class="btn" id="svfile" type="button">Télécharger mon fichier de travail</button><label class="btn" for="svopen" style="display:inline-flex;align-items:center">Ouvrir mon fichier de travail</label><input id="svopen" type="file" accept=".json,application/json" class="sr"></div>
+    <p class="hint" style="margin:6px 0 0">Je garde le fichier sur ma clé USB, mon espace ENT ou je me l'envoie par mail.</p>
+   </details>
   </div>
  </div>
 </section>
@@ -418,7 +446,7 @@ td.add{opacity:.75;text-decoration:underline dotted}
  <table class="mini" style="margin-top:12px"><tbody><tr><td><b class="cm">cm</b> → <b class="mm">mm</b></td><td><b>× 10</b> (1 colonne)</td></tr><tr><td><b class="m">m</b> → <b class="mm">mm</b></td><td><b>× 1000</b> (3 colonnes)</td></tr><tr><td><b class="mm">mm</b> → <b class="cm">cm</b></td><td><b>÷ 10</b></td></tr><tr><td><b class="mm">mm</b> → <b class="m">m</b></td><td><b>÷ 1000</b></td></tr></tbody></table>
 </div></div>
 <div class="bot"><div class="botp" id="botp" role="dialog" aria-label="Aide"><div class="both"><span>Coup de main</span><button id="botx" aria-label="Fermer">×</button></div><div class="botl" id="botl" aria-live="polite"></div><div class="chips" id="chips"></div><form class="botf" id="botf"><input id="botq" placeholder="Écris ta question…" autocomplete="off" aria-label="Ta question"><button class="btn main" type="submit">OK</button></form></div><button class="botb" id="botb" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-width="3" stroke-linecap="round"/></svg><span class="tx">Besoin d'aide ?</span></button></div>
-<div class="fab"><button id="fs" type="button" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx" id="fstx">Plein écran</span></button><a id="nt" href="#" target="_blank" rel="noopener" title="Ouvrir dans un nouvel onglet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="tx">Nouvel onglet</span></a></div>
+<div class="fab"><button id="svfab" type="button" title="Enregistrer mon travail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v6h8V3M8 21v-7h8v7"/></svg><span class="tx">Enregistrer</span></button><button id="fs" type="button" title="Plein écran"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx" id="fstx">Plein écran</span></button><a id="nt" href="#" target="_blank" rel="noopener" title="Ouvrir dans un nouvel onglet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span class="tx">Nouvel onglet</span></a></div>
 <div class="fabmsg" id="fabmsg" role="status"></div>
 <script>
 {
@@ -566,11 +594,19 @@ function ctrlCode(o){let s=0x12D1+7*(o.Note||0)+Number(String(o.Date).replace(/-
 let CLASSES={
  'META28':[],
  'META27':[]};
-const KEY='cmmm-cours-v1';
-let st={cl:'',nm:'',first:{},ok:{},ans:{}};
-try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.first)st=Object.assign(st,x)}catch(e){}
-try{if(!st.cl){const p=JSON.parse(localStorage.getItem('pac-cours-v2')||'null');if(p&&p.cl){st.cl=p.cl;st.nm=p.nm||''}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+/* Sauvegarde : sur cet ordinateur, une sauvegarde PAR ÉLÈVE (ordinateurs partagés) ;
+   en ligne avec le code secret de « Mon bilan » (onglet Sauvegardes de la Google Sheet privée, script Google) ; ou dans un fichier. */
+const KEY='cmmm-cours-v1',COURS='A1T1-MAT01';
+const blank=()=>({first:{},ok:{},ans:{},maj:0});
+const LS={get:k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const skey=(cl,nm)=>KEY+'|'+String(cl||'').toUpperCase()+'|'+String(nm||'').trim().toLowerCase();
+{const old=LS.get(KEY);if(old&&old.first){LS.set(skey(old.cl,old.nm),old);LS.set(KEY+'|who',{cl:old.cl||'',nm:old.nm||''})}LS.del(KEY)}
+let st;{const w=LS.get(KEY+'|who')||{cl:'',nm:''};st=Object.assign(blank(),LS.get(skey(w.cl,w.nm))||{},{cl:w.cl||'',nm:w.nm||''})}
+const hasWork=o=>Object.keys(o.first||{}).length+Object.keys(o.ans||{}).filter(k=>o.ans[k]!=='').length>0;
+const save=touch=>{if(touch===true)st.maj=Date.now();LS.set(skey(st.cl,st.nm),st);LS.set(KEY+'|who',{cl:st.cl,nm:st.nm});if(touch===true){svLocal();cloudLater()}};
+/* fusion de deux sauvegardes : le 1er essai déjà enregistré ne change jamais (pas de 2e chance) ; pour le reste, la plus récente gagne */
+function fusion(vieux,neuf){vieux=vieux||blank();neuf=neuf||blank();const[a,b]=(+vieux.maj||0)<=(+neuf.maj||0)?[vieux,neuf]:[neuf,vieux];
+ return{first:Object.assign({},neuf.first,vieux.first),ok:Object.assign({},a.ok,b.ok),ans:Object.assign({},a.ans,b.ans),maj:Math.max(+a.maj||0,+b.maj||0)}}
 const today=new Date().toLocaleDateString('fr-FR');
 const selC=$('cl'),selN=$('nm');
 const autW=document.getElementById('autreW'),autI=document.getElementById('autre');
@@ -578,9 +614,24 @@ function fillC(){selC.innerHTML='<option value="">Choisir…</option>'+Object.ke
 function fillN(){const L=CLASSES[selC.value]||[];selN.innerHTML='<option value="">Choisir…</option>'+L.map(n=>`<option>${esc(n)}</option>`).join('')+(selC.value?'<option value="__autre">Je ne suis pas dans la liste</option>':'');selN.disabled=!selC.value;
  const hors=!!(selC.value&&st.nm&&!L.includes(st.nm));selN.value=hors?'__autre':(L.includes(st.nm)?st.nm:'');autW.hidden=!hors;if(hors)autI.value=st.nm}
 fillC();
-selC.addEventListener('change',()=>{st.cl=selC.value;st.nm='';autI.value='';fillN();save();bilan()});
-selN.addEventListener('change',()=>{const a=selN.value==='__autre';autW.hidden=!a;st.nm=a?autI.value.trim():selN.value;if(a)autI.focus();save();bilan()});
-autI.addEventListener('input',()=>{st.nm=autI.value.trim().slice(0,30);save();bilan()});
+/* changer d'élève : chacun retrouve SON travail ; un travail commencé sans nom est donné au 1er nom choisi */
+function switchTo(cl,nm){
+ if(cl===st.cl&&nm===st.nm)return;
+ const saved=LS.get(skey(cl,nm));
+ if(!st.nm&&hasWork(st)&&!(saved&&hasWork(saved))){LS.del(skey(st.cl,''));st.cl=cl;st.nm=nm;save();bilan();return}
+ cloudCode='';svOut('','');document.getElementById('svcode').value='';
+ st=Object.assign(blank(),saved||{},{cl,nm});LS.set(KEY+'|who',{cl,nm});apply();
+}
+function apply(){
+ document.querySelectorAll('input[id^="in-"]:not([type=radio]),select[id^="in-"]').forEach(el=>el.value='');
+ document.querySelectorAll('input[type=radio][name^="in-"]').forEach(el=>el.checked=false);
+ document.querySelectorAll('.res[id^="r-"]').forEach(el=>{el.textContent='';el.className='res'});
+ fillC();restore();bilan();svLocal();
+}
+selC.addEventListener('change',()=>{autI.value='';switchTo(selC.value,'');fillN()});
+selN.addEventListener('change',()=>{const a=selN.value==='__autre';autW.hidden=!a;if(a){autI.focus();if(autI.value.trim())switchTo(selC.value,autI.value.trim().slice(0,30))}else switchTo(selC.value,selN.value)});
+autI.addEventListener('change',()=>switchTo(selC.value,autI.value.trim().slice(0,30)));
+autI.addEventListener('keydown',e=>{if(e.key==='Enter')autI.blur()});
 /* lecture de la Google Sheet (partagée « tous les utilisateurs disposant du lien : lecteur ») */
 (()=>{const cb='__eleves'+Date.now(),sc=document.createElement('script');
  window[cb]=r=>{try{const m={};(r.table.rows||[]).forEach(x=>{const v=k=>x.c&&x.c[k]&&x.c[k].v!=null?String(x.c[k].v).trim():'';const c=v(0),n=v(1);if(c&&n&&!/^classe$/i.test(c)){(m[c]=m[c]||[]).includes(n)||m[c].push(n);if(v(2))NOMS[c+'|'+n]=v(2)}});
@@ -596,10 +647,10 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-chk]');if(!b)return;
  const id=b.dataset.chk,r=EVAL[id]();
  if(r[0]!==null){if(st.first[id]===undefined)st.first[id]=r[0];st.ok[id]=r[0]}
- showR(id,r);save();bilan();
+ showR(id,r);save(true);bilan();
 });
-document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('in-')){st.ans[t.id]=t.value;save()}});
-document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&t.name.startsWith('in-')){st.ans[t.name]=t.value;save()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id.startsWith('in-')){st.ans[t.id]=t.value;save(true)}});
+document.addEventListener('change',e=>{const t=e.target;if(t.type==='radio'&&t.name.startsWith('in-')){st.ans[t.name]=t.value;save(true)}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&e.target.id.startsWith('in-')){const b=e.target.closest('.card,td')?.querySelector('[data-chk]');if(b){e.preventDefault();b.click()}}});
 function restore(){
  for(const[k,v]of Object.entries(st.ans)){const el=document.getElementById(k);if(el&&el.tagName==='INPUT'&&el.type!=='radio')el.value=v;else{const r=document.querySelector(`input[name="${k}"][value="${v}"]`);if(r)r.checked=true}}
@@ -610,6 +661,52 @@ const lvl=x=>x<0.4?'Non acquis':x<0.7?'En cours d\'acquisition':x<1?'Acquis':'Ma
    BILANS_URL = adresse du script (Déployer > Application Web, finit par /exec). Vide = rien n'est copié. */
 const BILANS_URL='https://script.google.com/macros/s/AKfycbwdS1JbQnyHW51ZfVPk-3MsaBsyp5ZM_AXoMy7kJHCh2vc6Q9dpaiurtT8TA3LNiS_gaA/exec';
 var lastSP='';
+/* ---- sauvegarde en ligne (même script Google que « Mon bilan », action sync) ---- */
+let cloudCode='',cloudT=0,cloudBusy=false;
+const hhmm=d=>new Date(d).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}).replace(':',' h ');
+const jourFr=d=>new Date(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const svOut=(t,c)=>{const m=document.getElementById('svmsg');m.textContent=t;m.className='res '+(c||'')};
+function svLocal(){const e=document.getElementById('svst');if(cloudCode)return;e.style.color='';e.textContent=st.maj&&hasWork(st)?'✓ Enregistré sur cet ordinateur à '+hhmm(st.maj)+'. Pour le retrouver sur un autre ordinateur : « Enregistrer mon travail ».':''}
+const b64=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function jsonp(params){return new Promise((ok,ko)=>{if(!BILANS_URL)return ko('url');const cb='__sv'+Date.now()+Math.floor(Math.random()*1e4),sc=document.createElement('script');
+ const fin=()=>{clearTimeout(t);try{delete window[cb]}catch(e){}sc.remove()},t=setTimeout(()=>{fin();ko('delai')},20000);
+ window[cb]=r=>{fin();ok(r)};sc.onerror=()=>{fin();ko('reseau')};sc.src=BILANS_URL+'?'+new URLSearchParams(Object.assign({},params,{cb}));document.head.appendChild(sc)})}
+async function cloudSync(code,quand){
+ if(!st.nm){svOut('Choisis d\'abord ta classe et ton nom.','ko');selC.focus();return}
+ if(!/^\d{4}$/.test(code)){svOut('Tape ton code secret : 4 chiffres.','ko');document.getElementById('svcode').focus();return}
+ if(cloudBusy)return;cloudBusy=true;if(quand!=='auto')svOut('⏳ Un instant…','');
+ const {cl,nm}=st,data={first:st.first,ok:st.ok,ans:st.ans,maj:st.maj||0};
+ try{const r=await jsonp({act:'sync',classe:cl,prenom:nm,code,cours:COURS,d:b64(data)});
+  if(st.cl!==cl||st.nm!==nm)return;
+  if(!r||!r.ok){cloudCode='';svOut(r&&r.err==='bloque'?'Trop d\'erreurs de code. Attends 15 minutes ou demande à M CERQUEIRA.':r&&r.err==='code'?'Code faux. Vérifie tes 4 chiffres (ce sont ceux de « Mon bilan »).':'Enregistrement impossible. Utilise le fichier (en dessous) et préviens M CERQUEIRA.','ko');svLocal();return}
+  const avant=JSON.stringify([st.first,st.ans]);
+  const m=fusion(r.data,data);st.first=m.first;st.ok=m.ok;st.ans=m.ans;st.maj=m.maj;LS.set(skey(st.cl,st.nm),st);
+  if(JSON.stringify([st.first,st.ans])!==avant)apply();
+  cloudCode=code;const e=document.getElementById('svst');e.style.color='';e.textContent='✓ Enregistré en ligne à '+hhmm(Date.now())+'. La suite s\'enregistre toute seule.';
+  if(quand==='reprendre')svOut(r.avant?'✓ J\'ai repris ton travail enregistré '+jourFr(r.avant)+' à '+hhmm(r.avant)+'. Tu continues où tu t\'étais arrêté.':'Rien n\'était encore enregistré pour toi : ton travail d\'aujourd\'hui est maintenant enregistré.','ok');
+  else if(quand!=='auto')svOut('✓ C\'est enregistré. Au prochain cours ou chez toi : ta classe, ton nom, ton code, puis « Reprendre mon travail ».','ok');
+ }catch(e){if(quand!=='auto')svOut(BILANS_URL?'Pas de connexion avec le serveur. Réessaie, ou utilise le fichier (en dessous).':'L\'enregistrement en ligne n\'est pas encore activé : utilise le fichier (en dessous).','ko');else{const s=document.getElementById('svst');s.textContent='⚠ Pas enregistré en ligne (connexion). Clique sur « Enregistrer mon travail ».';s.style.color='var(--rose)'}}
+ finally{cloudBusy=false}
+}
+function cloudLater(){if(!cloudCode)return;clearTimeout(cloudT);cloudT=setTimeout(()=>cloudSync(cloudCode,'auto'),5000)}
+document.getElementById('svup').addEventListener('click',()=>cloudSync(document.getElementById('svcode').value.trim(),'enregistrer'));
+document.getElementById('svdown').addEventListener('click',()=>cloudSync(document.getElementById('svcode').value.trim(),'reprendre'));
+document.getElementById('svcode').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('svup').click()});
+document.getElementById('svfab').addEventListener('click',()=>{if(cloudCode){clearTimeout(cloudT);cloudSync(cloudCode,'enregistrer')}const b=document.getElementById('svbox');b.scrollIntoView({behavior:'smooth',block:'center'});if(!cloudCode)setTimeout(()=>document.getElementById(st.nm?'svcode':'cl').focus(),400)});
+addEventListener('pagehide',()=>{if(cloudCode&&cloudT){clearTimeout(cloudT);cloudSync(cloudCode,'auto')}});
+/* ---- fichier de travail (secours sans internet ni code) ---- */
+document.getElementById('svfile').addEventListener('click',()=>{
+ if(!st.nm){svOut('Choisis d\'abord ta classe et ton nom.','ko');return}
+ const f={cours:COURS,classe:st.cl,prenom:st.nm,data:{first:st.first,ok:st.ok,ans:st.ans,maj:st.maj||0}};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(f)],{type:'application/json'}));
+ a.download=COURS+'-'+String(st.nm).normalize('NFD').replace(/[^\w]/g,'')+'.json';document.body.appendChild(a);a.click();a.remove();
+ svOut('✓ Fichier téléchargé (dossier Téléchargements). Garde-le pour le prochain cours.','ok')});
+document.getElementById('svopen').addEventListener('change',async e=>{const fi=e.target.files[0];e.target.value='';if(!fi)return;
+ let f;try{f=JSON.parse(await fi.text())}catch(x){svOut('Ce fichier ne marche pas.','ko');return}
+ if(!f||f.cours!==COURS||!f.data){svOut('Ce fichier n\'est pas celui du cours « Du centimètre au millimètre ».','ko');return}
+ if(f.prenom&&(f.classe!==st.cl||f.prenom!==st.nm))switchTo(f.classe,f.prenom);
+ const m=fusion(f.data,{first:st.first,ok:st.ok,ans:st.ans,maj:st.maj});st.first=m.first;st.ok=m.ok;st.ans=m.ans;st.maj=m.maj;save();apply();
+ svOut('✓ Travail de '+(f.prenom||'')+' repris depuis le fichier.','ok');if(cloudCode)cloudLater()});
 function envoiBilan(){if(!BILANS_URL||!lastSP)return;try{if(navigator.sendBeacon&&navigator.sendBeacon(BILANS_URL,lastSP))return}catch(e){}try{fetch(BILANS_URL,{method:'POST',mode:'no-cors',body:lastSP})}catch(e){}}
 const FORM='https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=xClvHDbh6E6YZHAeKJS1DGezY7-auXRHsDmmk7bHFPpUM1hUVlNFMlg5M1NNV09TQjIwVjRURDFLNC4u';
 const FQ=['rad2d7ccc114e4772a274cda96aa4d0f8','r8492ce845c1a45538f948e9f5f58a7c9','r425d6f88f5a540f08b0ba85f27936e2f','ree099e84f44a427da2467b7ba28db815','r854184f43c7342d5a8368743508ebf6b','r9070966ff7ec4ad8a175e022a6c0849e','r11dd5563fbd84f5091bee91c05f3d287'];
@@ -640,7 +737,7 @@ $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.write
 let armed=false;
 $('reset').addEventListener('click',e=>{
  if(!armed){armed=true;e.target.textContent='Sûr ? Cliquer encore pour tout effacer';setTimeout(()=>{armed=false;e.target.textContent='Tout recommencer'},4000);return}
- st={cl:st.cl,nm:st.nm,first:{},ok:{},ans:{}};save();location.reload();
+ st=Object.assign(blank(),{cl:st.cl,nm:st.nm});save();location.reload();
 });
 if(location.hash==='#corrige')$('corr').hidden=false;
 $('key').innerHTML=[
@@ -650,7 +747,12 @@ $('key').innerHTML=[
  ...D.map((e,i)=>[`Commande ${i+1}`,`${e.a} ${e.u} (${e.h})`]),
  ...E.map(e=>[`Contrôle · ${e.p}`,`${e.me} = ${e.mm} mm → ${inT(e.mm,e.cote,e.tol)?'conforme':'non conforme'} (${e.cote-e.tol} à ${e.cote+e.tol})`])
 ].map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td></tr>`).join('');
-restore();bilan();
+restore();bilan();svLocal();
+
+/* connexion faite sur l'accueil du site (même onglet) : classe, prénom et code déjà donnés, le travail est repris tout seul */
+(()=>{let w=null;try{w=JSON.parse(sessionStorage.getItem('cap-eleve')||'null')}catch(e){}
+ if(!w||!w.cl||!w.nm)return;switchTo(w.cl,w.nm);fillC();bilan();
+ if(/^\d{4}$/.test(w.code||'')){document.getElementById('svcode').value=w.code;cloudSync(w.code,'reprendre')}})();
 
 /* ===== vocabulaire ===== */
 const VOC=[['Cote','La dimension écrite sur le plan. Sans unité, elle est en mm.'],['Débit','Couper une barre à la bonne longueur, à la scie ou à la tronçonneuse.'],['Fiche de débit','La liste des pièces à couper : repère, profil, nombre, cote en mm.'],['Barre de commerce','La barre vendue par le fournisseur, en général de 6 m.'],['Tube carré 40 × 40 × 2','Côté 40 mm, épaisseur 2 mm. Les profils s\'écrivent en mm.'],['Fer plat 40 × 5','Largeur 40 mm, épaisseur 5 mm.'],['Montant / traverse','Montant : pièce verticale. Traverse : pièce horizontale.'],['Tolérance','L\'écart permis. 850 ± 2 : de 848 à 852 mm.'],['Mètre ruban','Pour les grandes longueurs. Il est gradué en cm et en mm.'],['Réglet','Règle en acier, graduée en mm, pour tracer et mesurer.'],['Conforme','La mesure est entre le mini et le maxi.'],['Conversion','Changer d\'unité sans changer la longueur : 1 m = 100 cm = 1000 mm.']];

@@ -21,12 +21,28 @@ header.band{background:#1d2a6e;color:#fff}
 .who{text-align:right;font-family:Ubuntu,sans-serif;font-size:15px} .who b{display:block;font-size:20px}
 .lead{color:#dfe4ff;font-size:19px;margin:0}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:34px}
-.big a{display:flex;align-items:center;gap:14px;min-height:80px;padding:16px 20px;border-radius:14px;background:var(--navy);color:var(--bg);text-decoration:none;font:700 20px Ubuntu,sans-serif}
-.big a.r{background:var(--rose)} .big a span{font-size:30px}
+.big a{display:flex;align-items:center;gap:18px;min-height:90px;padding:14px 20px;border-radius:14px;background:var(--navy);color:var(--bg);text-decoration:none;font:700 20px Ubuntu,sans-serif}
+.big a.r{background:var(--rose)} .ico{flex:none;width:96px} .ico svg,.pic svg{display:block;width:100%;height:100%}
+.pic{display:block;height:110px;margin:-4px -4px 6px;padding:6px;border-radius:10px;background:#fff}
 section{margin-bottom:30px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .card{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:14px;border:2px solid var(--line);border-left:10px solid var(--c);background:var(--panel);color:var(--ink);text-decoration:none;min-height:120px}
-.card:hover{border-color:var(--c)} .card b{font-size:20px}
+.card{position:relative} .card:hover{border-color:var(--c)}
+.etat{position:absolute;top:10px;right:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font:700 15px Ubuntu,sans-serif;color:#fff;background:#6b7290}
+.etat.fait{background:#137a3d} .etat.encours{background:#b35c00}
+.login{background:var(--panel);border-radius:16px;padding:18px 20px;margin-bottom:28px;border:2px solid var(--line)}
+.login h2{margin:0 0 4px} .login p{margin:0 0 10px}
+.lrow{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end}
+.lrow label{display:block;font-weight:700;font-size:16px}
+.lrow select,.lrow input{font:700 18px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:0 10px;border:2px solid var(--navy);border-radius:10px;background:var(--bg);color:var(--ink)}
+.lrow select{min-width:11em} .lrow input{width:5em;letter-spacing:.25em;text-align:center}
+.lbtn{font:700 17px Ubuntu,sans-serif;min-height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--rose);color:#fff;cursor:pointer}
+.lbtn.sec{background:var(--bg);color:var(--navy);border:2px solid var(--navy)}
+.lbtn:focus-visible,.lrow select:focus-visible,.lrow input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#lmsg{font-weight:700;margin:10px 0 0} #lmsg.ko{color:var(--rose)}
+.lok{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center} .lok b{font:700 22px Ubuntu,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;color:var(--soft);margin-top:8px} .legend .etat{position:static}
+[hidden]{display:none!important} .card b{font-size:20px}
 .ref{font:700 14px Ubuntu,sans-serif;color:var(--soft)} .ty{margin-top:auto;font-size:15px;color:var(--soft)}
 a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
@@ -40,12 +56,82 @@ footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
  <p class="lead">Choisis ton cours. Ton professeur te dit lequel ouvrir.</p>
 </div></header>
 <main class="band"><div class="in">
+ <section class="login" aria-labelledby="lt">
+  <div id="lform">
+   <h2 id="lt">Je me connecte</h2>
+   <p>Avec mon code « Mon bilan » (4 chiffres), je vois les cours que j'ai faits, et mon travail se reprend tout seul dans chaque cours.</p>
+   <div class="lrow">
+    <div><label for="lcl">Ma classe</label><select id="lcl"><option value="">Choisir…</option></select></div>
+    <div><label for="lnm">Mon prénom</label><select id="lnm" disabled><option value="">Choisir…</option></select></div>
+    <div><label for="lcode">Mon code</label><input id="lcode" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="····"></div>
+    <button class="lbtn" id="lgo" type="button">Me connecter</button>
+   </div>
+  </div>
+  <div id="lin" hidden>
+   <div class="lok"><b id="lhello"></b><button class="lbtn sec" id="lout" type="button">Me déconnecter</button></div>
+   <div class="legend"><span><span class="etat fait">✓ Fait</span> bilan envoyé</span><span><span class="etat encours">◐ Commencé</span> travail enregistré</span><span><span class="etat">○ À faire</span></span></div>
+  </div>
+  <p id="lmsg" aria-live="polite"></p>
+ </section>
  <div class="big">
-  <a href="progression-cap/"><span aria-hidden="true">🗺️</span>La progression sur 2 ans</a>
-  <a class="r" href="mon-bilan/"><span aria-hidden="true">📊</span>Mon bilan</a>
+  <a href="progression-cap/"><span class="ico"><svg viewBox="0 0 120 60"><line x1="8" y1="38" x2="112" y2="38" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="38" r="8" fill="#e6405b" stroke="#fff" stroke-width="3"/><circle cx="50" cy="38" r="8" fill="#0e7480" stroke="#fff" stroke-width="3"/><circle cx="78" cy="38" r="8" fill="#b35c00" stroke="#fff" stroke-width="3"/><circle cx="104" cy="38" r="8" fill="#7a3e9d" stroke="#fff" stroke-width="3"/><path d="M22 26V12h22" fill="none" stroke="#fff" stroke-width="3"/><path d="M78 26V12h22" fill="none" stroke="#fff" stroke-width="3"/></svg></span>La progression sur 2 ans</a>
+  <a class="r" href="mon-bilan/"><span class="ico"><svg viewBox="0 0 120 60"><line x1="10" y1="52" x2="110" y2="52" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect x="20" y="30" width="16" height="22" rx="3" fill="#fff" opacity="0.7"/><rect x="44" y="18" width="16" height="34" rx="3" fill="#fff" opacity="0.85"/><rect x="68" y="24" width="16" height="28" rx="3" fill="#fff" opacity="0.75"/><rect x="92" y="8" width="16" height="44" rx="3" fill="#fff" opacity="1"/></svg></span>Mon bilan</a>
  </div>
- <section><h2>Année 1 · Trimestre 1 <small>(sept. à déc.)</small></h2><div class="grid"><a class="card" href="A1T1-MAT01-cm-mm/" style="--c:#0e7480"><span class="ref">A1T1-MAT01</span><b>Du centimètre au millimètre</b><span class="ty">Co-intervention maths</span></a><a class="card" href="A1T1-TEC01-pied-a-coulisse/" style="--c:#1d2a6e"><span class="ref">A1T1-TEC01</span><b>Lire un pied à coulisse</b><span class="ty">Technologie</span></a></div></section><section><h2>Année 2 · Trimestre 2 <small>(janv. à mars)</small></h2><div class="grid"><a class="card" href="A2T2-TEC02-etude-etagere/" style="--c:#1d2a6e"><span class="ref">A2T2-TEC02</span><b>Étudier une pièce : l&#x27;étagère</b><span class="ty">Technologie</span></a></div></section>
+ <section><h2>Année 1 · Trimestre 1 <small>(sept. à déc.)</small></h2><div class="grid"><a class="card" href="A1T1-MAT01-cm-mm/" style="--c:#0e7480" data-ref="A1T1-MAT01" data-seance="Du cm au mm" data-key="cmmm-cours-v1"><span class="etat" hidden></span><span class="pic"><svg viewBox="0 0 240 110"><rect x="18" y="18" width="78" height="74" rx="16" fill="#e6405b" stroke="#1d2a6e" stroke-width="4"/><circle cx="57" cy="55" r="20" fill="#fff" stroke="#1d2a6e" stroke-width="4"/><rect x="47" y="50" width="20" height="10" rx="3" fill="#1d2a6e"/><rect x="92" y="66" width="128" height="22" fill="#f5d44a" stroke="#1d2a6e" stroke-width="3"/><rect x="218" y="60" width="8" height="34" fill="#1d2a6e"/><line x1="104" y1="66" x2="104" y2="82" stroke="#1d2a6e" stroke-width="2.5"/><line x1="116" y1="66" x2="116" y2="76" stroke="#1d2a6e" stroke-width="2.5"/><line x1="128" y1="66" x2="128" y2="82" stroke="#1d2a6e" stroke-width="2.5"/><line x1="140" y1="66" x2="140" y2="76" stroke="#1d2a6e" stroke-width="2.5"/><line x1="152" y1="66" x2="152" y2="82" stroke="#1d2a6e" stroke-width="2.5"/><line x1="164" y1="66" x2="164" y2="76" stroke="#1d2a6e" stroke-width="2.5"/><line x1="176" y1="66" x2="176" y2="82" stroke="#1d2a6e" stroke-width="2.5"/><line x1="188" y1="66" x2="188" y2="76" stroke="#1d2a6e" stroke-width="2.5"/><line x1="200" y1="66" x2="200" y2="82" stroke="#1d2a6e" stroke-width="2.5"/><line x1="212" y1="66" x2="212" y2="76" stroke="#1d2a6e" stroke-width="2.5"/><text x="160" y="50" font-family="Ubuntu,sans-serif" font-weight="700" font-size="20" fill="#1d2a6e" text-anchor="middle">cm → mm</text></svg></span><span class="ref">A1T1-MAT01</span><b>Du centimètre au millimètre</b><span class="ty">Co-intervention maths</span></a><a class="card" href="A1T1-TEC01-pied-a-coulisse/" style="--c:#1d2a6e" data-ref="A1T1-TEC01" data-seance="Pied à coulisse" data-key="pac-cours-v2"><span class="etat" hidden></span><span class="pic"><svg viewBox="0 0 240 110"><path d="M40 14 50 8v34H40z" fill="#e3e7f4" stroke="#1d2a6e" stroke-width="3"/><path d="M30 42h28v52l-14 8H30z" fill="#e3e7f4" stroke="#1d2a6e" stroke-width="3"/><rect x="58" y="42" width="170" height="18" rx="3" fill="#e3e7f4" stroke="#1d2a6e" stroke-width="3"/><line x1="64" y1="42" x2="64" y2="54" stroke="#1d2a6e" stroke-width="2"/><line x1="71" y1="42" x2="71" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="78" y1="42" x2="78" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="85" y1="42" x2="85" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="92" y1="42" x2="92" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="99" y1="42" x2="99" y2="54" stroke="#1d2a6e" stroke-width="2"/><line x1="106" y1="42" x2="106" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="113" y1="42" x2="113" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="120" y1="42" x2="120" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="127" y1="42" x2="127" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="134" y1="42" x2="134" y2="54" stroke="#1d2a6e" stroke-width="2"/><line x1="141" y1="42" x2="141" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="148" y1="42" x2="148" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="155" y1="42" x2="155" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="162" y1="42" x2="162" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="169" y1="42" x2="169" y2="54" stroke="#1d2a6e" stroke-width="2"/><line x1="176" y1="42" x2="176" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="183" y1="42" x2="183" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="190" y1="42" x2="190" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="197" y1="42" x2="197" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="204" y1="42" x2="204" y2="54" stroke="#1d2a6e" stroke-width="2"/><line x1="211" y1="42" x2="211" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="218" y1="42" x2="218" y2="50" stroke="#1d2a6e" stroke-width="2"/><line x1="225" y1="42" x2="225" y2="50" stroke="#1d2a6e" stroke-width="2"/><path d="M84 8l8 6v24h-8z" fill="#fde5ea" stroke="#e6405b" stroke-width="3"/><rect x="84" y="36" width="58" height="30" fill="#fde5ea" stroke="#e6405b" stroke-width="3"/><rect x="104" y="28" width="14" height="9" rx="2" fill="#e6405b"/><path d="M68 66h28v18H84v18l-10-6H68z" fill="#fde5ea" stroke="#e6405b" stroke-width="3"/><line x1="90" y1="66" x2="90" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="96" y1="66" x2="96" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="102" y1="66" x2="102" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="108" y1="66" x2="108" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="114" y1="66" x2="114" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="120" y1="66" x2="120" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="126" y1="66" x2="126" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="132" y1="66" x2="132" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="138" y1="66" x2="138" y2="58" stroke="#e6405b" stroke-width="2"/><line x1="228" y1="51" x2="236" y2="51" stroke="#1d2a6e" stroke-width="4"/></svg></span><span class="ref">A1T1-TEC01</span><b>Lire un pied à coulisse</b><span class="ty">Technologie</span></a></div></section><section><h2>Année 2 · Trimestre 2 <small>(janv. à mars)</small></h2><div class="grid"><a class="card" href="A2T2-TEC02-etude-etagere/" style="--c:#1d2a6e" data-ref="A2T2-TEC02" data-seance="Étude étagère" data-key="etagere-cours-v1"><span class="etat" hidden></span><span class="pic"><svg viewBox="0 0 240 110"><g transform="translate(120 55)"><path d="M0-48 48 0 0 48-48 0z" fill="none" stroke="#3f4a86" stroke-width="7"/><rect x="-34" y="-34" width="68" height="68" fill="none" stroke="#1d2a6e" stroke-width="8"/><line x1="-30" y1="-11" x2="30" y2="-11" stroke="#e6405b" stroke-width="4"/><line x1="-30" y1="14" x2="30" y2="14" stroke="#e6405b" stroke-width="4"/></g></svg></span><span class="ref">A2T2-TEC02</span><b>Étudier une pièce : l&#x27;étagère</b><span class="ty">Technologie</span></a></div></section>
 </div></main>
 <footer class="band"><div class="in">M CERQUEIRA · Lycée des métiers Bernard Palissy · CAP Métallier</div></footer>
+<script>const SHEET='1MKyHfah3wZ1yMVsrgfX0EgqVlQE1BNvPVym-fryfmjM',BILANS_URL='https://script.google.com/macros/s/AKfycbwdS1JbQnyHW51ZfVPk-3MsaBsyp5ZM_AXoMy7kJHCh2vc6Q9dpaiurtT8TA3LNiS_gaA/exec';</script>
+<script>
+{
+/* Connexion de l'élève : classe, prénom, code « Mon bilan ». Le code reste dans cet onglet seulement (sessionStorage) :
+   les cours ouverts depuis cette page le reprennent pour retrouver le travail enregistré. */
+const $=i=>document.getElementById(i);
+const SK='cap-eleve';
+const ss={get:()=>{try{return JSON.parse(sessionStorage.getItem(SK)||'null')}catch(e){return null}},set:v=>{try{sessionStorage.setItem(SK,JSON.stringify(v))}catch(e){}},del:()=>{try{sessionStorage.removeItem(SK)}catch(e){}}};
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+let CLASSES={},dernier=null;
+const msg=(t,c)=>{const m=$('lmsg');m.textContent=t;m.className=c||''};
+function fillC(){const v=$('lcl').value;$('lcl').replaceChildren(new Option('Choisir…',''),...Object.keys(CLASSES).map(c=>new Option(c,c)));$('lcl').value=CLASSES[v]?v:'';fillN()}
+function fillN(){const L=CLASSES[$('lcl').value]||[];$('lnm').replaceChildren(new Option('Choisir…',''),...L.map(n=>new Option(n,n)));$('lnm').disabled=!L.length}
+$('lcl').addEventListener('change',fillN);
+(()=>{const cb='__el'+Date.now(),sc=document.createElement('script');
+ window[cb]=r=>{try{const m={};(r.table.rows||[]).forEach(x=>{const v=k=>x.c&&x.c[k]&&x.c[k].v!=null?String(x.c[k].v).trim():'';const c=v(0),n=v(1);if(c&&n&&!/^classe$/i.test(c))(m[c]=m[c]||[]).includes(n)||m[c].push(n)});
+  Object.values(m).forEach(a=>a.sort((x,y)=>x.localeCompare(y,'fr')));CLASSES=Object.fromEntries(Object.keys(m).sort().map(k=>[k,m[k]]));fillC()}catch(e){}try{delete window[cb]}catch(e){}sc.remove()};
+ sc.onerror=()=>{sc.remove();msg('La liste des élèves ne répond pas. Recharge la page.','ko')};
+ sc.src=`https://docs.google.com/spreadsheets/d/${SHEET}/gviz/tq?tqx=out:json;responseHandler:${cb}&headers=1&sheet=Eleves`;document.head.appendChild(sc)})();
+function jsonp(params){return new Promise((ok,ko)=>{const cb='__lg'+Date.now(),sc=document.createElement('script');
+ const fin=()=>{clearTimeout(t);try{delete window[cb]}catch(e){}sc.remove()},t=setTimeout(()=>{fin();ko('delai')},20000);
+ window[cb]=r=>{fin();ok(r)};sc.onerror=()=>{fin();ko('reseau')};sc.src=BILANS_URL+'?'+new URLSearchParams(Object.assign({},params,{cb}));document.head.appendChild(sc)})}
+/* travail commencé sur cet ordinateur (même clé que dans le cours) */
+function local(key,cl,nm){if(!key)return false;try{const o=JSON.parse(localStorage.getItem(key+'|'+String(cl).toUpperCase()+'|'+String(nm).trim().toLowerCase())||'null');return !!o&&(Object.keys(o.first||{}).length+Object.values(o.ans||{}).filter(v=>v!=='').length>0)}catch(e){return false}}
+function etats(w,r){
+ const faits=new Set((r.cours||[]).map(x=>norm(x.seance))),com=new Set(r.commences||[]);
+ document.querySelectorAll('.card').forEach(c=>{const e=c.querySelector('.etat');let k='afaire',t='○ À faire';
+  if(c.dataset.seance&&faits.has(norm(c.dataset.seance))){k='fait';t='✓ Fait'}
+  else if(com.has(c.dataset.ref)||local(c.dataset.key,w.cl,w.nm)){k='encours';t='◐ Commencé'}
+  e.className='etat '+(k==='afaire'?'':k);e.textContent=t;e.hidden=false;
+  c.setAttribute('aria-label',c.querySelector('b').textContent+' : '+t.slice(2))});
+}
+function montrer(w,r){$('lform').hidden=true;$('lin').hidden=false;$('lhello').textContent='Bonjour '+w.nm+' ('+w.cl+') !';etats(w,r)}
+async function connecter(w,silence){
+ if(!silence)msg('⏳ Un instant…','');$('lgo').disabled=true;
+ try{const r=await jsonp({classe:w.cl,prenom:w.nm,code:w.code});
+  if(!r||!r.ok){ss.del();msg(r&&r.err==='bloque'?'Trop d\'erreurs de code. Attends 15 minutes ou demande à M CERQUEIRA.':'Code faux. Ce sont les 4 chiffres de « Mon bilan ».','ko');return}
+  ss.set(w);dernier=Date.now();msg('','');montrer(w,r);
+ }catch(e){msg('Pas de connexion avec le serveur. Réessaie dans un moment.','ko')}
+ finally{$('lgo').disabled=false}
+}
+$('lgo').addEventListener('click',()=>{const w={cl:$('lcl').value,nm:$('lnm').value,code:$('lcode').value.trim()};
+ if(!w.cl||!w.nm){msg('Choisis ta classe et ton prénom.','ko');return}
+ if(!/^\d{4}$/.test(w.code)){msg('Tape ton code : 4 chiffres.','ko');$('lcode').focus();return}
+ connecter(w)});
+$('lcode').addEventListener('keydown',e=>{if(e.key==='Enter')$('lgo').click()});
+function sortir(){ss.del();$('lcode').value='';$('lin').hidden=true;$('lform').hidden=false;document.querySelectorAll('.card .etat').forEach(e=>e.hidden=true);document.querySelectorAll('.card').forEach(c=>c.removeAttribute('aria-label'));msg('','')}
+$('lout').addEventListener('click',sortir);
+/* retour sur l'accueil (bouton Menu) : on remet à jour les icônes */
+const w0=ss.get();if(w0&&w0.cl&&w0.nm&&w0.code)connecter(w0,true);
+addEventListener('pageshow',e=>{const w=ss.get();if(e.persisted&&w&&w.code)connecter(w,true)});
+}
+</script>
 </body>
 </html>
