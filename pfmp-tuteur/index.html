@@ -98,6 +98,9 @@ select.inp{width:100%}
 .notebox .k{display:block;font:700 15px Ubuntu,sans-serif;color:var(--soft)}.notebox b{font:700 48px Ubuntu,sans-serif;color:var(--navy);line-height:1}.notebox small{font-size:22px;color:var(--soft)}.notebox p{margin:0;flex:1 1 220px}
 .rap table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}.rap th,.rap td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.rap th{background:var(--panel);font-family:Ubuntu,sans-serif}
 .scroll{overflow-x:auto}
+.pb{display:inline-block;width:60px;height:9px;border-radius:5px;background:var(--track);overflow:hidden;margin-right:8px;vertical-align:middle}.pb i{display:block;height:100%}
+.nv{color:var(--soft)}
+.rap h3 .hint{font-size:14px;font-weight:400}
 details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
 .fiche{border:2px dashed var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;background:#fff;color:#141a33;break-inside:avoid}
 .fiche .fl{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;gap:10px}
@@ -394,6 +397,9 @@ async function open(c){
  }catch(e){login('Pas de connexion avec le lycée. Vérifiez internet puis réessayez.')}
 }
 
+/* Code professeur gardé 12 heures sur cet ordinateur (bouton « Se déconnecter » pour l'effacer). */
+const PCK='pfmp-prof',PCget=()=>{try{const o=JSON.parse(localStorage.getItem(PCK)||'null');if(o&&o.t>Date.now()-432e5)return o.c;localStorage.removeItem(PCK)}catch(e){}return ''},
+ PCset=c=>{try{localStorage.setItem(PCK,JSON.stringify({c,t:Date.now()}))}catch(e){}},PCdel=()=>{try{localStorage.removeItem(PCK);sessionStorage.removeItem(PCK)}catch(e){}};
 /* ---- vue professeur (adresse …/pfmp-tuteur/?prof) : saisir les stages, créer les codes, imprimer les fiches QR ---- */
 function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 const frD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
@@ -407,7 +413,7 @@ const DEMO_P={stages:[
 let P=null,pc='',edit='',sel=new Set(),suppr='';
 function prof(msg){
  nav.hidden=true;
- try{pc=sessionStorage.getItem('pfmp-prof')||''}catch(e){}
+ try{pc=PCget()||''}catch(e){}
  if(pc&&!msg)return profCharger();
  app.innerHTML=`<section class="card"><p class="kick">Vue professeur</p><h2>Stages PFMP</h2>
  <p>Tapez votre code professeur (8 chiffres). Vous le trouvez dans la Google Sheet « Bilans élèves », menu Bilans élèves › « PFMP : afficher mon code professeur ».</p>
@@ -441,11 +447,11 @@ async function profCharger(params,okMsg){
  const m=$('pmsg');if(m){m.className='msg';m.textContent='Un instant…'}else app.innerHTML='<p class="msg">Ouverture…</p>';
  let r;try{r=await profAsk(params||{})}catch(e){r={ok:false,err:'reseau'}}
  if(!r||!r.ok){
-  if(r&&(r.err==='code'||r.err==='bloque')){try{sessionStorage.removeItem('pfmp-prof')}catch(e){}pc='';return prof(r.err==='bloque'?'Trop d\'essais. Réessayez dans 15 minutes.':'Code professeur faux.')}
+  if(r&&(r.err==='code'||r.err==='bloque')){try{PCdel()}catch(e){}pc='';return prof(r.err==='bloque'?'Trop d\'essais. Réessayez dans 15 minutes.':'Code professeur faux.')}
   if(!P)return prof('Pas de connexion avec la Google Sheet. Le script a-t-il été redéployé ?');
   const mm=$('pmsg');mm.className='msg ko';mm.textContent=r&&r.err==='champs'?'Classe, élève et n° de PFMP sont obligatoires.':'Échec : vérifiez la connexion et réessayez.';return;
  }
- if(pc!=='00000000')try{sessionStorage.setItem('pfmp-prof',pc)}catch(e){}
+ if(pc!=='00000000')try{PCset(pc)}catch(e){}
  P=r;profVue(okMsg?okMsg(r):'');
 }
 function profVue(okMsg){
@@ -539,7 +545,7 @@ function profVue(okMsg){
   $('imp').addEventListener('click',()=>{try{print()}catch(e){}});
   fz.scrollIntoView({behavior:'smooth'});
  });
- $('pout').addEventListener('click',()=>{try{sessionStorage.removeItem('pfmp-prof')}catch(e){}pc='';P=null;prof('')});
+ $('pout').addEventListener('click',()=>{try{PCdel()}catch(e){}pc='';P=null;prof('')});
 }
 
 /* ---- rapport du tuteur et note PFMP (vue professeur) ----
@@ -597,11 +603,83 @@ async function rapport(code){
  $('rp').addEventListener('click',()=>{try{print()}catch(e){}});
 }
 
+/* ---- bilans de tous les élèves (vue professeur, adresse …/pfmp-tuteur/?bilans) ----
+   Cours en ligne, évaluations d'atelier (SharePoint) et PFMP (1-2 formative, 3 sommative, 4 certificative). */
+const EPR=[
+ ['UP1','Étude et préparation d\'une intervention',4,[['C1.1','Compléter et transmettre des documents'],['C2.1','Décoder un dossier technique'],['C2.2','Choisir les matériels et les outillages']]],
+ ['UP2','Réalisation et mise en œuvre d\'un ouvrage courant',9,[['C2.3','Déterminer des quantités de matériaux et d\'éléments'],['C3.1','Organiser son poste de travail'],['C3.2','Sécuriser son intervention'],['C3.4','Utiliser des échafaudages'],['C3.5','Réaliser une épure simple et/ou un gabarit'],['C3.6','Réaliser des opérations de débit et d\'usinage'],['C3.7','Réaliser des opérations de conformation'],['C3.8','Réaliser des opérations d\'assemblage et de finition'],['C3.9','Préparer et conditionner les ouvrages, le stockage'],['C3.10','Réaliser la dépose, la mise en œuvre'],['C4.1','Contrôler le travail réalisé']]],
+ ['UP3','Maintenance des ouvrages et des équipements',2,[['C1.2','Échanger et rendre compte oralement'],['C3.3','Intervenir à proximité des réseaux'],['C4.2','Assurer la maintenance préventive des équipements'],['C4.3','Assurer des opérations de dépannage ou de réparation'],['C4.4','Vérifier la conformité des supports'],['C4.5','Préparer la réception de l\'ouvrage']]]];
+const TYP={F:'Formative',S:'Sommative',C:'Certificative'};
+const DEMO_B={ok:true,eleves:[
+ {classe:'META27',prenom:'Léo',ev:[{date:'2026-12-10',seance:'Lecture du pied à coulisse',type:'F',src:'cours',comp:{'C3.6':80,'C4.1':60}},{date:'2026-12-14',seance:'Étude d\'une étagère',type:'F',src:'cours',comp:{'C2.1':70,'C2.2':55,'C2.3':90}},
+  {date:'2027-02-06',seance:'PFMP 2 · Métallerie de l\'exemple',type:'F',src:'pfmp',etat:'Envoyé',comp:{'C2.3':75,'C3.1':75,'C3.2':50,'C3.6':100,'C3.7':50,'C3.8':63,'C3.10':75,'C4.1':50}},
+  {date:'2027-03-20',seance:'Portail',type:'S',src:'atelier',comp:{'C3.6':70,'C3.8':60,'C4.1':65}}]},
+ {classe:'META27',prenom:'Sami',ev:[{date:'2026-12-10',seance:'Lecture du pied à coulisse',type:'F',src:'cours',comp:{'C3.6':45,'C4.1':30}}]},
+ {classe:'META27',prenom:'Noé',ev:[]},
+ {classe:'META28',prenom:'Inès',ev:[{date:'2026-12-11',seance:'Du centimètre au millimètre',type:'F',src:'cours',comp:{'C2.3':85,'C3.6':90,'C4.1':70}}]}]};
+let B=null,bCl='',bEl='';
+function bLogin(msg){
+ nav.hidden=true;
+ try{pc=PCget()||''}catch(e){}
+ if(pc&&!msg)return bCharger();
+ app.innerHTML=`<section class="card"><p><a class="btn" href="../espace-prof/">← Menu professeur</a></p><p class="kick">Vue professeur</p><h2>Bilans des élèves</h2>
+ <form id="pf" novalidate><label class="l" for="pcd">Code professeur</label>
+ <input class="inp code" id="pcd" type="password" inputmode="numeric" autocomplete="off" maxlength="8" style="max-width:11em">
+ <p class="msg ${msg?'ko':''}">${esc(msg||'')}</p><button class="btn main" type="submit">Ouvrir</button></form>
+ <p class="hint" style="margin-top:22px">Pour essayer sans données réelles : <button class="more" type="button" id="pex">voir un exemple</button></p></section>`;
+ $('pf').addEventListener('submit',e=>{e.preventDefault();pc=$('pcd').value.replace(/\D/g,'');bCharger()});
+ $('pex').addEventListener('click',()=>{pc='00000000';bCharger()});
+}
+async function bCharger(){
+ app.innerHTML='<p class="msg">Chargement des bilans…</p>';
+ let r;try{r=pc==='00000000'?JSON.parse(JSON.stringify(DEMO_B)):await ask({act:'pfmpprof',pc,op:'bilans'})}catch(e){r={ok:false,err:'reseau'}}
+ if(!r||!r.ok){if(r&&(r.err==='code'||r.err==='bloque')){try{PCdel()}catch(e){}pc='';return bLogin(r.err==='bloque'?'Trop d\'essais. Réessayez dans 15 minutes.':'Code professeur faux.')}
+  return bLogin('Pas de réponse de la Google Sheet. Le script a-t-il été redéployé ?')}
+ if(pc!=='00000000')try{PCset(pc)}catch(e){}
+ B=r;B.demo=pc==='00000000';if(!bCl)bCl=(B.eleves[0]||{}).classe||'';bVue();
+}
+function moyennes(ev){   // compétence -> {F,S,C} moyenne en %
+ const m={};ev.forEach(e=>Object.keys(e.comp).forEach(c=>{const x=m[c]=m[c]||{};const a=x[e.type]=x[e.type]||[0,0];a[0]+=+e.comp[c];a[1]++}));
+ Object.values(m).forEach(x=>Object.keys(x).forEach(t=>x[t]=x[t][0]/x[t][1]));return m}
+const pctCell=v=>v==null?'<td class="nv">—</td>':`<td><span class="pb"><i style="width:${Math.round(v)}%;background:${v<40?'var(--rose)':v<70?'var(--orange)':'var(--green)'}"></i></span>${Math.round(v)} %</td>`;
+function upMoy(m,up,t){const v=up[3].map(c=>m[c[0]]&&m[c[0]][t]).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null}
+function notePfmp(comp){const L=NOTE_COMP.filter(x=>comp[x[0]]!=null),W=L.reduce((a,x)=>a+x[3],0);return W?Math.round(2*20*L.reduce((a,x)=>a+x[3]*comp[x[0]],0)/100/W)/2:null}
+function bVue(){
+ nav.hidden=true;const cls=[...new Set(B.eleves.map(e=>e.classe))].sort();
+ const L=B.eleves.filter(e=>e.classe===bCl),E=bEl?L.find(e=>e.prenom===bEl):null;
+ let h=`<section class="rap"><p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="../espace-prof/">← Menu professeur</a>${E?'<button class="btn" id="bback" type="button">← Toute la classe</button>':''}<button class="btn main" id="bpr" type="button">Imprimer</button></p>
+ <p class="kick">Vue professeur${B.demo?' · exemple':''}</p><h2>Bilans des élèves</h2>
+ <p class="noprint"><label class="l" for="bcl">Classe</label><select class="inp" id="bcl" style="max-width:14em">${cls.map(c=>`<option ${c===bCl?'selected':''}>${esc(c)}</option>`).join('')}</select></p>
+ <p class="hint">Cours en ligne, évaluations d'atelier et PFMP. PFMP 1 et 2 = formative, PFMP 3 = sommative, PFMP 4 = certificative. Moyenne de réussite par compétence.</p>`;
+ if(!E){
+  h+=`<div class="scroll"><table><thead><tr><th>Élève</th><th>Évaluations</th>${EPR.map(u=>`<th>${u[0]} <span class="hint">(coef ${u[2]})</span><br><small>F · S · C</small></th>`).join('')}<th>Dernière PFMP</th></tr></thead><tbody>
+  ${L.map(e=>{const m=moyennes(e.ev),p=e.ev.filter(x=>x.src==='pfmp').pop(),n=p?notePfmp(p.comp):null;
+   return `<tr><td><button class="more" data-el="${esc(e.prenom)}" type="button"><b>${esc(e.prenom)}</b></button></td><td>${e.ev.length}</td>
+   ${EPR.map(u=>`<td>${['F','S','C'].map(t=>{const v=upMoy(m,u,t);return v==null?'<span class="nv">—</span>':`<b style="color:${v<40?'var(--rose)':v<70?'var(--orange)':'var(--green)'}">${Math.round(v)}</b>`}).join(' · ')}</td>`).join('')}
+   <td>${p?`${esc(p.seance.split(' · ')[0])} · <b>${n==null?'—':fr1(n)}/20</b>`:'<span class="nv">—</span>'}</td></tr>`}).join('')||'<tr><td colspan="6">Aucun élève.</td></tr>'}</tbody></table></div>
+  <p class="hint">Chiffres = réussite moyenne en % (F formative, S sommative, C certificative). Touchez un prénom pour le détail.</p>`;
+ }else{
+  const m=moyennes(E.ev);
+  h+=`<h3 style="font-size:24px">${esc(E.prenom)} · ${esc(E.classe)}</h3>`+EPR.map(u=>`<h3>${u[0]} · ${esc(u[1])} <span class="hint">(coef ${u[2]})</span></h3>
+  <div class="scroll"><table><thead><tr><th>Compétence</th><th>Formative</th><th>Sommative</th><th>Certificative</th></tr></thead><tbody>
+  ${u[3].map(([c,lib])=>`<tr><td><b>${c}</b> ${esc(lib)}</td>${['F','S','C'].map(t=>pctCell(m[c]&&m[c][t])).join('')}</tr>`).join('')}</tbody></table></div>`).join('')+
+  `<h3>Toutes les évaluations</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Séance</th><th>Type</th><th>Compétences évaluées</th></tr></thead><tbody>
+  ${E.ev.slice().reverse().map(x=>{const n=x.src==='pfmp'?notePfmp(x.comp):null;return `<tr><td>${esc(frD(x.date)||x.date)}</td><td>${esc(x.seance)}${x.src==='pfmp'?`<br><span class="hint">Note PFMP ${n==null?'—':fr1(n)}/20${x.etat&&x.etat!=='Envoyé'?' · '+esc(x.etat):''}</span>`:x.src==='atelier'?'<br><span class="hint">atelier</span>':''}</td>
+  <td><span class="tag ${x.type==='F'?'p2':x.type==='S'?'p1':'p3'}">${TYP[x.type]||x.type}</span></td><td>${Object.keys(x.comp).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})).map(c=>`${c} ${Math.round(x.comp[c])} %`).join(' · ')}</td></tr>`}).join('')||'<tr><td colspan="4">Aucune évaluation pour l\'instant.</td></tr>'}</tbody></table></div>`;
+ }
+ app.innerHTML=h+'</section>';
+ $('bcl').addEventListener('change',()=>{bCl=$('bcl').value;bEl='';bVue()});
+ app.querySelectorAll('[data-el]').forEach(b=>b.addEventListener('click',()=>{bEl=b.dataset.el;bVue();scrollTo({top:0})}));
+ if($('bback'))$('bback').addEventListener('click',()=>{bEl='';bVue()});
+ $('bpr').addEventListener('click',()=>{try{print()}catch(e){}});
+}
+
 $('helpb').addEventListener('click',()=>{const p=$('helpp');p.hidden=!p.hidden;$('helpb').setAttribute('aria-expanded',!p.hidden)});
 $('helpx').addEventListener('click',()=>{$('helpp').hidden=true;$('helpb').setAttribute('aria-expanded','false')});
 
 const Q=new URLSearchParams(location.search);
-if(Q.has('prof')||Q.has('fiche')||location.hash==='#prof')prof('');
+if(Q.has('bilans')||location.hash==='#bilans')bLogin('');
+else if(Q.has('prof')||Q.has('fiche')||location.hash==='#prof')prof('');
 else if(Q.get('c'))open(Q.get('c'));
 else if(location.hash==='#demo')start(JSON.parse(JSON.stringify(DEMO)),'000000');
 else login('');
