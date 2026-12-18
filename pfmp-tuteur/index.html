@@ -91,6 +91,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 @media (max-width:420px){.pg .w2{grid-column:auto}}
 select.inp{width:100%}
 .lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}.lh h3{margin:0;flex:1 1 100%}
+.lh select.inp{width:auto}
 .st{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
 .sa{display:flex;gap:16px}
 details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
@@ -440,10 +441,12 @@ async function profCharger(params,okMsg){
 function profVue(okMsg){
  const cls=Object.keys(P.eleves||{}).sort();
  const old=k=>{const e=$(k);return e?e.value:''};
- const keep={classe:old('fc'),pfmp:old('fp'),du:old('fd'),au:old('fa'),fil:old('fil'),dper:$('dper')?.open,dent:$('dent')?.open};
+ const keep={classe:old('fc'),pfmp:old('fp'),du:old('fd'),au:old('fa'),fil:old('fil'),fper:old('fper'),dper:$('dper')?.open,dent:$('dent')?.open};
  const s=edit?P.stages.find(x=>x.code===edit):null;
  const v=s?{classe:s.classe,prenom:s.prenom,pfmp:String(s.pfmp),du:s.du,au:s.au,entreprise:s.entreprise,tuteur:s.tuteur}:{classe:keep.classe,prenom:'',pfmp:keep.pfmp,du:keep.du,au:keep.au,entreprise:'',tuteur:''};
- const L=P.stages.filter(x=>!keep.fil||x.classe===keep.fil||('P'+x.pfmp)===keep.fil);
+ const L=P.stages.filter(x=>(!keep.fil||x.classe===keep.fil)&&(!keep.fper||String(x.pfmp)===keep.fper));
+ const perLab=n=>{const x=keep.fil&&(P.periodes||[]).find(y=>y.classe===keep.fil&&String(y.pfmp)===n);return 'PFMP '+n+(x&&x.du?` (${frD(x.du)} → ${frD(x.au)})`:'')};
+ const nSel=L.filter(x=>sel.has(x.code)).length;
  const etat=x=>x.etat==='Envoyé'?`<span class="tag p3">Envoyé</span>`:x.etat?`<span class="tag p2">${esc(x.etat)} · ${x.rep}/${P.total}</span>`:`<span class="tag">Pas commencé</span>`;
  app.innerHTML=`<section class="noprint"><p class="kick">Vue professeur${P.demo?' · exemple, rien n\'est enregistré':''}</p><h2>Stages PFMP</h2>
  <div class="box"><h3 style="margin-top:0">${s?'Modifier le stage de '+esc(s.prenom):'Ajouter un stage'}</h3>
@@ -475,8 +478,9 @@ function profVue(okMsg){
    <div class="w2"><label class="l" for="et">Tuteur</label><input class="inp" id="et" maxlength="120" placeholder="Ex. : M. Martin, chef d'atelier"></div>
   </div><p><button class="btn" id="eok" type="button">Ajouter à ma liste</button></p></details>
  <div class="lh"><h3>${L.length} stage${L.length>1?'s':''}</h3>
-  <select class="inp" id="fil" aria-label="Filtrer" style="max-width:14em"><option value="">Tous</option>${cls.map(c=>`<option ${c===keep.fil?'selected':''}>${esc(c)}</option>`).join('')}${[1,2,3,4].map(n=>`<option value="P${n}" ${'P'+n===keep.fil?'selected':''}>PFMP ${n}</option>`).join('')}</select>
-  <button class="btn" id="fall" type="button">Tout cocher</button><button class="btn main" id="fprint" type="button">Fiches QR des cochés (${sel.size})</button></div>
+  <select class="inp" id="fil" aria-label="Classe" style="max-width:12em"><option value="">Toutes les classes</option>${cls.map(c=>`<option ${c===keep.fil?'selected':''}>${esc(c)}</option>`).join('')}</select>
+  <select class="inp" id="fper" aria-label="Période" style="max-width:20em"><option value="">Toutes les périodes</option>${['1','2','3','4'].map(n=>`<option value="${n}" ${n===keep.fper?'selected':''}>${esc(perLab(n))}</option>`).join('')}</select>
+  <button class="btn" id="fall" type="button">${L.length&&L.every(x=>sel.has(x.code))?'Tout décocher':'Tout cocher'}</button><button class="btn main" id="fprint" type="button">Fiches QR des cochés (${nSel})</button></div>
  <div class="sl">${L.map(x=>`<div class="st"><label class="chk" style="margin:0"><input type="checkbox" data-sel="${esc(x.code)}" ${sel.has(x.code)?'checked':''}><span><b>${esc(x.prenom)}</b> · ${esc(x.classe)} · PFMP ${esc(x.pfmp)}</span></label>
   <span class="hint">${x.du?esc(frD(x.du))+' → '+esc(frD(x.au)):'Dates à compléter'} · ${esc(x.entreprise||'Entreprise à compléter')}${x.tuteur?' · '+esc(x.tuteur):''}</span>
   <span>Code tuteur <b style="letter-spacing:.15em">${esc(x.code)}</b> · ${etat(x)} · positionnement ${x.pos}/15</span>
@@ -507,12 +511,13 @@ function profVue(okMsg){
  });
  if($('fx'))$('fx').addEventListener('click',()=>{edit='';profVue('')});
  $('fil').addEventListener('change',()=>profVue(''));
+ $('fper').addEventListener('change',()=>profVue(''));
  app.querySelectorAll('[data-ed]').forEach(b=>b.addEventListener('click',()=>{edit=b.dataset.ed;suppr='';profVue('');scrollTo({top:0})}));
  app.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.del;if(suppr!==c){suppr=c;profVue('');return}suppr='';sel.delete(c);profCharger({op:'suppr',code:c},()=>'Stage supprimé.')}));
- app.querySelectorAll('[data-sel]').forEach(b=>b.addEventListener('change',()=>{b.checked?sel.add(b.dataset.sel):sel.delete(b.dataset.sel);$('fprint').textContent=`Fiches QR des cochés (${sel.size})`}));
- $('fall').addEventListener('click',()=>{L.forEach(x=>sel.add(x.code));profVue('')});
+ app.querySelectorAll('[data-sel]').forEach(b=>b.addEventListener('change',()=>{b.checked?sel.add(b.dataset.sel):sel.delete(b.dataset.sel);$('fprint').textContent=`Fiches QR des cochés (${L.filter(x=>sel.has(x.code)).length})`}));
+ $('fall').addEventListener('click',()=>{const all=L.length&&L.every(x=>sel.has(x.code));L.forEach(x=>all?sel.delete(x.code):sel.add(x.code));profVue('')});
  $('fprint').addEventListener('click',()=>{
-  const F=P.stages.filter(x=>sel.has(x.code)),fz=$('fz');
+  const F=L.filter(x=>sel.has(x.code)),fz=$('fz');
   if(!F.length){const m=$('pmsg');m.className='msg ko';m.textContent='Cochez d\'abord des stages.';return}
   fz.innerHTML=`<p class="noprint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn main" id="imp" type="button">Imprimer</button><span class="hint">ou Ctrl + P</span></p>`+F.map(r=>{const url=SITE+'?c='+r.code;
    return `<article class="fiche"><div class="fl"><img alt="Lycée Bernard Palissy" src="${LOGO}"><span><b>CAP Métallier</b> · M CERQUEIRA</span></div>
