@@ -100,6 +100,7 @@ select.inp{width:100%}
 .scroll{overflow-x:auto}
 .pb{display:inline-block;width:60px;height:9px;border-radius:5px;background:var(--track);overflow:hidden;margin-right:8px;vertical-align:middle}.pb i{display:block;height:100%}
 .nv{color:var(--soft)}
+.rap tr.nt td{background:var(--panel);font-weight:700}
 .rap h3 .hint{font-size:14px;font-weight:400}
 details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
 .fiche{border:2px dashed var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;background:#fff;color:#141a33;break-inside:avoid}
@@ -610,6 +611,11 @@ const EPR=[
  ['UP2','Réalisation et mise en œuvre d\'un ouvrage courant',9,[['C2.3','Déterminer des quantités de matériaux et d\'éléments'],['C3.1','Organiser son poste de travail'],['C3.2','Sécuriser son intervention'],['C3.4','Utiliser des échafaudages'],['C3.5','Réaliser une épure simple et/ou un gabarit'],['C3.6','Réaliser des opérations de débit et d\'usinage'],['C3.7','Réaliser des opérations de conformation'],['C3.8','Réaliser des opérations d\'assemblage et de finition'],['C3.9','Préparer et conditionner les ouvrages, le stockage'],['C3.10','Réaliser la dépose, la mise en œuvre'],['C4.1','Contrôler le travail réalisé']]],
  ['UP3','Maintenance des ouvrages et des équipements',2,[['C1.2','Échanger et rendre compte oralement'],['C3.3','Intervenir à proximité des réseaux'],['C4.2','Assurer la maintenance préventive des équipements'],['C4.3','Assurer des opérations de dépannage ou de réparation'],['C4.4','Vérifier la conformité des supports'],['C4.5','Préparer la réception de l\'ouvrage']]]];
 const TYP={F:'Formative',S:'Sommative',C:'Certificative'};
+/* Pondération de M CERQUEIRA (ponderation-competences-par-unite.xlsx), en % à l'intérieur de chaque épreuve */
+const POND={'C1.1':20,'C2.1':40,'C2.2':40,'C2.3':5,'C3.1':5,'C3.2':5,'C3.4':5,'C3.5':5,'C3.6':20,'C3.7':15,'C3.8':15,'C3.9':5,'C3.10':15,'C4.1':5,'C1.2':10,'C3.3':10,'C4.2':25,'C4.3':25,'C4.4':20,'C4.5':10};
+let bCalc='deux';
+/* Note sur 20 d'une épreuve pour un type (F, S, C), seulement sur les compétences évaluées. pond=true : avec la pondération. */
+function upNote(m,up,t,pond){let s=0,w=0;up[3].forEach(([c])=>{const v=m[c]&&m[c][t];if(v==null)return;const k=pond?POND[c]||0:1;s+=k*v;w+=k});return w?Math.round(10*20*s/100/w)/10:null}
 const DEMO_B={ok:true,eleves:[
  {classe:'META27',prenom:'Léo',ev:[{date:'2026-12-10',seance:'Lecture du pied à coulisse',type:'F',src:'cours',comp:{'C3.6':80,'C4.1':60}},{date:'2026-12-14',seance:'Étude d\'une étagère',type:'F',src:'cours',comp:{'C2.1':70,'C2.2':55,'C2.3':90}},
   {date:'2027-02-06',seance:'PFMP 2 · Métallerie de l\'exemple',type:'F',src:'pfmp',etat:'Envoyé',comp:{'C2.3':75,'C3.1':75,'C3.2':50,'C3.6':100,'C3.7':50,'C3.8':63,'C3.10':75,'C4.1':50}},
@@ -650,25 +656,30 @@ function bVue(){
  let h=`<section class="rap"><p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="../espace-prof/">← Menu professeur</a>${E?'<button class="btn" id="bback" type="button">← Toute la classe</button>':''}<button class="btn main" id="bpr" type="button">Imprimer</button></p>
  <p class="kick">Vue professeur${B.demo?' · exemple':''}</p><h2>Bilans des élèves</h2>
  <p class="noprint"><label class="l" for="bcl">Classe</label><select class="inp" id="bcl" style="max-width:14em">${cls.map(c=>`<option ${c===bCl?'selected':''}>${esc(c)}</option>`).join('')}</select></p>
- <p class="hint">Cours en ligne, évaluations d'atelier et PFMP. PFMP 1 et 2 = formative, PFMP 3 = sommative, PFMP 4 = certificative. Moyenne de réussite par compétence.</p>`;
+ <p class="hint">Cours en ligne, évaluations d'atelier et PFMP. PFMP 1 et 2 = formative, PFMP 3 = sommative, PFMP 4 = certificative.</p>`;
  if(!E){
-  h+=`<div class="scroll"><table><thead><tr><th>Élève</th><th>Évaluations</th>${EPR.map(u=>`<th>${u[0]} <span class="hint">(coef ${u[2]})</span><br><small>F · S · C</small></th>`).join('')}<th>Dernière PFMP</th></tr></thead><tbody>
+  h+=`<p class="noprint"><label class="l" for="bcalc">Calcul de la note sur 20</label><select class="inp" id="bcalc" style="max-width:24em">${[['deux','Les deux : simple / pondérée'],['simple','Moyenne simple des compétences'],['pond','Avec ta pondération']].map(([v,l])=>`<option value="${v}" ${v===bCalc?'selected':''}>${l}</option>`).join('')}</select></p>
+  <div class="scroll"><table><thead><tr><th>Élève</th><th>Évaluations</th>${EPR.map(u=>`<th>${u[0]} <span class="hint">(coef ${u[2]})</span><br><small>F · S · C</small></th>`).join('')}<th>Dernière PFMP</th></tr></thead><tbody>
   ${L.map(e=>{const m=moyennes(e.ev),p=e.ev.filter(x=>x.src==='pfmp').pop(),n=p?notePfmp(p.comp):null;
    return `<tr><td><button class="more" data-el="${esc(e.prenom)}" type="button"><b>${esc(e.prenom)}</b></button></td><td>${e.ev.length}</td>
-   ${EPR.map(u=>`<td>${['F','S','C'].map(t=>{const v=upMoy(m,u,t);return v==null?'<span class="nv">—</span>':`<b style="color:${v<40?'var(--rose)':v<70?'var(--orange)':'var(--green)'}">${Math.round(v)}</b>`}).join(' · ')}</td>`).join('')}
+   ${EPR.map(u=>`<td>${['F','S','C'].map(t=>{const a=upNote(m,u,t,false),b=upNote(m,u,t,true);if(a==null)return '<span class="nv">—</span>';
+     const c=v=>`<b style="color:${v<8?'var(--rose)':v<14?'var(--orange)':'var(--green)'}">${fr1(v)}</b>`;
+     return bCalc==='simple'?c(a):bCalc==='pond'?c(b):`${c(a)}<span class="nv"> / </span>${c(b)}`}).join('<span class="nv"> · </span>')}</td>`).join('')}
    <td>${p?`${esc(p.seance.split(' · ')[0])} · <b>${n==null?'—':fr1(n)}/20</b>`:'<span class="nv">—</span>'}</td></tr>`}).join('')||'<tr><td colspan="6">Aucun élève.</td></tr>'}</tbody></table></div>
-  <p class="hint">Chiffres = réussite moyenne en % (F formative, S sommative, C certificative). Touchez un prénom pour le détail.</p>`;
+  <p class="hint">Notes sur 20 par épreuve (F formative, S sommative, C certificative), calculées seulement sur les compétences évaluées. ${bCalc==='deux'?'Premier chiffre : moyenne simple des compétences. Second : avec ta pondération (ex. UP2 : C3.6 20 %, C3.7, C3.8 et C3.10 15 %, les autres 5 %).':''} Touchez un prénom pour le détail.</p>`;
  }else{
   const m=moyennes(E.ev);
   h+=`<h3 style="font-size:24px">${esc(E.prenom)} · ${esc(E.classe)}</h3>`+EPR.map(u=>`<h3>${u[0]} · ${esc(u[1])} <span class="hint">(coef ${u[2]})</span></h3>
   <div class="scroll"><table><thead><tr><th>Compétence</th><th>Formative</th><th>Sommative</th><th>Certificative</th></tr></thead><tbody>
-  ${u[3].map(([c,lib])=>`<tr><td><b>${c}</b> ${esc(lib)}</td>${['F','S','C'].map(t=>pctCell(m[c]&&m[c][t])).join('')}</tr>`).join('')}</tbody></table></div>`).join('')+
+  ${u[3].map(([c,lib])=>`<tr><td><b>${c}</b> ${esc(lib)} <span class="hint">(${POND[c]} %)</span></td>${['F','S','C'].map(t=>pctCell(m[c]&&m[c][t])).join('')}</tr>`).join('')}</tbody>
+  <tfoot>${[[false,'Note /20 · moyenne simple'],[true,'Note /20 · avec ta pondération']].map(([pd,l])=>`<tr class="nt"><td>${l}</td>${['F','S','C'].map(t=>{const v=upNote(m,u,t,pd);return `<td>${v==null?'<span class="nv">—</span>':'<b>'+fr1(v)+'</b>'}</td>`}).join('')}</tr>`).join('')}</tfoot></table></div>`).join('')+
   `<h3>Toutes les évaluations</h3><div class="scroll"><table><thead><tr><th>Date</th><th>Séance</th><th>Type</th><th>Compétences évaluées</th></tr></thead><tbody>
   ${E.ev.slice().reverse().map(x=>{const n=x.src==='pfmp'?notePfmp(x.comp):null;return `<tr><td>${esc(frD(x.date)||x.date)}</td><td>${esc(x.seance)}${x.src==='pfmp'?`<br><span class="hint">Note PFMP ${n==null?'—':fr1(n)}/20${x.etat&&x.etat!=='Envoyé'?' · '+esc(x.etat):''}</span>`:x.src==='atelier'?'<br><span class="hint">atelier</span>':''}</td>
   <td><span class="tag ${x.type==='F'?'p2':x.type==='S'?'p1':'p3'}">${TYP[x.type]||x.type}</span></td><td>${Object.keys(x.comp).sort((a,b)=>a.localeCompare(b,'fr',{numeric:true})).map(c=>`${c} ${Math.round(x.comp[c])} %`).join(' · ')}</td></tr>`}).join('')||'<tr><td colspan="4">Aucune évaluation pour l\'instant.</td></tr>'}</tbody></table></div>`;
  }
  app.innerHTML=h+'</section>';
  $('bcl').addEventListener('change',()=>{bCl=$('bcl').value;bEl='';bVue()});
+ if($('bcalc'))$('bcalc').addEventListener('change',()=>{bCalc=$('bcalc').value;bVue()});
  app.querySelectorAll('[data-el]').forEach(b=>b.addEventListener('click',()=>{bEl=b.dataset.el;bVue();scrollTo({top:0})}));
  if($('bback'))$('bback').addEventListener('click',()=>{bEl='';bVue()});
  $('bpr').addEventListener('click',()=>{try{print()}catch(e){}});
