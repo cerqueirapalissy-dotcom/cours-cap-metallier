@@ -153,8 +153,8 @@ const OBJ={
   ['Réaliser des sous-ensembles à partir de plans détaillés.','Participer aux réglages de certaines machines, sous surveillance.','Appliquer plusieurs techniques d\'assemblage (soudage, boulonnage, rivetage…).','Respecter les tolérances et les temps impartis.','Travailler avec plus d\'autonomie, dans le respect des consignes.']],
  4:['Autonomie professionnelle et préparation à l\'emploi','Travailler comme un jeune professionnel, en autonomie surveillée.',
   ['Réaliser un ouvrage ou une partie importante du début à la fin (traçage, assemblage, finitions).','Organiser son poste de travail et gérer le matériel.','Participer à la pose sur chantier si possible.','Communiquer avec l\'équipe et rendre compte de son travail.','Respecter la qualité, la sécurité et les délais.']]};
-const POS_G=[['Étude et préparation',0,4],['Réalisation d\'un ouvrage',4,10],['Sécurité, hygiène, prévention',10,13],['Autonomie et comportement',13,18]];
-const POS=['Décoder un dossier technique, un plan, un croquis, un schéma','Identifier et choisir les matériels, outillages, matériaux adaptés','Déterminer les quantités de matériaux et d\'éléments nécessaires','Préparer l\'intervention : poste de travail, outillage, matériaux','Organiser son poste de travail (sécurité, ordre, propreté)','Sécuriser son intervention (EPI, respect des consignes)','Réaliser des opérations de débit et d\'usinage','Réaliser des opérations de conformation','Réaliser l\'assemblage et la finition','Contrôler la conformité de l\'ouvrage réalisé','Respect des consignes de sécurité, port des EPI','Maintien de l\'ordre et de la propreté du poste','Sécurité machines, outils, risques','Autonomie dans le travail','Compléter des documents ou des feuilles de fabrication','Communication avec l\'équipe et le tuteur','Respect des consignes, rigueur, soin','Ponctualité, assiduité'];
+const POS_G=[['Étude et préparation',0,4],['Réalisation d\'un ouvrage',4,10],['Sécurité, hygiène, prévention',10,13],['Communication',13,15]];
+const POS=['Décoder un dossier technique, un plan, un croquis, un schéma','Identifier et choisir les matériels, outillages, matériaux adaptés','Déterminer les quantités de matériaux et d\'éléments nécessaires','Préparer l\'intervention : poste de travail, outillage, matériaux','Organiser son poste de travail (sécurité, ordre, propreté)','Sécuriser son intervention (EPI, respect des consignes)','Réaliser des opérations de débit et d\'usinage','Réaliser des opérations de conformation','Réaliser l\'assemblage et la finition','Contrôler la conformité de l\'ouvrage réalisé','Respect des consignes de sécurité, port des EPI','Maintien de l\'ordre et de la propreté du poste','Sécurité machines, outils, risques','Compléter des documents ou des feuilles de fabrication','Communication avec l\'équipe et le tuteur'];
 const POS_NIV=['Non évalué','Non acquis','En cours','Acquis'];
 const COMP=[
  ['Comportement','Tenue, propreté',['Très soignée','Correcte','Négligée']],
@@ -182,7 +182,7 @@ const NIV=[['Non observé','Je n\'ai pas pu le voir faire cette tâche.'],['Non 
 
 /* Exemple (code 000000) : sert à essayer la page sans rien enregistrer. */
 const DEMO={ok:true,demo:true,classe:'META27',prenom:'Léo',pfmp:2,du:'12/01/2027',au:'06/02/2027',entreprise:'Métallerie de l\'exemple',tuteur:'',
- pos:{0:2,1:2,2:1,3:2,4:3,5:3,6:2,7:1,8:1,9:2,10:3,11:2,12:2,13:2,14:1,15:2,16:2,17:3},etat:'',maj:0,rep:{sign:'',comp:{},tn:{},ta:{},app:'',cons:''}};
+ pos:{0:2,1:2,2:1,3:2,4:3,5:3,6:2,7:1,8:1,9:2,10:3,11:2,12:2,13:1,14:2},etat:'',maj:0,rep:{sign:'',comp:{},tn:{},ta:{},app:'',cons:''}};
 
 const $=id=>document.getElementById(id);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -326,8 +326,17 @@ function merci(){
  app.innerHTML=`<section class="card"><p class="big">✓</p><h2>Merci, c'est envoyé</h2>
  <p>M CERQUEIRA a bien reçu votre évaluation de ${esc(E.prenom)}. Elle servira au bilan de fin de stage avec l'élève.</p>
  <div class="box"><b>N'oubliez pas l'attestation de stage</b> sur papier : cachet de l'entreprise et signature.</div>
- <button class="btn" type="button" id="relire">Relire ou corriger mes réponses</button></section>`;
- $('relire').addEventListener('click',()=>{sentView=false;E.etat='Envoyé';show(0,-1)});
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" type="button" id="quit">Quitter</button><button class="btn" type="button" id="relire">Relire ou corriger mes réponses</button></p>
+ <p class="hint" id="cpt"></p></section>`;
+ let n=10;const cpt=$('cpt');
+ const tick=()=>{cpt.textContent=`La page se ferme toute seule dans ${n} seconde${n>1?'s':''}.`;if(n--<=0)quitter()};
+ const iv=setInterval(tick,1000);tick();
+ $('quit').addEventListener('click',()=>{clearInterval(iv);quitter()});
+ $('relire').addEventListener('click',()=>{clearInterval(iv);sentView=false;E.etat='Envoyé';show(0,-1)});
+ function quitter(){clearInterval(iv);
+  try{history.replaceState(null,'',location.pathname)}catch(e){}   // retire le code de l'adresse
+  try{close()}catch(e){}
+  setTimeout(()=>{app.innerHTML=`<section class="card"><p class="big">✓</p><h2>Évaluation terminée</h2><p>Merci pour votre aide. Vous pouvez fermer cet onglet.</p></section>`},300)}
 }
 
 bPrev.addEventListener('click',()=>show(i-1,-1));
@@ -377,7 +386,7 @@ async function open(c){
 function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 const frD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
 const DEMO_P={stages:[
- {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:15,rep:20},
+ {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:13,rep:20},
  {classe:'META27',prenom:'Sami',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Serrurerie du Centre',tuteur:'Mme Dubois',code:'000001',etat:'En cours',pos:12,rep:7},
  {classe:'META28',prenom:'Inès',pfmp:1,du:'2027-03-08',au:'2027-03-26',entreprise:'',tuteur:'',code:'000002',etat:'',pos:4,rep:0}],
  eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:20};
@@ -445,7 +454,7 @@ function profVue(okMsg){
   <button class="btn" id="fall" type="button">Tout cocher</button><button class="btn main" id="fprint" type="button">Fiches QR des cochés (${sel.size})</button></div>
  <div class="sl">${L.map(x=>`<div class="st"><label class="chk" style="margin:0"><input type="checkbox" data-sel="${esc(x.code)}" ${sel.has(x.code)?'checked':''}><span><b>${esc(x.prenom)}</b> · ${esc(x.classe)} · PFMP ${esc(x.pfmp)}</span></label>
   <span class="hint">${x.du?esc(frD(x.du))+' → '+esc(frD(x.au)):'Dates à compléter'} · ${esc(x.entreprise||'Entreprise à compléter')}${x.tuteur?' · '+esc(x.tuteur):''}</span>
-  <span>Code tuteur <b style="letter-spacing:.15em">${esc(x.code)}</b> · ${etat(x)} · positionnement ${x.pos}/18</span>
+  <span>Code tuteur <b style="letter-spacing:.15em">${esc(x.code)}</b> · ${etat(x)} · positionnement ${x.pos}/15</span>
   <span class="sa"><button class="more" data-ed="${esc(x.code)}" type="button">Modifier</button><button class="more" data-del="${esc(x.code)}" type="button" style="color:var(--rose)">${suppr===x.code?'Confirmer la suppression ?':'Supprimer'}</button></span></div>`).join('')||'<p class="hint">Aucun stage pour l\'instant.</p>'}</div>
  <p class="hint" style="margin-top:18px"><button class="more" id="pout" type="button">Se déconnecter</button></p></section>
  <div class="fiches" id="fz"></div>`;
