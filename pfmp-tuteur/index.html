@@ -93,7 +93,11 @@ select.inp{width:100%}
 .lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}.lh h3{margin:0;flex:1 1 100%}
 .lh select.inp{width:auto}
 .st{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
-.sa{display:flex;gap:16px}
+.sa{display:flex;gap:16px;flex-wrap:wrap}
+.notebox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;background:var(--panel);border:2px solid var(--navy);border-radius:14px;padding:14px 18px;margin:14px 0}
+.notebox .k{display:block;font:700 15px Ubuntu,sans-serif;color:var(--soft)}.notebox b{font:700 48px Ubuntu,sans-serif;color:var(--navy);line-height:1}.notebox small{font-size:22px;color:var(--soft)}.notebox p{margin:0;flex:1 1 220px}
+.rap table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}.rap th,.rap td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}.rap th{background:var(--panel);font-family:Ubuntu,sans-serif}
+.scroll{overflow-x:auto}
 details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
 .fiche{border:2px dashed var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;background:#fff;color:#141a33;break-inside:avoid}
 .fiche .fl{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;gap:10px}
@@ -103,7 +107,7 @@ details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
 .fiche .qr p{text-align:center;font:700 18px Ubuntu,sans-serif;letter-spacing:.2em;margin:4px 0 0}
 .fiche ol{margin:4px 0;padding-left:1.2em;font-size:14px}
 .fiche .u{font-size:12px;color:#4a5170;word-break:break-all;grid-column:1/-1}
-@media print{header,.nav,.help,.noprint{display:none!important}main{padding:0;max-width:none}body{background:#fff}.fiche{border-color:#999}}
+@media print{header,.nav,.help,.noprint{display:none!important}.rap{font-size:13px}main{padding:0;max-width:none}body{background:#fff}.fiche{border-color:#999}}
 @media (max-width:520px){.fiche{grid-template-columns:minmax(0,1fr)}.who span{display:none}.who b{font-size:15px}.logo img{height:34px}}
 </style>
 </head>
@@ -113,7 +117,7 @@ details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
  <div class="who"><b>Livret de stage</b><span>CAP Métallier · </span>M CERQUEIRA</div>
  <div class="help"><button class="helpb" id="helpb" type="button" aria-expanded="false">Besoin d'aide ?</button><div class="helpp" id="helpp" hidden role="dialog" aria-label="Aide">
  <h3>Besoin d'aide ? <button type="button" id="helpx" aria-label="Fermer">×</button></h3>
- <details><summary>Combien de temps ça prend ?</summary><p>5 à 7 minutes. Une question par écran : touchez la réponse, l'écran suivant arrive tout seul.</p></details>
+ <details><summary>Combien de temps ça prend ?</summary><p>6 à 8 minutes. Une question par écran : touchez la réponse, l'écran suivant arrive tout seul.</p></details>
  <details><summary>Mes réponses sont-elles gardées ?</summary><p>Oui, elles s'enregistrent au fur et à mesure. Vous pouvez fermer la page et revenir plus tard avec le même code : vous reprenez où vous en étiez.</p></details>
  <details><summary>Je n'ai pas vu l'élève faire une tâche</summary><p>Choisissez « Non observé ». C'est normal : toutes les tâches ne se voient pas dans toutes les entreprises.</p></details>
  <details><summary>Écrire avec la voix</summary><p>Sur téléphone, touchez la zone de texte puis le micro du clavier : vous pouvez dicter votre appréciation.</p></details>
@@ -179,7 +183,13 @@ const TACHES=[
  ['T10','Réaliser des opérations d\'assemblage','Exemples : pointer, souder, visser, boulonner, riveter.'],
  ['T11','Réaliser des opérations préparatoires à la finition','Exemples : meuler les soudures, poncer, dégraisser avant peinture ou galvanisation.'],
  ['T12','Préparer et conditionner les ouvrages pour le stockage et l\'acheminement','Exemples : protéger, étiqueter, charger le camion, arrimer.'],
- ['T13','Réaliser la dépose, l\'implantation et la mise en œuvre sur chantier','Exemples : déposer l\'ancien ouvrage, tracer l\'implantation, poser, sceller, régler.']];
+ ['T13','Réaliser la dépose, l\'implantation et la mise en œuvre sur chantier','Exemples : déposer l\'ancien ouvrage, tracer l\'implantation, poser, sceller, régler.'],
+ /* ajoutées le 18/12/2026 pour couvrir toutes les compétences de l'EP2 (index 8 à 11, même ordre que le script Google) */
+ ['T4','Organiser son poste de travail','Exemples : approvisionner son poste, avoir les bons outils à portée de main, garder le poste propre et en état de marche, signaler une panne.'],
+ ['T4','Sécuriser son intervention','Exemples : porter les bons EPI, repérer les dangers, baliser la zone, prévenir quand une situation est dangereuse.'],
+ ['T13','Utiliser un échafaudage de pied','Exemples : monter et circuler sur l\'échafaudage en sécurité, respecter la charge autorisée, ne rien modifier (règles R408).'],
+ ['Contrôle','Contrôler son travail','Exemples : vérifier les cotes et l\'équerrage, repérer ses défauts au fur et à mesure, remplir une fiche d\'autocontrôle.']];
+const ORDRE_T=[8,9,0,1,2,3,4,5,6,7,10,11];   // ordre des questions : organisation et sécurité d'abord, contrôle à la fin
 const NIV=[['Non observé','Je n\'ai pas pu le voir faire cette tâche.'],['Non maîtrisé','Ne sait pas encore faire, a besoin d\'être accompagné tout le temps.'],['En progression','Commence à savoir faire, progresse, mais peu autonome.'],['Maîtrise partielle','Sait faire une partie de la tâche seul.'],['Maîtrise confirmée','Fait la tâche seul, de façon fiable, et pourrait l\'expliquer.']];
 
 /* Exemple (code 000000) : sert à essayer la page sans rien enregistrer. */
@@ -220,7 +230,7 @@ function screens(){
  if(Object.keys(E.pos||{}).length)S.push({k:'pos'});
  S.push({k:'moi'});
  COMP.forEach((c,n)=>S.push({k:'comp',n}));
- TACHES.forEach((t,n)=>S.push({k:'tache',n}));
+ ORDRE_T.forEach(n=>S.push({k:'tache',n}));
  S.push({k:'app'},{k:'cons'},{k:'fin'});
  return S}
 let S=[];
@@ -237,7 +247,7 @@ function show(n,d){
   <h2>Merci d'accueillir ${esc(E.prenom)} en stage</h2>
   <p>${esc(E.prenom)} (classe ${esc(E.classe)}) prépare le <b>CAP Métallier</b> au lycée Bernard Palissy. PFMP n° ${E.pfmp}${E.du?`, du ${esc(E.du)} au ${esc(E.au)}`:''}${E.entreprise?` chez ${esc(E.entreprise)}`:''}.</p>
   <h3>Votre rôle de tuteur</h3>
-  <ul class="role"><li><b>Accueillir</b>Présenter l'entreprise, ses règles et l'équipe.</li><li><b>Montrer</b>Expliquer les gestes du métier, confier des tâches adaptées.</li><li><b>Protéger</b>Veiller aux EPI et à la sécurité sur les machines.</li><li><b>Évaluer</b>Remplir cette page en fin de stage (5 à 7 min).</li></ul>
+  <ul class="role"><li><b>Accueillir</b>Présenter l'entreprise, ses règles et l'équipe.</li><li><b>Montrer</b>Expliquer les gestes du métier, confier des tâches adaptées.</li><li><b>Protéger</b>Veiller aux EPI et à la sécurité sur les machines.</li><li><b>Évaluer</b>Remplir cette page en fin de stage (6 à 8 min).</li></ul>
   <h3>Objectifs de ce stage : ${esc(o[0])}</h3>
   <p>${esc(o[1])}</p><ul>${o[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div class="box"><b>En cas d'absence</b>, l'élève doit prévenir l'entreprise et le lycée avant l'heure d'arrivée, puis donner un certificat médical.</div>
@@ -252,14 +262,14 @@ function show(n,d){
   h=`<p class="kick">Pour commencer</p><h2>Qui remplit cette évaluation ?</h2>
   <label class="l" for="sign">Votre nom et votre fonction</label>
   <input class="inp" id="sign" autocomplete="name" maxlength="120" placeholder="Ex. : Jean Martin, chef d'atelier" value="${esc(R.sign)}">
-  <p class="hint">Ensuite : 12 questions sur le comportement, 8 sur les tâches du métier, puis votre avis.</p>`;
+  <p class="hint">Ensuite : 12 questions sur le comportement, 12 sur le travail, puis votre avis.</p>`;
  }
  else if(s.k==='comp'){const c=COMP[s.n];
   h=`<p class="kick">${esc(c[0])} · ${s.n+1} sur ${COMP.length}</p><h2>${esc(c[1])}</h2><div class="choices">`+
   c[2].map((x,k)=>`<button class="ch g${k+1}" type="button" data-v="${k}" aria-pressed="${R.comp[s.n]===k}"><span class="dot" aria-hidden="true">${R.comp[s.n]===k?'✓':''}</span><span>${esc(x)}</span></button>`).join('')+`</div>`;
  }
  else if(s.k==='tache'){const t=TACHES[s.n],has=!!R.ta[s.n];
-  h=`<p class="kick">Tâches du métier · ${t[0]} · ${s.n+1} sur ${TACHES.length}</p><h2>${esc(t[1])}</h2><p class="hint">${esc(t[2])}</p><div class="choices">`+
+  h=`<p class="kick">Tâches du métier · ${t[0]} · ${ORDRE_T.indexOf(s.n)+1} sur ${TACHES.length}</p><h2>${esc(t[1])}</h2><p class="hint">${esc(t[2])}</p><div class="choices">`+
   NIV.map((x,k)=>`<button class="ch n${k}" type="button" data-v="${k}" aria-pressed="${R.tn[s.n]===k}"><span class="dot" aria-hidden="true">${k+1}</span><span>${esc(x[0])}<small>${esc(x[1])}</small></span></button>`).join('')+`</div>
   <button class="more" type="button" id="moreb" ${has?'hidden':''}>+ Préciser ce qu'il a fait (facultatif)</button>
   <div id="morez" ${has?'':'hidden'}><label class="l" for="ta">Activités réalisées (facultatif)</label><textarea id="ta" maxlength="1500" placeholder="Ex. : a débité les montants d'un garde-corps à la scie à ruban.">${esc(R.ta[s.n]||'')}</textarea></div>`;
@@ -273,7 +283,7 @@ function show(n,d){
   const rows=[];
   rows.push(['Rempli par',R.sign,S.findIndex(x=>x.k==='moi')]);
   COMP.forEach((c,n)=>rows.push([c[1],R.comp[n]!=null?c[2][R.comp[n]]:'',S.findIndex(x=>x.k==='comp'&&x.n===n)]));
-  TACHES.forEach((t,n)=>rows.push([t[0]+' '+t[1],R.tn[n]!=null?(R.tn[n]+1)+' · '+NIV[R.tn[n]][0]+(R.ta[n]?' · '+R.ta[n]:''):'',S.findIndex(x=>x.k==='tache'&&x.n===n)]));
+  ORDRE_T.forEach(n=>{const t=TACHES[n];rows.push([t[0]+' '+t[1],R.tn[n]!=null?(R.tn[n]+1)+' · '+NIV[R.tn[n]][0]+(R.ta[n]?' · '+R.ta[n]:''):'',S.findIndex(x=>x.k==='tache'&&x.n===n)])});
   rows.push(['Appréciation globale',R.app,S.findIndex(x=>x.k==='app')],['Conseils',R.cons,S.findIndex(x=>x.k==='cons')]);
   const miss=rows.filter(r=>!String(r[1]).trim()).length;
   h=`<p class="kick">Dernière étape</p><h2>Vérifiez puis envoyez</h2>
@@ -388,10 +398,10 @@ async function open(c){
 function qr(t){const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}
 const frD=d=>{const m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})/);return m?`${m[3]}/${m[2]}/${m[1]}`:''};
 const DEMO_P={stages:[
- {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:13,rep:20},
+ {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:13,rep:24},
  {classe:'META27',prenom:'Sami',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Serrurerie du Centre',tuteur:'Mme Dubois',code:'000001',etat:'En cours',pos:12,rep:7},
  {classe:'META28',prenom:'Inès',pfmp:1,du:'2027-03-08',au:'2027-03-26',entreprise:'',tuteur:'',code:'000002',etat:'',pos:4,rep:0}],
- eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:20,
+ eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:24,
  entreprises:[{e:'Atelier Fer',t:'M. Petit'},{e:'Métallerie de l\'exemple',t:'M. Martin'},{e:'Serrurerie du Centre',t:'Mme Dubois'}],
  periodes:[{classe:'META27',pfmp:2,du:'2027-01-12',au:'2027-02-06'},{classe:'META28',pfmp:1,du:'2027-03-08',au:'2027-03-26'}]};
 let P=null,pc='',edit='',sel=new Set(),suppr='';
@@ -448,7 +458,7 @@ function profVue(okMsg){
  const perLab=n=>{const x=keep.fil&&(P.periodes||[]).find(y=>y.classe===keep.fil&&String(y.pfmp)===n);return 'PFMP '+n+(x&&x.du?` (${frD(x.du)} → ${frD(x.au)})`:'')};
  const nSel=L.filter(x=>sel.has(x.code)).length;
  const etat=x=>x.etat==='Envoyé'?`<span class="tag p3">Envoyé</span>`:x.etat?`<span class="tag p2">${esc(x.etat)} · ${x.rep}/${P.total}</span>`:`<span class="tag">Pas commencé</span>`;
- app.innerHTML=`<section class="noprint"><p class="kick">Vue professeur${P.demo?' · exemple, rien n\'est enregistré':''}</p><h2>Stages PFMP</h2>
+ app.innerHTML=`<section class="noprint"><p><a class="btn" href="../espace-prof/">← Menu professeur</a></p><p class="kick">Vue professeur${P.demo?' · exemple, rien n\'est enregistré':''}</p><h2>Stages PFMP</h2>
  <div class="box"><h3 style="margin-top:0">${s?'Modifier le stage de '+esc(s.prenom):'Ajouter un stage'}</h3>
  <div class="pg">
   <div><label class="l" for="fc">Classe</label><select class="inp" id="fc"><option value="">Choisir…</option>${cls.map(c=>`<option ${c===v.classe?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
@@ -484,7 +494,7 @@ function profVue(okMsg){
  <div class="sl">${L.map(x=>`<div class="st"><label class="chk" style="margin:0"><input type="checkbox" data-sel="${esc(x.code)}" ${sel.has(x.code)?'checked':''}><span><b>${esc(x.prenom)}</b> · ${esc(x.classe)} · PFMP ${esc(x.pfmp)}</span></label>
   <span class="hint">${x.du?esc(frD(x.du))+' → '+esc(frD(x.au)):'Dates à compléter'} · ${esc(x.entreprise||'Entreprise à compléter')}${x.tuteur?' · '+esc(x.tuteur):''}</span>
   <span>Code tuteur <b style="letter-spacing:.15em">${esc(x.code)}</b> · ${etat(x)} · positionnement ${x.pos}/15</span>
-  <span class="sa"><button class="more" data-ed="${esc(x.code)}" type="button">Modifier</button><button class="more" data-del="${esc(x.code)}" type="button" style="color:var(--rose)">${suppr===x.code?'Confirmer la suppression ?':'Supprimer'}</button></span></div>`).join('')||'<p class="hint">Aucun stage pour l\'instant.</p>'}</div>
+  <span class="sa">${x.etat?`<button class="more" data-rap="${esc(x.code)}" type="button"><b>Voir le rapport et la note</b></button>`:''}<button class="more" data-ed="${esc(x.code)}" type="button">Modifier</button><button class="more" data-del="${esc(x.code)}" type="button" style="color:var(--rose)">${suppr===x.code?'Confirmer la suppression ?':'Supprimer'}</button></span></div>`).join('')||'<p class="hint">Aucun stage pour l\'instant.</p>'}</div>
  <p class="hint" style="margin-top:18px"><button class="more" id="pout" type="button">Se déconnecter</button></p></section>
  <div class="fiches" id="fz"></div>`;
  const fc=$('fc'),fe=$('fe');
@@ -512,6 +522,7 @@ function profVue(okMsg){
  if($('fx'))$('fx').addEventListener('click',()=>{edit='';profVue('')});
  $('fil').addEventListener('change',()=>profVue(''));
  $('fper').addEventListener('change',()=>profVue(''));
+ app.querySelectorAll('[data-rap]').forEach(b=>b.addEventListener('click',()=>rapport(b.dataset.rap)));
  app.querySelectorAll('[data-ed]').forEach(b=>b.addEventListener('click',()=>{edit=b.dataset.ed;suppr='';profVue('');scrollTo({top:0})}));
  app.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{const c=b.dataset.del;if(suppr!==c){suppr=c;profVue('');return}suppr='';sel.delete(c);profCharger({op:'suppr',code:c},()=>'Stage supprimé.')}));
  app.querySelectorAll('[data-sel]').forEach(b=>b.addEventListener('change',()=>{b.checked?sel.add(b.dataset.sel):sel.delete(b.dataset.sel);$('fprint').textContent=`Fiches QR des cochés (${L.filter(x=>sel.has(x.code)).length})`}));
@@ -522,13 +533,68 @@ function profVue(okMsg){
   fz.innerHTML=`<p class="noprint" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn main" id="imp" type="button">Imprimer</button><span class="hint">ou Ctrl + P</span></p>`+F.map(r=>{const url=SITE+'?c='+r.code;
    return `<article class="fiche"><div class="fl"><img alt="Lycée Bernard Palissy" src="${LOGO}"><span><b>CAP Métallier</b> · M CERQUEIRA</span></div>
     <div><h3>Livret de stage de ${esc(r.prenom)} (${esc(r.classe)})</h3><p style="margin:0">PFMP n° ${esc(r.pfmp)}${r.du?` · du ${esc(frD(r.du))} au ${esc(frD(r.au))}`:''}${r.entreprise?` · ${esc(r.entreprise)}`:''}</p>
-    <ol><li>Scannez le QR code avec l'appareil photo du téléphone.</li><li>Lisez les objectifs du stage.</li><li>En fin de stage, répondez aux questions (5 à 7 min) et envoyez.</li></ol>
+    <ol><li>Scannez le QR code avec l'appareil photo du téléphone.</li><li>Lisez les objectifs du stage.</li><li>En fin de stage, répondez aux questions (6 à 8 min) et envoyez.</li></ol>
     <p style="margin:0;font-size:14px">L'attestation de stage (cachet + signature) reste sur papier.</p></div>
     <div class="qr">${qr(url)}<p>${esc(r.code)}</p></div><div class="u">Sans QR code : ${esc(SITE)} puis le code ${esc(r.code)}</div></article>`}).join('');
   $('imp').addEventListener('click',()=>{try{print()}catch(e){}});
   fz.scrollIntoView({behavior:'smooth'});
  });
  $('pout').addEventListener('click',()=>{try{sessionStorage.removeItem('pfmp-prof')}catch(e){}pc='';P=null;prof('')});
+}
+
+/* ---- rapport du tuteur et note PFMP (vue professeur) ----
+   Note sur 20 : chaque tâche T6 à T13 correspond à une compétence du référentiel (tableau tâches / compétences, p. 30).
+   Niveau du tuteur -> réussite : Non maîtrisé 25 %, En progression 50 %, Maîtrise partielle 75 %, Maîtrise confirmée 100 %.
+   « Non observé » : la compétence n'est pas comptée (elle ne pénalise pas l'élève).
+   Poids = pondération de M CERQUEIRA (ponderation-competences-par-unite.xlsx) × coefficient de l'unité (UP2 = 9). */
+const NOTE_COMP=[['C3.1','Organiser son poste de travail',[8],5],['C3.2','Sécuriser son intervention',[9],5],['C3.4','Utiliser des échafaudages',[10],5],['C2.3','Déterminer des quantités de matériaux et d\'éléments',[0],5],['C3.5','Réaliser une épure simple et/ou un gabarit',[1],5],
+ ['C3.6','Réaliser des opérations de débit et d\'usinage',[2],20],['C3.7','Réaliser des opérations de conformation',[3],15],
+ ['C3.8','Réaliser des opérations d\'assemblage et de finition',[4,5],15],['C3.9','Préparer et conditionner les ouvrages, le stockage',[6],5],
+ ['C3.10','Réaliser la dépose, la mise en œuvre',[7],15],['C4.1','Contrôler le travail réalisé',[11],5]];
+NOTE_COMP.sort((a,b)=>a[0].localeCompare(b[0],'fr',{numeric:true}));
+const NIV_PCT=[null,25,50,75,100],COEF_UP2=9;
+const fr1=n=>String(Math.round(n*10)/10).replace('.',',');
+function noteStage(rep){
+ const L=NOTE_COMP.map(([c,lib,ts,pond])=>{const v=ts.map(t=>rep.tn[t]).filter(x=>x!=null&&NIV_PCT[x]!=null).map(x=>NIV_PCT[x]);
+  return {c,lib,ts,w:pond*COEF_UP2,pct:v.length?v.reduce((a,b)=>a+b,0)/v.length:null}});
+ const E=L.filter(x=>x.pct!=null),W=E.reduce((a,x)=>a+x.w,0);
+ E.forEach(x=>x.pts=20*x.w*x.pct/100/W);
+ return {L,n:E.length,note:W?Math.round(2*E.reduce((a,x)=>a+x.pts,0))/2:null};
+}
+const DEMO_REP={sign:'M. Martin, chef d\'atelier',comp:{0:1,1:0,2:0,3:0,4:1,5:0,6:1,7:0,8:1,9:1,10:0,11:1},tn:{0:3,1:0,2:4,3:2,4:3,5:2,6:0,7:3,8:3,9:2,10:0,11:2},
+ ta:{2:'A débité les montants d\'un garde-corps à la scie à ruban, perçage des platines.',4:'Pointage et soudage de cadres de portail.'},
+ app:'Élève sérieux et motivé, qui a bien progressé sur le débit. Doit gagner en autonomie sur l\'assemblage.',cons:'Travailler la lecture de plan et oser poser des questions.'};
+async function rapport(code){
+ nav.hidden=true;app.innerHTML='<p class="msg">Ouverture du rapport…</p>';scrollTo({top:0});
+ let r;
+ if(P&&P.demo){const s=P.stages.find(x=>x.code===code)||{};r={ok:true,classe:s.classe,prenom:s.prenom,pfmp:s.pfmp,du:frD(s.du),au:frD(s.au),entreprise:s.entreprise,tuteur:s.tuteur,etat:s.etat,rep:s.rep?JSON.parse(JSON.stringify(DEMO_REP)):{sign:'',comp:{},tn:{},ta:{},app:'',cons:''}}}
+ else try{r=await ask({act:'pfmp',code})}catch(e){r=null}
+ if(!r||!r.ok){app.innerHTML=`<p class="msg ko">Rapport introuvable.</p><button class="btn" id="rb" type="button">← Retour à la liste</button>`;$('rb').addEventListener('click',()=>profVue(''));return}
+ const rep=r.rep||{},num=o=>{const x={};Object.keys(o||{}).forEach(k=>x[k]=+o[k]);return x};
+ rep.comp=num(rep.comp);rep.tn=num(rep.tn);rep.ta=rep.ta||{};
+ const N=noteStage(rep);
+ const col=['var(--soft)','var(--rose)','var(--orange)','var(--navy)','var(--green)'];
+ app.innerHTML=`<section class="rap">
+ <p class="noprint" style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="rb" type="button">← Retour à la liste</button><button class="btn main" id="rp" type="button">Imprimer</button></p>
+ <p class="kick">Rapport de stage · ${r.etat==='Envoyé'?'envoyé par le tuteur':r.etat?esc(r.etat):'pas encore commencé'}</p>
+ <h2>${esc(r.prenom)} (${esc(r.classe)}) · PFMP n° ${esc(r.pfmp)}</h2>
+ <p>${r.du?`Du ${esc(r.du)} au ${esc(r.au)}`:''}${r.entreprise?` · ${esc(r.entreprise)}`:''}${rep.sign?` · rempli par ${esc(rep.sign)}`:r.tuteur?` · tuteur : ${esc(r.tuteur)}`:''}</p>
+ <div class="notebox"><div><span class="k">Note PFMP</span><b>${N.note==null?'—':fr1(N.note)}<small> / 20</small></b></div>
+ <p>${N.note==null?'Aucune tâche évaluée pour l\'instant.':`Calculée sur ${N.n} compétence${N.n>1?'s':''} évaluée${N.n>1?'s':''} sur ${NOTE_COMP.length}. Les tâches « Non observé » ne comptent pas.`}</p></div>
+ <h3>Compétences du référentiel</h3>
+ <div class="scroll"><table><thead><tr><th>Compétence</th><th>Tâche</th><th>Niveau donné par le tuteur</th><th>Réussite</th><th>Points</th></tr></thead><tbody>
+ ${N.L.map(x=>`<tr><td><b>${x.c}</b> ${esc(x.lib)}</td><td>${x.ts.map(t=>TACHES[t][0]).join(' + ')}</td><td>${x.ts.map(t=>rep.tn[t]!=null?`<span style="color:${col[rep.tn[t]]};font-weight:700">${rep.tn[t]+1} · ${NIV[rep.tn[t]][0]}</span>`:'<span class="hint">Pas de réponse</span>').join('<br>')}</td>
+  <td>${x.pct==null?'<span class="hint">pas comptée</span>':Math.round(x.pct)+' %'}</td><td>${x.pct==null?'—':fr1(x.pts)}</td></tr>`).join('')}
+ </tbody></table></div>
+ <p class="hint">Réussite : Non maîtrisé 25 %, En progression 50 %, Maîtrise partielle 75 %, Maîtrise confirmée 100 %. Poids des compétences : pondération du professeur (C3.6 20 %, C3.7, C3.8 et C3.10 15 %, les autres 5 %). Les 11 compétences de l'EP2 sont couvertes.</p>
+ ${Object.keys(rep.ta).length?`<h3>Activités réalisées</h3>${ORDRE_T.map(i=>rep.ta[i]?`<p><b>${TACHES[i][0]} ${esc(TACHES[i][1])}</b> : ${esc(rep.ta[i])}</p>`:'').join('')}`:''}
+ <h3>Comportement et aptitudes</h3>
+ <div class="scroll"><table><tbody>${COMP.map((c,i)=>`<tr><td>${esc(c[1])}</td><td>${rep.comp[i]!=null?`<span style="color:${[col[4],col[3],col[1]][rep.comp[i]]};font-weight:700">${esc(c[2][rep.comp[i]])}</span>`:'<span class="hint">Pas de réponse</span>'}</td></tr>`).join('')}</tbody></table></div>
+ <h3>Appréciation globale du tuteur</h3><p>${rep.app?esc(rep.app):'<span class="hint">Pas encore écrite.</span>'}</p>
+ <h3>Conseils pour la suite</h3><p>${rep.cons?esc(rep.cons):'<span class="hint">Pas encore écrits.</span>'}</p>
+ </section>`;
+ $('rb').addEventListener('click',()=>{profVue('');scrollTo({top:0})});
+ $('rp').addEventListener('click',()=>{try{print()}catch(e){}});
 }
 
 $('helpb').addEventListener('click',()=>{const p=$('helpp');p.hidden=!p.hidden;$('helpb').setAttribute('aria-expanded',!p.hidden)});
