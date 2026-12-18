@@ -93,6 +93,7 @@ select.inp{width:100%}
 .lh{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 8px}.lh h3{margin:0;flex:1 1 100%}
 .st{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
 .sa{display:flex;gap:16px}
+details.box summary{cursor:pointer;min-height:32px;color:var(--navy)}
 .fiche{border:2px dashed var(--line);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;background:#fff;color:#141a33;break-inside:avoid}
 .fiche .fl{display:flex;justify-content:space-between;align-items:center;grid-column:1/-1;gap:10px}
 .fiche .fl img{height:44px}
@@ -389,7 +390,9 @@ const DEMO_P={stages:[
  {classe:'META27',prenom:'Léo',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Métallerie de l\'exemple',tuteur:'M. Martin',code:'000000',etat:'Envoyé',pos:13,rep:20},
  {classe:'META27',prenom:'Sami',pfmp:2,du:'2027-01-12',au:'2027-02-06',entreprise:'Serrurerie du Centre',tuteur:'Mme Dubois',code:'000001',etat:'En cours',pos:12,rep:7},
  {classe:'META28',prenom:'Inès',pfmp:1,du:'2027-03-08',au:'2027-03-26',entreprise:'',tuteur:'',code:'000002',etat:'',pos:4,rep:0}],
- eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:20};
+ eleves:{META27:['Léo','Sami','Noé'],META28:['Inès','Tom']},total:20,
+ entreprises:[{e:'Atelier Fer',t:'M. Petit'},{e:'Métallerie de l\'exemple',t:'M. Martin'},{e:'Serrurerie du Centre',t:'Mme Dubois'}],
+ periodes:[{classe:'META27',pfmp:2,du:'2027-01-12',au:'2027-02-06'},{classe:'META28',pfmp:1,du:'2027-03-08',au:'2027-03-26'}]};
 let P=null,pc='',edit='',sel=new Set(),suppr='';
 function prof(msg){
  nav.hidden=true;
@@ -415,6 +418,12 @@ function profDemo(p){   // exemple : tout se passe dans la page
  else D.code='';
  if(p.op==='modif'){const s=D.stages.find(x=>x.code===p.code);if(s)Object.assign(s,f())}
  if(p.op==='suppr')D.stages=D.stages.filter(x=>x.code!==p.code);
+ const k2=(a,b)=>(a+'|'+b).toLowerCase().trim();
+ if((p.op==='ajout'||p.op==='ent_ajout')&&p.entreprise&&!D.entreprises.some(x=>k2(x.e,x.t)===k2(p.entreprise,p.tuteur||'')))D.entreprises.push({e:p.entreprise,t:p.tuteur||''});
+ if(p.op==='ent_suppr')D.entreprises=D.entreprises.filter(x=>k2(x.e,x.t)!==k2(p.entreprise,p.tuteur||''));
+ D.entreprises.sort((a,b)=>a.e.localeCompare(b.e,'fr'));
+ if(p.op==='per_ajout'){D.periodes=D.periodes.filter(x=>!(x.classe===p.classe&&x.pfmp===+p.pfmp));D.periodes.push({classe:p.classe,pfmp:+p.pfmp,du:p.du,au:p.au})}
+ if(p.op==='per_suppr')D.periodes=D.periodes.filter(x=>!(x.classe===p.classe&&x.pfmp===+p.pfmp));
  return Promise.resolve(Object.assign(D,{ok:true}));
 }
 async function profCharger(params,okMsg){
@@ -431,7 +440,7 @@ async function profCharger(params,okMsg){
 function profVue(okMsg){
  const cls=Object.keys(P.eleves||{}).sort();
  const old=k=>{const e=$(k);return e?e.value:''};
- const keep={classe:old('fc'),pfmp:old('fp'),du:old('fd'),au:old('fa'),fil:old('fil')};
+ const keep={classe:old('fc'),pfmp:old('fp'),du:old('fd'),au:old('fa'),fil:old('fil'),dper:$('dper')?.open,dent:$('dent')?.open};
  const s=edit?P.stages.find(x=>x.code===edit):null;
  const v=s?{classe:s.classe,prenom:s.prenom,pfmp:String(s.pfmp),du:s.du,au:s.au,entreprise:s.entreprise,tuteur:s.tuteur}:{classe:keep.classe,prenom:'',pfmp:keep.pfmp,du:keep.du,au:keep.au,entreprise:'',tuteur:''};
  const L=P.stages.filter(x=>!keep.fil||x.classe===keep.fil||('P'+x.pfmp)===keep.fil);
@@ -444,11 +453,27 @@ function profVue(okMsg){
   <div><label class="l" for="fp">PFMP n°</label><select class="inp" id="fp">${['1','2','3','4'].map(n=>`<option ${n===v.pfmp?'selected':''}>${n}</option>`).join('')}</select></div>
   <div><label class="l" for="fd">Du</label><input class="inp" type="date" id="fd" value="${esc(v.du)}"></div>
   <div><label class="l" for="fa">Au</label><input class="inp" type="date" id="fa" value="${esc(v.au)}"></div>
+  <div class="w2"><label class="l" for="fl">Mes entreprises</label><select class="inp" id="fl"><option value="">Choisir dans ma liste…</option>${(P.entreprises||[]).map((x,k)=>`<option value="${k}">${esc(x.e)}${x.t?' · '+esc(x.t):''}</option>`).join('')}</select></div>
   <div class="w2"><label class="l" for="fn">Entreprise</label><input class="inp" id="fn" maxlength="120" value="${esc(v.entreprise)}" placeholder="Nom de l'entreprise"></div>
   <div class="w2"><label class="l" for="ft">Tuteur</label><input class="inp" id="ft" maxlength="120" value="${esc(v.tuteur)}" placeholder="Ex. : M. Martin, chef d'atelier"></div>
  </div>
  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn main" id="fok" type="button">${s?'Enregistrer':'Ajouter et créer le code'}</button>${s?'<button class="btn" id="fx" type="button">Annuler</button>':''}</p>
- <p class="msg ${okMsg?'ok':''}" id="pmsg">${esc(okMsg||'')}</p></div>
+ <p class="hint" id="fhint"></p><p class="msg ${okMsg?'ok':''}" id="pmsg">${esc(okMsg||'')}</p></div>
+ <details class="box" id="dper" ${keep.dper?'open':''}><summary><b>Mes périodes PFMP</b> (${(P.periodes||[]).length}) : les dates se remplissent toutes seules</summary>
+  ${(P.periodes||[]).slice().sort((a,b)=>a.classe.localeCompare(b.classe)||a.pfmp-b.pfmp).map(x=>`<div class="st"><span><b>${esc(x.classe)} · PFMP ${esc(x.pfmp)}</b> : ${x.du?esc(frD(x.du))+' → '+esc(frD(x.au)):'dates à compléter'}</span><span class="sa"><button class="more" type="button" data-pdel="${esc(x.classe)}|${esc(x.pfmp)}" style="color:var(--rose)">Supprimer</button></span></div>`).join('')||'<p class="hint">Aucune période pour l\'instant.</p>'}
+  <div class="pg" style="margin-top:10px">
+   <div><label class="l" for="pc">Classe</label><select class="inp" id="pc">${cls.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+   <div><label class="l" for="pp">PFMP n°</label><select class="inp" id="pp">${['1','2','3','4'].map(n=>`<option>${n}</option>`).join('')}</select></div>
+   <div><label class="l" for="pd">Du</label><input class="inp" type="date" id="pd"></div>
+   <div><label class="l" for="pa">Au</label><input class="inp" type="date" id="pa"></div>
+  </div><p><button class="btn" id="pok" type="button">Enregistrer la période</button></p></details>
+ <details class="box" id="dent" ${keep.dent?'open':''}><summary><b>Mes entreprises et tuteurs</b> (${(P.entreprises||[]).length})</summary>
+  <p class="hint">Une entreprise saisie pour un stage s'ajoute ici toute seule.</p>
+  ${(P.entreprises||[]).map((x,k)=>`<div class="st"><span><b>${esc(x.e)}</b>${x.t?' · '+esc(x.t):''}</span><span class="sa"><button class="more" type="button" data-edel="${k}" style="color:var(--rose)">Supprimer</button></span></div>`).join('')||'<p class="hint">Aucune entreprise pour l\'instant.</p>'}
+  <div class="pg" style="margin-top:10px">
+   <div class="w2"><label class="l" for="en">Entreprise</label><input class="inp" id="en" maxlength="120"></div>
+   <div class="w2"><label class="l" for="et">Tuteur</label><input class="inp" id="et" maxlength="120" placeholder="Ex. : M. Martin, chef d'atelier"></div>
+  </div><p><button class="btn" id="eok" type="button">Ajouter à ma liste</button></p></details>
  <div class="lh"><h3>${L.length} stage${L.length>1?'s':''}</h3>
   <select class="inp" id="fil" aria-label="Filtrer" style="max-width:14em"><option value="">Tous</option>${cls.map(c=>`<option ${c===keep.fil?'selected':''}>${esc(c)}</option>`).join('')}${[1,2,3,4].map(n=>`<option value="P${n}" ${'P'+n===keep.fil?'selected':''}>PFMP ${n}</option>`).join('')}</select>
   <button class="btn" id="fall" type="button">Tout cocher</button><button class="btn main" id="fprint" type="button">Fiches QR des cochés (${sel.size})</button></div>
@@ -461,6 +486,18 @@ function profVue(okMsg){
  const fc=$('fc'),fe=$('fe');
  const fillE=()=>{const n=(P.eleves[fc.value]||[]).slice();if(v.prenom&&fc.value===v.classe&&!n.includes(v.prenom))n.push(v.prenom);fe.innerHTML='<option value="">Choisir…</option>'+n.map(x=>`<option ${x===v.prenom?'selected':''}>${esc(x)}</option>`).join('')};
  fillE();fc.addEventListener('change',fillE);
+ const per=()=>{const x=(P.periodes||[]).find(y=>y.classe===fc.value&&String(y.pfmp)===$('fp').value);
+  if(x){$('fd').value=x.du;$('fa').value=x.au;$('fhint').textContent=`Dates de la période ${fc.value} · PFMP ${x.pfmp}.`}else $('fhint').textContent=''};
+ if(!s){fc.addEventListener('change',per);$('fp').addEventListener('change',per);if(!v.du)per()}
+ $('fl').addEventListener('change',()=>{const x=(P.entreprises||[])[+$('fl').value];if(x){$('fn').value=x.e;$('ft').value=x.t}});
+ $('pok').addEventListener('click',()=>{const d={classe:$('pc').value,pfmp:$('pp').value,du:$('pd').value,au:$('pa').value};const m=$('pmsg');
+  if(!d.du||!d.au){m.className='msg ko';m.textContent='Indiquez les deux dates de la période.';return}
+  if(d.au<d.du){m.className='msg ko';m.textContent='La date de fin est avant la date de début.';return}
+  profCharger(Object.assign({op:'per_ajout'},d),()=>`Période ${d.classe} · PFMP ${d.pfmp} enregistrée.`)});
+ app.querySelectorAll('[data-pdel]').forEach(b=>b.addEventListener('click',()=>{const [c,n]=b.dataset.pdel.split('|');profCharger({op:'per_suppr',classe:c,pfmp:n},()=>'Période supprimée.')}));
+ $('eok').addEventListener('click',()=>{const e=$('en').value.trim(),t=$('et').value.trim();const m=$('pmsg');if(!e){m.className='msg ko';m.textContent='Tapez le nom de l\'entreprise.';return}
+  profCharger({op:'ent_ajout',entreprise:e,tuteur:t},()=>`${e} ajoutée à votre liste.`)});
+ app.querySelectorAll('[data-edel]').forEach(b=>b.addEventListener('click',()=>{const x=P.entreprises[+b.dataset.edel];if(x)profCharger({op:'ent_suppr',entreprise:x.e,tuteur:x.t},()=>'Entreprise retirée de la liste.')}));
  $('fok').addEventListener('click',()=>{
   const d={classe:fc.value,prenom:fe.value,pfmp:$('fp').value,du:$('fd').value,au:$('fa').value,entreprise:$('fn').value,tuteur:$('ft').value};
   const m=$('pmsg');if(!d.classe||!d.prenom){m.className='msg ko';m.textContent='Choisissez la classe et l\'élève.';return}
