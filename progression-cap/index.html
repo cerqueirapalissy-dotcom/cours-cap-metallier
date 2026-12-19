@@ -78,7 +78,21 @@ td.ct{font-weight:700;white-space:nowrap}
 .hyp li{margin:6px 0}
 footer{background:#1d2a6e;color:#dfe4ff;font-size:15px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
-@media print{.filters{display:none}}
+.vue{display:inline-flex;border:2px solid var(--navy);border-radius:12px;overflow:hidden;margin:0 0 14px}
+.vue button{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:46px;padding:0 18px;border:0;background:var(--bg);color:var(--navy);cursor:pointer}
+.vue button[aria-pressed=true]{background:var(--navy);color:var(--bg)}
+.lanes{overflow-x:auto;padding-bottom:6px}
+.lg{display:grid;gap:6px}
+.lg .hd{background:var(--navy);color:var(--bg);font:700 15px Ubuntu,sans-serif;padding:8px 10px;border-radius:8px;text-align:center}
+.lg .hd small{display:block;font-weight:400;opacity:.85}
+.lab{display:flex;flex-direction:column;justify-content:flex-start;font:700 16px Ubuntu,sans-serif;background:var(--panel);border-left:8px solid var(--c);border-radius:8px;padding:8px 10px}
+.lab small{font:400 13px "Atkinson Hyperlegible",sans-serif;color:var(--soft)}
+.cell{border:1px dashed var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:6px;min-height:64px}
+.mini{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:8px;padding:6px 8px;font-size:15px;line-height:1.3}
+.mini .rf{display:block}.mini a{display:inline-flex;align-items:center;min-height:36px;font-weight:700;color:var(--navy);font-size:14px}
+.mini .ty{font-size:13px}
+.cell .rep{margin:0;border:0;padding:0;text-align:center;font-weight:700;color:var(--rose)}
+@media print{.filters,.vue{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <style>a.menu-home{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#e6405b;color:#fff;font:700 16px Ubuntu,"Atkinson Hyperlegible",sans-serif;text-decoration:none;white-space:nowrap}a.menu-home:hover{background:#c92f48}a.menu-home:focus-visible{outline:3px solid #1d2a6e;outline-offset:2px}a.menu-home svg{width:20px;height:20px}.menu-bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;padding:8px max(4vw,12px);background:#1d2a6e;border-bottom:1px solid rgba(255,255,255,.2)}.menu-wrap{position:sticky;top:0;z-index:6;display:flex;align-items:center;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px)}.menu-wrap>nav{flex:1;position:static;border:0}@media print{a.menu-home,.menu-bar{display:none}}</style>
@@ -92,13 +106,14 @@ footer{background:#1d2a6e;color:#dfe4ff;font-size:15px}
    <div class="who"><b>M CERQUEIRA</b>CAP Métallier · Progression</div>
   </div>
   <h1>La progression du CAP Métallier sur deux ans</h1>
-  <p class="lead">Les cours dans l'ordre où on les fait, trimestre par trimestre. Choisis une année, un trimestre ou un type de cours pour filtrer.</p>
+  <p class="lead">Les cours dans l'ordre où on les fait, trimestre par trimestre. Vue par famille (une ligne par famille : machines, mesure, pièces d'atelier…) ou frise chronologique. Choisis une année, un trimestre ou un type de cours pour filtrer.</p>
  </div>
 </header>
 
 <main>
 <section class="band" id="frise">
  <div class="in">
+  <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="fam">Par famille</button><button type="button" data-vue="chrono">Frise chronologique</button></div>
   <div class="filters" role="group" aria-label="Filtres">
    <div class="fl" id="fAn"><b>Année</b></div>
    <div class="fl" id="fTri"><b>Trimestre</b></div>
@@ -124,6 +139,7 @@ footer{background:#1d2a6e;color:#dfe4ff;font-size:15px}
    <li><b>PFMP :</b> 14 semaines sur les deux ans, par séquences d'au moins 3 semaines (référentiel, annexe V). En 1re année : janvier et juin. En 2e année : décembre et mars.</li>
    <li><b>R408 :</b> l'attestation échafaudages de pied doit être fournie à la confirmation d'inscription à l'examen.</li>
    <li><b>AIPR :</b> les compétences sont évaluées pendant les épreuves professionnelles.</li>
+   <li><b>Familles :</b> Machines, Mesure et contrôle, Pièces d'atelier, Co-intervention, Sécurité chantier. La vue « Par famille » range chaque famille sur sa ligne, dans l'ordre des trimestres.</li>
    <li><b>Liens entre cours :</b> sur la carte, « S'appuie sur » dit ce qu'on réutilise d'un cours d'avant, « Prépare » annonce le cours qui s'en sert.</li>
    <li><b>Référence des cours :</b> A1T1-TEC01 = 1re année, 1er trimestre, Technologie, 1er cours de ce type. Types : TEC Technologie, FAB Fabrication, MAT co-intervention maths, FRA co-intervention français, PRE Prévention.</li>
    <li><b>Épreuves :</b> EP1, EP2 et EP3 en CCF, surtout au 3e trimestre de 2e année.</li>
@@ -145,6 +161,17 @@ const TYPES=[
  {id:'prev',nom:'Prévention (PRAP, R408, AIPR)',code:'PRE',c:'#b35c00'}
 ];
 
+/* ===== FAMILLES DE COURS (rangement voulu par M CERQUEIRA ; la référence du cours ne change pas) ===== */
+const FAM=[
+ {id:'machines',nom:'Machines',d:'perceuse, cisaille, plieuse… en sécurité',c:'#b35c00'},
+ {id:'mesure',nom:'Mesure et contrôle',d:'pied à coulisse, mètre, équerre…',c:'#1d2a6e'},
+ {id:'pieces',nom:"Pièces d'atelier",d:'étude et fabrication des pièces',c:'#e6405b'},
+ {id:'coint',nom:'Co-intervention',d:'maths et français au service du métier',c:'#0e7480'},
+ {id:'chantier',nom:'Sécurité chantier',d:'R408 échafaudages, AIPR, PRAP',c:'#7a3e9d'}
+];
+const FAM_TYPE={maths:'coint',fr:'coint',fab:'pieces',prev:'chantier',techno:'mesure'};
+const FAM_NOM={'machines':'machines','machine':'machines','mesure et contrôle':'mesure','mesure et controle':'mesure','mesure':'mesure',"pièces d'atelier":'pieces',"pieces d'atelier":'pieces',"pièce d'atelier":'pieces','pièces':'pieces','co-intervention':'coint','sécurité chantier':'chantier','securite chantier':'chantier','chantier':'chantier'};
+
 /* ===== TRIMESTRES ===== */
 const TRI={1:'sept. à déc.',2:'janv. à mars',3:'avril à juin'};
 
@@ -163,11 +190,11 @@ let LIENS=[
  {de:'A1T1-PRE01',vers:'A2T2-TEC02',txt:"Les pièces de l'étagère sont percées sur la perceuse à colonne, avec les mêmes règles de sécurité."}
 ];
 let COURS=[
- {ref:'A1T1-MAT01',an:1,tri:1,ordre:1,type:'maths',t:'Du centimètre au millimètre',c:['C2.3','C3.6','C4.1'],url:'../A1T1-MAT01-cm-mm/'},
- {ref:'A1T1-TEC01',an:1,tri:1,ordre:2,type:'techno',t:'Lire un pied à coulisse',c:['C3.6','C4.1'],url:'../A1T1-TEC01-pied-a-coulisse/'},
- {ref:'A1T1-PRE02',an:1,tri:1,ordre:3,type:'prev',t:'La cisaille guillotine en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE02-cisaille-guillotine/'},
- {ref:'A1T1-PRE01',an:1,tri:1,ordre:4,type:'prev',t:'La perceuse à colonne en sécurité',c:['C3.1','C3.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE01-perceuse-a-colonne/'},
- {ref:'A2T2-TEC02',an:2,tri:2,ordre:1,type:'techno',t:"Étudier une pièce : l'étagère",c:['C2.1','C2.2','C2.3'],url:'../A2T2-TEC02-etude-etagere/'}
+ {ref:'A1T1-MAT01',an:1,tri:1,ordre:1,type:'maths',t:'Du centimètre au millimètre',c:['C2.3','C3.6','C4.1'],url:'../A1T1-MAT01-cm-mm/',f:'coint'},
+ {ref:'A1T1-TEC01',an:1,tri:1,ordre:2,type:'techno',t:'Lire un pied à coulisse',c:['C3.6','C4.1'],url:'../A1T1-TEC01-pied-a-coulisse/',f:'mesure'},
+ {ref:'A1T1-PRE02',an:1,tri:1,ordre:3,type:'prev',t:'La cisaille guillotine en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE02-cisaille-guillotine/',f:'machines'},
+ {ref:'A1T1-PRE01',an:1,tri:1,ordre:4,type:'prev',t:'La perceuse à colonne en sécurité',c:['C3.1','C3.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE01-perceuse-a-colonne/',f:'machines'},
+ {ref:'A2T2-TEC02',an:2,tri:2,ordre:1,type:'techno',t:"Étudier une pièce : l'étagère",c:['C2.1','C2.2','C2.3'],url:'../A2T2-TEC02-etude-etagere/',f:'pieces'}
 ];
 
 /* ===== REPÈRES (PFMP aux mois donnés par M CERQUEIRA ; formations et épreuves) ===== */
@@ -208,10 +235,13 @@ const COMP={
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 COURS.sort((a,b)=>a.an-b.an||a.tri-b.tri||a.ordre-b.ordre).forEach((c,i)=>c.n=i+1);
 const TY=Object.fromEntries(TYPES.map(t=>[t.id,t]));
+const FA=Object.fromEntries(FAM.map(f=>[f.id,f]));
+const famDe=c=>FA[c.f]?c.f:(FAM_TYPE[c.type]||'mesure');
+const SECOURS_F=Object.fromEntries(COURS.map(c=>[c.ref,c.f]));
 
-let F={an:0,tri:0,types:new Set(TYPES.map(t=>t.id))};
-try{const s=JSON.parse(localStorage.getItem('progFiltres')||'null');if(s){F.an=s.an||0;F.tri=s.tri||0;if(Array.isArray(s.types))F.types=new Set(s.types.filter(t=>TY[t]))}}catch(e){}
-const save=()=>{try{localStorage.setItem('progFiltres',JSON.stringify({an:F.an,tri:F.tri,types:[...F.types]}))}catch(e){}};
+let F={an:0,tri:0,types:new Set(TYPES.map(t=>t.id)),vue:'fam'};
+try{const s=JSON.parse(localStorage.getItem('progFiltres')||'null');if(s){F.vue=s.vue==='chrono'?'chrono':'fam';F.an=s.an||0;F.tri=s.tri||0;if(Array.isArray(s.types))F.types=new Set(s.types.filter(t=>TY[t]))}}catch(e){}
+const save=()=>{try{localStorage.setItem('progFiltres',JSON.stringify({an:F.an,tri:F.tri,types:[...F.types],vue:F.vue}))}catch(e){}};
 
 function filters(){
  const b=(attr,v,lab,on,extra='')=>`<button type="button" data-${attr}="${v}" aria-pressed="${on}"${extra}>${lab}</button>`;
@@ -222,6 +252,8 @@ function filters(){
 
 function draw(){
  filters();
+ document.querySelectorAll('.vue button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vue===F.vue));
+ if(F.vue==='fam')return lanes();
  const ans=F.an?[F.an]:[1,2],tris=F.tri?[F.tri]:[1,2,3];
  let h='<div class="frise">',shown=0;
  ans.forEach(an=>{
@@ -241,9 +273,26 @@ function draw(){
 }
 
 
+function lanes(){
+ const cols=[];(F.an?[F.an]:[1,2]).forEach(an=>(F.tri?[F.tri]:[1,2,3]).forEach(tr=>cols.push([an,tr])));
+ let shown=0;
+ let h=`<div class="lanes"><div class="lg" style="grid-template-columns:180px repeat(${cols.length},minmax(150px,1fr));min-width:${180+cols.length*156}px"><div></div>`+
+  cols.map(([an,tr])=>`<div class="hd">${an===1?'1re':'2e'} année · T${tr}<small>${TRI[tr]}</small></div>`).join('');
+ FAM.forEach(f=>{
+  h+=`<div class="lab" style="--c:${f.c}">${esc(f.nom)}<small>${esc(f.d)}</small></div>`;
+  h+=cols.map(([an,tr])=>{
+   const cs=COURS.filter(c=>famDe(c)===f.id&&c.an===an&&c.tri===tr&&F.types.has(c.type));shown+=cs.length;
+   return `<div class="cell">${cs.map(c=>{const t=TY[c.type]||{nom:c.type};return `<div class="mini" data-ref="${esc(c.ref)}" style="--c:${f.c}"><span class="rf">${c.n} · ${esc(c.ref)}</span>${esc(c.t)}<div class="ty" style="--c:${t.c||'#4a5170'}">${esc(t.nom)}</div>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Ouvrir le cours</a>`:''}</div>`}).join('')}</div>`;
+  }).join('');
+ });
+ h+='<div class="lab" style="--c:var(--rose)">Repères</div>'+cols.map(([an,tr])=>`<div class="cell">${REP.filter(r=>r.an===an&&r.tri===tr).map(r=>`<div class="rep">${esc(r.t)}</div>`).join('')}</div>`).join('');
+ document.getElementById('tl').innerHTML=h+'</div></div>';
+ document.getElementById('count').textContent=shown+(shown>1?' cours affichés':' cours affiché')+' sur '+COURS.length;
+}
+
 function card(c){
  const t=TY[c.type]||{nom:c.type,c:'#4a5170'};
- return `<article class="card" data-ref="${esc(c.ref||'')}" style="--c:${t.c}"><div class="hd"><span class="num">${c.n}</span><div><h4>${esc(c.t)}</h4><div class="ty">${esc(t.nom)}</div><div class="rf">Réf. ${esc(c.ref||'')}</div></div></div>
+ return `<article class="card" data-ref="${esc(c.ref||'')}" style="--c:${t.c}"><div class="hd"><span class="num">${c.n}</span><div><h4>${esc(c.t)}</h4><div class="ty">${esc(t.nom)} · ${esc(FA[famDe(c)].nom)}</div><div class="rf">Réf. ${esc(c.ref||'')}</div></div></div>
   <div class="cp">${c.c.map(k=>`<span title="${esc(COMP[k]?COMP[k][0]:'')}">${k}</span>`).join('')}</div>
   ${LIENS.filter(l=>l.vers===c.ref).map(l=>`<div class="rv in"><b>S'appuie sur ${esc(l.de)}</b> · ${esc(l.txt)}</div>`).join('')}
   ${LIENS.filter(l=>l.de===c.ref).map(l=>`<div class="rv out"><b>Prépare ${esc(l.vers)}</b>${(o=>o?' · '+esc(o.t):'')(COURS.find(x=>x.ref===l.vers))}</div>`).join('')}
@@ -260,6 +309,7 @@ function coverage(){
 }
 
 document.addEventListener('click',e=>{
+ const v=e.target.closest('.vue button');if(v){F.vue=v.dataset.vue;save();draw();return}
  const b=e.target.closest('.filters button');if(!b)return;
  if(b.dataset.an!==undefined)F.an=+b.dataset.an;
  else if(b.dataset.tri!==undefined)F.tri=+b.dataset.tri;
@@ -295,7 +345,8 @@ lireOnglet('Cours',rows=>{
   ref:r[0],an:+r[1],tri:+r[2],ordre:+r[3]||99,
   type:TYPE_NOM[(r[4]||'').toLowerCase()]||'techno',t:r[5]||r[0],
   c:(r[6]||'').split(/[,;\s]+/).filter(x=>COMP[x]),
-  url:/^https:\/\//.test(r[7]||'')?r[7]:'',prov:/^oui/i.test(r[8]||'')
+  url:/^https:\/\//.test(r[7]||'')?r[7]:'',prov:/^oui/i.test(r[8]||''),
+  f:FAM_NOM[(r[9]||'').toLowerCase()]||SECOURS_F[r[0]]||''
  })).filter(c=>(c.an===1||c.an===2)&&c.tri>=1&&c.tri<=3);
  if(!L.length)return;
  COURS=L;COURS.sort((a,b)=>a.an-b.an||a.tri-b.tri||a.ordre-b.ordre).forEach((c,i)=>c.n=i+1);
