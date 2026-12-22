@@ -678,7 +678,7 @@ const TR=['Continu fort','Interrompu fin','Mixte fin','Continu fin'];
 
 /* séquence : quand une séance est en ligne, mettre son adresse dans url */
 const SITE='https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/';
-const SEQ=[['A1T1-TEC03','Le croquis et les traits',SITE+'A1T1-TEC03-croquis-et-traits/'],['A1T1-TEC04','Les trois vues',SITE+'A1T1-TEC04-trois-vues/'],['A1T1-TEC05','La cotation',''],['A1T2-TEC01','Les coupes et les sections',''],['A1T2-TEC02','La perspective',''],['A1T2-TEC03','Le relevé du garde-corps','']];
+const SEQ=[['A1T1-TEC03','Le croquis et les traits',SITE+'A1T1-TEC03-croquis-et-traits/'],['A1T1-TEC04','Les trois vues',SITE+'A1T1-TEC04-trois-vues/'],['A1T1-TEC05','La cotation',''],['A1T2-TEC01','Les coupes et les sections',SITE+'A1T2-TEC01-coupes-et-sections/'],['A1T2-TEC02','La perspective',''],['A1T2-TEC03','Le relevé du garde-corps','']];
 const ICI=2;
 document.getElementById('seqn').innerHTML=SEQ.map(([r,t,u],i)=>`<li class="${i===ICI?'ici':''}"${i===ICI?' aria-current="step"':''}><span class="n">${i+1}</span>${u&&i!==ICI?`<a href="${u}"><b>${t}</b></a>`:`<b>${t}</b>`}<small>${r}${i===ICI?' · je suis ici':''}</small></li>`).join('');
 {const n=SEQ[ICI+1];if(n&&n[2])document.getElementById('suite').innerHTML=`<a class="btn main" style="display:inline-flex;align-items:center;text-decoration:none" href="${n[2]}">Aller à la séance ${ICI+2} : ${n[1]} →</a>`}
