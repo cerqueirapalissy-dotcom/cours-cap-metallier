@@ -940,8 +940,10 @@ function markTabs(){TABS.forEach((s,i)=>{const ids=[...s.querySelectorAll('[data
 function showTab(i,scroll){i=Math.max(0,Math.min(TABS.length-1,i));TABS.forEach((s,j)=>s.hidden=j!==i);TB.forEach((b,j)=>b.setAttribute('aria-selected',j===i));st.tab=i;save();
  document.getElementById('prev').disabled=i===0;document.getElementById('next').style.visibility=i===TABS.length-1?'hidden':'visible';
  document.getElementById('next').textContent=i<TABS.length-1?'Étape suivante : '+TABS[i+1].dataset.t+' →':'';
- TB[i].scrollIntoView({block:'nearest',inline:'center'});if(scroll)document.getElementById('tabs').scrollIntoView({behavior:'smooth'})}
-tbar.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)showTab(+b.dataset.i,false)});
+ TB[i].scrollIntoView({block:'nearest',inline:'center'});if(scroll)hautEtape(TABS[i])}
+/* remonter au début de l'étape : la barre d'onglets est collante, on vise donc la section elle-même */
+function hautEtape(s){const y=s.getBoundingClientRect().top+scrollY-tbar.offsetHeight;scrollTo(0,Math.max(0,y))}
+tbar.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)showTab(+b.dataset.i,TABS[st.tab||0].getBoundingClientRect().top<tbar.offsetHeight)});
 document.getElementById('prev').addEventListener('click',()=>showTab(st.tab-1,true));
 document.getElementById('next').addEventListener('click',()=>showTab(st.tab+1,true));
 document.addEventListener('click',e=>{if(e.target.closest('[data-chk]'))markTabs()});
