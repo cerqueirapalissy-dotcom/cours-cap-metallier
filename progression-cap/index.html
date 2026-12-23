@@ -209,7 +209,10 @@ let LIENS=[
  {de:'A1T1-PRE01',vers:'A1T1-MAT02',txt:"On sait percer en sécurité : il reste à trouver la bonne vitesse du foret."},
  {de:'A1T1-MAT01',vers:'A1T1-MAT02',txt:"Passer des mètres aux millimètres sert à calculer la vitesse de rotation."},
  {de:'A1T1-MAT02',vers:'A1T1-TEC02',txt:"Le diamètre et la matière, utiles pour lire l'abaque, se trouvent sur le plan."},
- {de:'A1T1-MAT02',vers:'A2T2-TEC02',txt:"La vitesse de perçage des pièces de l'étagère se cherche sur l'abaque."}
+ {de:'A1T1-MAT02',vers:'A2T2-TEC02',txt:"La vitesse de perçage des pièces de l'étagère se cherche sur l'abaque."},
+ {de:'A1T1-TEC01',vers:'A1T1-FRA01',txt:"À l'entretien, l'élève parle de ce qu'il sait déjà faire : mesurer au pied à coulisse."},
+ {de:'A1T1-TEC05',vers:'A1T1-FRA01',txt:"Lire les cotes d'un plan est un savoir-faire à présenter à l'entreprise."},
+ {de:'A1T1-FRA01',vers:'A1T1-PRE02',txt:"En entreprise, on demande de connaître les règles de sécurité des machines."}
 ];
 let COURS=[
  {ref:'A1T1-MAT01',an:1,tri:1,ordre:1,type:'maths',t:'Du centimètre au millimètre',c:['C2.3','C3.6','C4.1'],url:'../A1T1-MAT01-cm-mm/',f:'coint'},
@@ -217,11 +220,12 @@ let COURS=[
  {ref:'A1T1-TEC04',an:1,tri:1,ordre:3,type:'techno',t:'Les trois vues : face, gauche, dessus',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-TEC04-trois-vues/',f:'pieces'},
  {ref:'A1T1-TEC05',an:1,tri:1,ordre:4,type:'techno',t:'La cotation : écrire les dimensions',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-TEC05-cotation/',f:'pieces'},
  {ref:'A1T1-TEC01',an:1,tri:1,ordre:5,type:'techno',t:'Lire un pied à coulisse',c:['C3.6','C4.1'],url:'../A1T1-TEC01-pied-a-coulisse/',f:'mesure'},
- {ref:'A1T1-PRE02',an:1,tri:1,ordre:6,type:'prev',t:'La cisaille guillotine en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE02-cisaille-guillotine/',f:'machines'},
- {ref:'A1T1-PRE03',an:1,tri:1,ordre:7,type:'prev',t:'Le tronçonnage en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE03-tronconnage/',f:'machines'},
- {ref:'A1T1-PRE01',an:1,tri:1,ordre:8,type:'prev',t:'La perceuse à colonne en sécurité',c:['C3.1','C3.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE01-perceuse-a-colonne/',f:'machines'},
- {ref:'A1T1-MAT02',an:1,tri:1,ordre:9,type:'maths',t:"L'abaque de perçage",c:['C2.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-MAT02-abaque-de-percage/',f:'coint'},
- {ref:'A1T1-TEC02',an:1,tri:1,ordre:10,type:'techno',t:'Lire un plan simple : le tableau porte-outils',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-TEC02-lecture-de-plan/',f:'pieces'},
+ {ref:'A1T1-FRA01',an:1,tri:1,ordre:6,type:'fr',t:'Je me présente à une entreprise',c:['C1.1','C1.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-FRA01-se-presenter-a-une-entreprise/',f:'coint'},
+ {ref:'A1T1-PRE02',an:1,tri:1,ordre:7,type:'prev',t:'La cisaille guillotine en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE02-cisaille-guillotine/',f:'machines'},
+ {ref:'A1T1-PRE03',an:1,tri:1,ordre:8,type:'prev',t:'Le tronçonnage en sécurité',c:['C3.1','C3.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE03-tronconnage/',f:'machines'},
+ {ref:'A1T1-PRE01',an:1,tri:1,ordre:9,type:'prev',t:'La perceuse à colonne en sécurité',c:['C3.1','C3.2'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-PRE01-perceuse-a-colonne/',f:'machines'},
+ {ref:'A1T1-MAT02',an:1,tri:1,ordre:10,type:'maths',t:"L'abaque de perçage",c:['C2.2','C3.6'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-MAT02-abaque-de-percage/',f:'coint'},
+ {ref:'A1T1-TEC02',an:1,tri:1,ordre:11,type:'techno',t:'Lire un plan simple : le tableau porte-outils',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T1-TEC02-lecture-de-plan/',f:'pieces'},
  {ref:'A1T2-TEC01',an:1,tri:2,ordre:1,type:'techno',t:'Les coupes et les sections',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T2-TEC01-coupes-et-sections/',f:'pieces'},
  {ref:'A1T2-TEC02',an:1,tri:2,ordre:2,type:'techno',t:'La perspective et la vue éclatée',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T2-TEC02-perspective/',f:'pieces'},
  {ref:'A1T2-TEC03',an:1,tri:2,ordre:3,type:'techno',t:'Le relevé du garde-corps',c:['C2.1'],url:'https://cerqueirapalissy-dotcom.github.io/cours-cap-metallier/A1T2-TEC03-releve-garde-corps/',f:'pieces'},
