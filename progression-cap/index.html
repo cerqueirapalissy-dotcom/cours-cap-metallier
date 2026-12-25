@@ -106,14 +106,14 @@ footer{background:#1d2a6e;color:#dfe4ff;font-size:15px}
    <div class="who"><b>M CERQUEIRA</b>CAP Métallier · Progression</div>
   </div>
   <h1>La progression du CAP Métallier sur deux ans</h1>
-  <p class="lead">Les cours dans l'ordre où on les fait, trimestre par trimestre. Vue par famille (une ligne par famille : machines, mesure, pièces d'atelier…) ou frise chronologique. Choisis une année, un trimestre ou un type de cours pour filtrer.</p>
+  <p class="lead">Les cours dans l'ordre où on les fait, trimestre par trimestre. Vue par séquence (une ligne par séquence, avec ses séances) ou frise chronologique. Choisis une année, un trimestre ou un type de cours pour filtrer.</p>
  </div>
 </header>
 
 <main>
 <section class="band" id="frise">
  <div class="in">
-  <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="fam">Par famille</button><button type="button" data-vue="chrono">Frise chronologique</button></div>
+  <div class="vue" role="group" aria-label="Affichage"><button type="button" data-vue="seq">Par séquence</button><button type="button" data-vue="chrono">Frise chronologique</button></div>
   <div class="filters" role="group" aria-label="Filtres">
    <div class="fl" id="fAn"><b>Année</b></div>
    <div class="fl" id="fTri"><b>Trimestre</b></div>
@@ -139,7 +139,7 @@ footer{background:#1d2a6e;color:#dfe4ff;font-size:15px}
    <li><b>PFMP :</b> 14 semaines sur les deux ans, par séquences d'au moins 3 semaines (référentiel, annexe V). En 1re année : janvier et juin. En 2e année : décembre et mars.</li>
    <li><b>R408 :</b> l'attestation échafaudages de pied doit être fournie à la confirmation d'inscription à l'examen.</li>
    <li><b>AIPR :</b> les compétences sont évaluées pendant les épreuves professionnelles.</li>
-   <li><b>Familles :</b> Machines, Mesure et contrôle, Pièces d'atelier, Co-intervention, Sécurité chantier. La vue « Par famille » range chaque famille sur sa ligne, dans l'ordre des trimestres.</li>
+   <li><b>Séquences :</b> la vue « Par séquence » range chaque séquence sur sa ligne, avec le numéro de chaque séance. La référence d'un cours ne change pas quand il change de séquence.</li>
    <li><b>Liens entre cours :</b> sur la carte, « S'appuie sur » dit ce qu'on réutilise d'un cours d'avant, « Prépare » annonce le cours qui s'en sert.</li>
    <li><b>Référence des cours :</b> A1T1-TEC01 = 1re année, 1er trimestre, Technologie, 1er cours de ce type. Types : TEC Technologie, FAB Fabrication, MAT co-intervention maths, FRA co-intervention français, PRE Prévention.</li>
    <li><b>Épreuves :</b> EP1, EP2 et EP3 en CCF, surtout au 3e trimestre de 2e année.</li>
@@ -171,6 +171,16 @@ const FAM=[
 ];
 const FAM_TYPE={maths:'coint',fr:'coint',fab:'pieces',prev:'chantier',techno:'mesure'};
 const FAM_NOM={'machines':'machines','machine':'machines','mesure et contrôle':'mesure','mesure et controle':'mesure','mesure':'mesure',"pièces d'atelier":'pieces',"pieces d'atelier":'pieces',"pièce d'atelier":'pieces','pièces':'pieces','co-intervention':'coint','sécurité chantier':'chantier','securite chantier':'chantier','chantier':'chantier'};
+
+/* ===== SÉQUENCES (rangement de M CERQUEIRA, page « Ranger mes séquences ») : cours dans l'ordre des séances.
+   L'accueil du site lit aussi ce tableau (construire-site.py) : garder une séquence par ligne. ===== */
+const SEQS=[
+ {nom:"Co-inter Math",c:'#0e7480',cours:['A1T1-MAT01','A1T1-TEC01','A1T1-MAT02']},
+ {nom:"Co-inter Français",c:'#7a3e9d',cours:['A1T1-FRA02','A1T1-FRA03','A1T1-FRA01']},
+ {nom:"Dessin technique",c:'#1d2a6e',cours:['A1T1-TEC03','A1T1-TEC04','A1T1-TEC05','A1T2-TEC01','A1T2-TEC02','A1T2-TEC03']},
+ {nom:"Les machines en sécurité",c:'#b35c00',cours:['A1T1-PRE02','A1T1-PRE03','A1T1-PRE01']},
+ {nom:"Les pièces d'atelier",c:'#e6405b',cours:['A1T1-TEC02','A2T2-TEC02']}
+];
 
 /* ===== TRIMESTRES ===== */
 const TRI={1:'sept. à déc.',2:'janv. à mars',3:'avril à juin'};
@@ -279,8 +289,11 @@ const FA=Object.fromEntries(FAM.map(f=>[f.id,f]));
 const famDe=c=>FA[c.f]?c.f:(FAM_TYPE[c.type]||'mesure');
 const SECOURS_F=Object.fromEntries(COURS.map(c=>[c.ref,c.f]));
 
-let F={an:0,tri:0,types:new Set(TYPES.map(t=>t.id)),vue:'fam'};
-try{const s=JSON.parse(localStorage.getItem('progFiltres')||'null');if(s){F.vue=s.vue==='chrono'?'chrono':'fam';F.an=s.an||0;F.tri=s.tri||0;if(Array.isArray(s.types))F.types=new Set(s.types.filter(t=>TY[t]))}}catch(e){}
+let F={an:0,tri:0,types:new Set(TYPES.map(t=>t.id)),vue:'seq'};
+/* place d'un cours : s = séquence (0 = pas encore rangé), n = séance */
+const PLACE=Object.fromEntries(SEQS.flatMap((s,i)=>s.cours.map((r,k)=>[r,{s:i+1,n:k+1}])));
+const place=c=>PLACE[c.ref]||{s:0,n:0};
+try{const s=JSON.parse(localStorage.getItem('progFiltres')||'null');if(s){F.vue=s.vue==='chrono'?'chrono':'seq';F.an=s.an||0;F.tri=s.tri||0;if(Array.isArray(s.types))F.types=new Set(s.types.filter(t=>TY[t]))}}catch(e){}
 const save=()=>{try{localStorage.setItem('progFiltres',JSON.stringify({an:F.an,tri:F.tri,types:[...F.types],vue:F.vue}))}catch(e){}};
 
 function filters(){
@@ -293,7 +306,7 @@ function filters(){
 function draw(){
  filters();
  document.querySelectorAll('.vue button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vue===F.vue));
- if(F.vue==='fam')return lanes();
+ if(F.vue==='seq')return lanes();
  const ans=F.an?[F.an]:[1,2],tris=F.tri?[F.tri]:[1,2,3];
  let h='<div class="frise">',shown=0;
  ans.forEach(an=>{
@@ -318,11 +331,12 @@ function lanes(){
  let shown=0;
  let h=`<div class="lanes"><div class="lg" style="grid-template-columns:180px repeat(${cols.length},minmax(150px,1fr));min-width:${180+cols.length*156}px"><div></div>`+
   cols.map(([an,tr])=>`<div class="hd">${an===1?'1re':'2e'} année · T${tr}<small>${TRI[tr]}</small></div>`).join('');
- FAM.forEach(f=>{
-  h+=`<div class="lab" style="--c:${f.c}">${esc(f.nom)}<small>${esc(f.d)}</small></div>`;
+ const reste=COURS.filter(c=>!place(c).s).length;
+ [...SEQS.map((s,i)=>({id:i+1,nom:s.nom,c:s.c})),...(reste?[{id:0,nom:'À ranger',c:'#4a5170'}]:[])].forEach(f=>{
+  h+=`<div class="lab" style="--c:${f.c}">${esc(f.nom)}</div>`;
   h+=cols.map(([an,tr])=>{
-   const cs=COURS.filter(c=>famDe(c)===f.id&&c.an===an&&c.tri===tr&&F.types.has(c.type));shown+=cs.length;
-   return `<div class="cell">${cs.map(c=>{const t=TY[c.type]||{nom:c.type};return `<div class="mini" data-ref="${esc(c.ref)}" style="--c:${f.c}"><span class="rf">${c.n} · ${esc(c.ref)}</span>${esc(c.t)}<div class="ty" style="--c:${t.c||'#4a5170'}">${esc(t.nom)}</div>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Ouvrir le cours</a>`:''}</div>`}).join('')}</div>`;
+   const cs=COURS.filter(c=>place(c).s===f.id&&c.an===an&&c.tri===tr&&F.types.has(c.type)).sort((a,b)=>place(a).n-place(b).n);shown+=cs.length;
+   return `<div class="cell">${cs.map(c=>{const t=TY[c.type]||{nom:c.type};return `<div class="mini" data-ref="${esc(c.ref)}" style="--c:${f.c}"><span class="rf">${f.id?`Séance ${place(c).n}<br>`:''}${esc(c.ref)}</span>${esc(c.t)}<div class="ty" style="--c:${t.c||'#4a5170'}">${esc(t.nom)}</div>${c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Ouvrir le cours</a>`:''}</div>`}).join('')}</div>`;
   }).join('');
  });
  h+='<div class="lab" style="--c:var(--rose)">Repères</div>'+cols.map(([an,tr])=>`<div class="cell">${REP.filter(r=>r.an===an&&r.tri===tr).map(r=>`<div class="rep">${esc(r.t)}</div>`).join('')}</div>`).join('');
@@ -332,7 +346,7 @@ function lanes(){
 
 function card(c){
  const t=TY[c.type]||{nom:c.type,c:'#4a5170'};
- return `<article class="card" data-ref="${esc(c.ref||'')}" style="--c:${t.c}"><div class="hd"><span class="num">${c.n}</span><div><h4>${esc(c.t)}</h4><div class="ty">${esc(t.nom)} · ${esc(FA[famDe(c)].nom)}</div><div class="rf">Réf. ${esc(c.ref||'')}</div></div></div>
+ return `<article class="card" data-ref="${esc(c.ref||'')}" style="--c:${t.c}"><div class="hd"><span class="num">${c.n}</span><div><h4>${esc(c.t)}</h4><div class="ty">${esc(t.nom)}${place(c).s?`<br>${esc(SEQS[place(c).s-1].nom)}, séance ${place(c).n}`:''}</div><div class="rf">Réf. ${esc(c.ref||'')}</div></div></div>
   <div class="cp">${c.c.map(k=>`<span title="${esc(COMP[k]?COMP[k][0]:'')}">${k}</span>`).join('')}</div>
   ${LIENS.filter(l=>l.vers===c.ref).map(l=>`<div class="rv in"><b>S'appuie sur ${esc(l.de)}</b> · ${esc(l.txt)}</div>`).join('')}
   ${LIENS.filter(l=>l.de===c.ref).map(l=>`<div class="rv out"><b>Prépare ${esc(l.vers)}</b>${(o=>o?' · '+esc(o.t):'')(COURS.find(x=>x.ref===l.vers))}</div>`).join('')}
